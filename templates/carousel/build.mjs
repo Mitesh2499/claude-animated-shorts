@@ -78,10 +78,34 @@ function visual(v) {
   if (!v) return "";
   if (v.type === "rings") return rings(v.items);
   if (v.type === "bigstat") return `<div class="bigstat"><div class="bs-v" style="color:${col(v.color)}">${esc(v.v)}</div><div class="bs-l">${md(v.label || "")}</div></div>`;
-  if (v.type === "vs") return `<div class="vs"><div class="vs-a" style="--c:${col(v.a.color)}">${v.a.icon ? icon(v.a.icon, "vsic") : ""}<b>${md(v.a.label)}</b></div><div class="vs-x">VS</div><div class="vs-b" style="--c:${col(v.b.color || "accent2")}">${v.b.icon ? icon(v.b.icon, "vsic") : ""}<b>${md(v.b.label)}</b></div></div>`;
+  // vs side: {label, icon?, color?, v? (big number), note? (small caps line)}
+  if (v.type === "vs") { const side = (x, k, dc) => `<div class="vs-${k}" style="--c:${col(x.color || dc)}">${x.icon ? icon(x.icon, "vsic") : ""}${x.v ? `<span class="vsv">${esc(x.v)}</span>` : ""}<b>${md(x.label)}</b>${x.note ? `<span class="vsn">${md(x.note)}</span>` : ""}</div>`;
+    return `<div class="vs">${side(v.a, "a", "accent")}<div class="vs-x">VS</div>${side(v.b, "b", "accent2")}</div>`; }
   if (v.type === "icons") return `<div class="icrow">${v.items.map((n) => icon(n, "bigic")).join("")}</div>`;
   if (v.type === "image") return `<div class="imgcard"><img src="${fileUrl(v.src)}" style="object-position:${v.pos || "50% 30%"}"></div>`;
   return "";
+}
+// photo card(s) under the title: photo = {src, pos?, box? (CSS object-view-box crop, e.g. "inset(5% 20% 10% 20%)"), h?, tag?, color?} or [a, b] (duo with a VS badge)
+const imgTag = (x, cls = "") => `<img class="${cls}" src="${fileUrl(x.src)}" style="object-position:${x.pos || "50% 40%"};${x.box ? `object-view-box:${x.box};` : ""}">`;
+function photo(p) {
+  if (!p) return "";
+  const arr = Array.isArray(p) ? p : [p];
+  return `<div class="photos ${arr.length > 1 ? "duo" : ""}" style="--ph:${arr[0].h || 340}px">${arr.map((x) => `<figure class="ph" style="--c:${col(x.color || "accent")}">${imgTag(x)}${x.tag ? `<figcaption>${md(x.tag)}</figcaption>` : ""}</figure>`).join("")}${arr.length === 2 && p.vs !== false ? '<span class="phvs">VS</span>' : ""}</div>`;
+}
+// POP-OUT frame (Canva/Photoshop "3D pop out" look): a framed scene + a transparent PNG cut-out whose lower part sits
+// inside the frame and whose head breaks out above the top edge. pop = {bg, bgBox?, bgPos?, cut, scale? (cut height ÷ frame
+// height, 1.3), cx? (cut centre %, 50), up? (extra room above, auto), h? (frame px), tilt? (deg), color?, tag?, w? (% width)}
+function popFrame(x, cls = "") {
+  const h = x.h || 380, sc = x.scale || 1.3, up = x.up ?? Math.max(0, h * (sc - 1) + 30);
+  return `<div class="pop ${cls}" style="--h:${h}px;--up:${up}px;--tilt:${x.tilt || 0}deg;--c:${col(x.color || "accent")};${x.w ? `flex:0 0 ${x.w}%;` : ""}">
+    <div class="pop-frame">${x.bg ? imgTag({ src: x.bg, box: x.bgBox, pos: x.bgPos }, "pop-bg") : ""}<div class="pop-tint"></div></div>
+    <div class="pop-cutwrap"><img class="pop-cut" src="${fileUrl(x.cut)}" style="height:calc(var(--k) * ${h * sc}px);left:${x.cx ?? 50}%;${x.flip ? "transform:translateX(-50%) scaleX(-1);" : ""}"></div>
+    ${x.tag ? `<span class="pop-tag">${md(x.tag)}</span>` : ""}</div>`;
+}
+function pops(p) {
+  if (!p) return "";
+  const arr = Array.isArray(p) ? p : [p];
+  return `<div class="pops ${arr.length > 1 ? "duo" : ""}">${arr.map((x) => popFrame(x)).join(arr.length === 2 ? '<span class="phvs popvs">VS</span>' : "")}</div>`;
 }
 function chartBars(s) {
   const max = s.max ?? Math.max(...s.items.map((i) => i.v));
@@ -103,24 +127,31 @@ function chartColumns(s) {
     g += `<text x="${x + bw / 2}" y="${ty}" text-anchor="middle" class="cv" fill="${c}">${esc(fmt(it.v, it.display))}${esc(s.unit ?? "")}</text>`;
   });
   return `<div class="cols"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>
-    <div class="clabels">${s.items.map((it) => `<div style="width:${100 / n}%">${md(it.label)}${it.sub ? `<small>${md(it.sub)}</small>` : ""}</div>`).join("")}</div></div>`;
+    <div class="clabels">${s.items.map((it) => `<div style="width:${100 / n}%">${it.img ? imgTag(it.img, "cthumb") : ""}${md(it.label)}${it.sub ? `<small>${md(it.sub)}</small>` : ""}</div>`).join("")}</div></div>`;
 }
 
 // ---------- layouts (each returns the inner HTML of <main>) ----------
-const head = (s, big) => `${s.kicker ? `<div class="kick">${md(s.kicker)}</div>` : ""}<h2 class="ttl ${big ? "xl" : ""}">${md(s.title)}</h2>${s.sub ? `<p class="sub">${md(s.sub)}</p>` : ""}`;
+const head = (s, big) => `${s.kicker ? `<div class="kick">${md(s.kicker)}</div>` : ""}<h2 class="ttl ${big ? "xl" : ""}">${md(s.title)}</h2>${s.sub ? `<p class="sub">${md(s.sub)}</p>` : ""}${photo(s.photo)}${pops(s.pop)}`;
 const tail = (s) => `${s.takeaway ? `<div class="take"><b>${esc(s.takeawayLabel || "Key takeaway")}</b><span>${md(s.takeaway)}</span></div>` : ""}${s.note ? `<p class="note">${md(s.note)}</p>` : ""}`;
 const L = {
+  // pop-out cover: kicker/title on top, 1-2 pop frames, then big numbers. a/b = pop + {v, label, note}
+  popcover: (s) => `${s.kicker ? `<div class="kick pill">${md(s.kicker)}</div>` : ""}<h1 class="ttl xxl">${md(s.title)}</h1>${s.sub ? `<p class="sub lg">${md(s.sub)}</p>` : ""}
+    ${pops([s.a, s.b].filter(Boolean))}<div class="spn pcn">${[s.a, s.b].filter(Boolean).map((x, k) => `<div class="spv ${k ? "r" : ""}" style="--c:${col(x.color)}"><span class="v">${esc(x.v)}</span><b>${md(x.label)}</b>${x.note ? `<span class="n">${md(x.note)}</span>` : ""}</div>`).join("")}</div>`,
+  // split cover: two full-height images cut by a diagonal (bg drawn in page()); a/b = {src, pos?, box?, v, label, note?, color}
+  split: (s) => `<div class="spc">${s.kicker ? `<div class="kick pill">${md(s.kicker)}</div>` : ""}<h1 class="ttl xxl">${md(s.title)}</h1>${s.sub ? `<p class="sub lg">${md(s.sub)}</p>` : ""}</div>
+    <div class="spn">${[s.a, s.b].map((x, k) => `<div class="spv ${k ? "r" : ""}" style="--c:${col(x.color)}"><span class="v">${esc(x.v)}</span><b>${md(x.label)}</b>${x.note ? `<span class="n">${md(x.note)}</span>` : ""}</div>`).join("")}</div>`,
   cover: (s) => `${s.kicker ? `<div class="kick pill">${md(s.kicker)}</div>` : ""}<h1 class="ttl xxl">${md(s.title)}</h1>${s.sub ? `<p class="sub lg">${md(s.sub)}</p>` : ""}
     <div class="vis">${visual(s.visual)}</div>`,
   statement: (s) => `${head(s, true)}<div class="vis">${visual(s.visual)}</div>${tail(s)}`,
-  bars: (s) => `${head(s)}<div class="vis">${chartBars(s)}</div>${tail(s)}`,
+  // optional groups[{label, items, max?, unit?}]: several bar charts on one slide, each with its own zero-based scale
+  bars: (s) => `${head(s)}<div class="vis">${s.groups ? `<div class="bgroups">${s.groups.map((g) => `<div class="bgroup">${g.label ? `<div class="bgl">${md(g.label)}</div>` : ""}${chartBars(g)}</div>`).join("")}</div>` : chartBars(s)}</div>${tail(s)}`,
   columns: (s) => `${head(s)}<div class="vis">${chartColumns(s)}</div>${tail(s)}`,
   stat: (s) => `${head(s)}<div class="statwrap"><div class="statbox" style="--c:${col(s.color)}"><span class="sv">${esc(s.value)}</span>${s.unit ? `<span class="su">${md(s.unit)}</span>` : ""}</div>
     <div class="slab">${md(s.label || "")}</div></div>${s.extra ? `<div class="minis">${s.extra.map((e) => `<div class="mini"><span class="mv" style="color:${col(e.color)}">${esc(e.v)}</span><span class="ml">${md(e.label)}</span></div>`).join("")}</div>` : ""}${tail(s)}`,
   points: (s) => `${head(s)}<div class="pts">${s.items.map((it) => `<div class="pt">${icon(it.icon, "tile")}<div class="ptx">${it.title ? `<b>${md(it.title)}</b>` : ""}${it.text ? `<span>${md(it.text)}</span>` : ""}</div></div>`).join("")}</div>${tail(s)}`,
   numbered: (s) => `${head(s)}<div class="nums">${s.items.map((it, i) => `<div class="num"><span class="nn">${it.n ?? i + 1}</span><div class="ptx">${it.title ? `<b>${md(it.title)}</b>` : ""}${it.text ? `<span>${md(it.text)}</span>` : ""}</div></div>`).join("")}</div>${tail(s)}`,
   checklist: (s) => `${head(s)}<div class="chk">${s.items.map((it) => `<div class="ck">${glyph("check", "box")}<div class="ptx">${typeof it === "string" ? `<b>${md(it)}</b>` : `<b>${md(it.title)}</b>${it.text ? `<span>${md(it.text)}</span>` : ""}`}</div></div>`).join("")}</div>${tail(s)}`,
-  compare: (s) => `${head(s)}<div class="cmp">${[s.a, s.b].map((c, k) => `<div class="cc" style="--c:${col(c.color || (k ? "accent2" : "accent"))}">${c.icon ? icon(c.icon, "ccic") : ""}<h3>${md(c.title)}</h3><ul>${c.items.map((x) => `<li>${md(x)}</li>`).join("")}</ul></div>`).join("")}</div>${tail(s)}`,
+  compare: (s) => `${head(s)}<div class="cmp">${[s.a, s.b].map((c, k) => `<div class="cc" style="--c:${col(c.color || (k ? "accent2" : "accent"))}">${c.img ? `<div class="ccimg">${imgTag(c.img)}</div>` : ""}${c.pop ? popFrame(c.pop, "inc") : ""}${c.icon ? icon(c.icon, "ccic") : ""}<h3>${md(c.title)}</h3><ul>${c.items.map((x) => `<li>${md(x)}</li>`).join("")}</ul></div>`).join("")}</div>${tail(s)}`,
   table: (s) => `${head(s)}<table class="tbl"><thead><tr>${s.columns.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${cell(c)}</td>` : `<td class="rh">${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${tail(s)}`,
   code: (s) => `${head(s)}${s.blocks.map((b) => `${b.label ? `<div class="clab">${md(b.label)}</div>` : ""}<div class="code"><div class="dots"><i></i><i></i><i></i><span>${esc(b.file || "")}</span></div><pre>${hl(b.code)}</pre></div>`).join("")}${tail(s)}`,
   mythfact: (s) => `${head(s)}<div class="mf"><div class="myth"><span class="tag">${glyph("cross")} ${esc(s.mythLabel || "Myth")}</span><p>${md(s.myth)}</p></div><div class="fact"><span class="tag">${glyph("check")} ${esc(s.factLabel || "Fact")}</span><p>${md(s.fact)}</p></div></div>${tail(s)}`,
@@ -152,10 +183,14 @@ function page(s, i) {
   const theme = s.theme || C.theme || "notebook";
   const img = s.image ? `<div class="bgimg fit-${s.image.fit || "bleed"}"><img src="${fileUrl(s.image.src)}" style="object-position:${s.image.pos || "50% 30%"}"></div>` : "";
   const last = i === n - 1;
-  const vars = [C.accent && `--ac:${C.accent}`, C.accent2 && `--ac2:${C.accent2}`, s.accent && `--ac:${s.accent}`].filter(Boolean).join(";");
+  const vars = [C.accent && `--ac:${C.accent}`, C.accent2 && `--ac2:${C.accent2}`, s.accent && `--ac:${s.accent}`, ...Object.entries(s.vars || {}).map(([k, v]) => `--${k}:${v}`)].filter(Boolean).join(";");
+  // subject palette per slide: "vars": {"bg": "#FFF8EE", "ac": "#C2410C"} · faint blurred still behind the content (reel rule B1): "still": {src, pos?, o?}
+  const splitBg = s.layout === "split" ? `<div class="spbg">${[s.a, s.b].map((x, k) => `<div class="sp-${k ? "b" : "a"}">${imgTag(x)}</div>`).join("")}<div class="sp-shade"></div></div>` : "";
+  const still = s.still ? `<div class="still" style="--so:${s.still.o ?? 0.14}">${imgTag(s.still)}</div>` : "";
+  const finish = (s.finish ?? C.finish) === false ? "" : '<div class="finish"></div>';
   return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${pathToFileURL(path.join(TPL, "fonts/fonts.css")).href}"><link rel="stylesheet" href="${pathToFileURL(path.join(TPL, "slide.css")).href}"></head>
 <body><div data-grow="${s.grow ?? GROW.includes(s.layout) ? 1 : ""}" class="slide theme-${theme} L-${s.layout} ${s.image ? "has-img img-" + (s.image.fit || "bleed") : ""} ${C.lang === "hi" ? "lang-hi" : ""}" style="${vars}">
-${img}
+${splitBg}${still}${img}${finish}
 <header class="hd">${logoImg("av")}<div class="who"><b>${esc(PROFILE.name || C.name || "")}</b><span>@${esc(PROFILE.handle || C.handle || "")}</span></div>${C.series ? `<div class="series">${md(C.series)}</div>` : ""}</header>
 <main class="ct">${(L[s.layout] || (() => `<h2 class="ttl">Unknown layout ${esc(s.layout)}</h2>`))(s)}</main>
 ${s.source ? `<div class="src">${md(s.source)}</div>` : ""}
@@ -171,7 +206,9 @@ const FIT_JS = `
   try { await document.fonts.ready; } catch (e) {}
   await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
   const S = document.querySelector('.slide'), M = document.querySelector('.ct');
-  let k = 1; const over = () => M.scrollHeight > M.clientHeight + 1 || M.scrollWidth > M.clientWidth + 1 || [...M.querySelectorAll(".vis")].some((v) => v.scrollHeight > v.clientHeight + 2);
+  const SRC = document.querySelector('.src'); // the source line must not touch the content above it
+  const clash = () => SRC && M.children.length && Math.max(...[...M.children].map((e) => e.getBoundingClientRect().bottom)) > SRC.getBoundingClientRect().top - 10;
+  let k = 1; const over = () => M.scrollHeight > M.clientHeight + 1 || M.scrollWidth > M.clientWidth + 1 || [...M.querySelectorAll(".vis")].some((v) => v.scrollHeight > v.clientHeight + 2) || clash();
   if (S.dataset.grow) { while (!over() && k < 1.22) { k += 0.02; S.style.setProperty('--k', k.toFixed(2)); } }
   while (over() && k > 0.72) { k -= 0.02; S.style.setProperty('--k', k.toFixed(2)); }
   document.querySelectorAll('.ttl').forEach(t => { let tk = 1; while (t.scrollWidth > t.clientWidth + 1 && tk > 0.6) { tk -= 0.03; t.style.setProperty('--tk', tk.toFixed(2)); } });

@@ -22,7 +22,8 @@ If the user gave just a topic, don't ask: pick the goal from the topic and go.
 - Record every number with source + date in a table in `PLAN.md`. Cross-check numbers that differ between outlets and use the primary source's wording; say on the slide what the number measures ("use or plan to use").
 - Never invent stats, quotes or sources. Label estimates (≈), projections and opinions ("Why it matters", "Fair caveat"). Small studies get a caveat slide or line.
 - Don't claim things for the creator ("habits I use") unless the user said so.
-- Images: only the user's own or licensed files (`brand/cards/`, `brand/logos/`). Never download third-party photos/artwork. Without a photo, use the code-drawn visuals (rings, charts, vs cards, icons). They usually beat stock images for data posts.
+- Images: the user's own or licensed files (`brand/cards/`, `brand/logos/`). **When the user gives links to official posters/trailers (or asks for the subject's images), download them** (same as the reels, user decision 2026-11-28): save originals to `<story>/images/_raw/` (YouTube: `https://i.ytimg.com/vi/<id>/maxresdefault.jpg`; Disney/studio pages: ask a web-fetch agent for the direct image URLs), log every file in `images/SOURCES.md`, credit the art in the slide `source` and `post.firstComment`, and crop with `box` (CSS object-view-box) instead of editing files. Crop out baked-in text ("Official Trailer", dates, logos) and check each crop by eye. Never generate a likeness.
+- **Subject palettes:** each subject gets its own colours, taken from its own artwork (e.g. Ramayana saffron #C2410C + maroon on ivory; Doomsday Doom green #2F6B3A + gunmetal/silver). A slide about one subject uses that subject's palette via `"vars"` (and may switch to a dark theme if the art is dark); comparison slides stay white with subject A colour vs subject B colour. No glow effects.
 
 ## 2. Strategy (write it in PLAN.md: research table, 5 hooks + chosen one, audience, objective, arc, business angle)
 - 5 hooks → choose the most specific, TRUE contradiction or number. Patterns: "X% do A. Only Y% B." / "They felt faster. They were slower." / "Not wrong code. Almost-right code." / a triplet ("Fastest 100. Fastest 200. Most sixes."). Ban "Everything you need to know", "Did you know?", "5 amazing tips".
@@ -37,9 +38,9 @@ Text mini-markup: `*accent*`, `==highlight box==`, `**bold**`, `__marker__`, `~~
 
 | layout | use | fields |
 |---|---|---|
-| `cover` | hook slide; Swipe pill goes in the footer | `kicker, title, sub, visual?` visual = `rings{items[{v,label,color}]}`, `bigstat{v,label,color}`, `vs{a{label,icon,color},b}`, `icons{items[]}`, `image{src}` |
+| `cover` | hook slide; Swipe pill goes in the footer | `kicker, title, sub, visual?` visual = `rings{items[{v,label,color}]}`, `bigstat{v,label,color}`, `vs{a{label,icon?,color,v?,note?},b}` (v = big number, note = small caps line), `icons{items[]}`, `image{src}` |
 | `statement` | big claim + visual | `title, visual` |
-| `bars` | horizontal ranking/percentages | `items[{label,v,display?,color?,hi?,note?}], max, unit` |
+| `bars` | horizontal ranking/percentages; `groups` = several charts on one slide, each its own zero scale | `items[{label,v,display?,color?,hi?,note?}], max, unit` or `groups[{label, items, max, unit}]` |
 | `columns` | 2-5 columns, supports negatives (−19%) | `items[{label,sub?,v,display?,color?,dashed?}], unit, height` |
 | `stat` | one giant number (editorial record style) | `value, unit?, color, label, extra[{v,label,color}]` |
 | `points` | 3-4 icon rows (explainer style) | `items[{icon,title,text}]` |
@@ -59,6 +60,16 @@ Themes: `notebook`, `explainer`, `editorial`, `midnight`, and **`arena`** (sport
 Image fits: `bleed`, `right`, `full`, and **`cutout`** (transparent PNG player cut-out, bottom-right, text keeps the left 58 %). Trim the alpha bounding box first.
 Photos of real people: use the user's own files, or Wikimedia Commons public-domain/CC images with the credit in `source`. Check the user's photo for signs of editing (wrong kit, era, stars or sponsors) and flag it. Never generate a likeness. League and team logos are trademarks and not in the theSVG registry, so use colour code chips unless the user supplies the logos.
 Colours: `accent, accent2, amber, good, bad, mute, violet, ink` or any hex. Icons: file stems in `brand/icons/` (`folder, layers, refresh-cw, bot, sparkles, lock, trophy, trending-up, trending-down, triangle-alert, chart-column, brain-circuit, database, globe, search, …`).
+
+### Cinematic pieces (2026-11-28, proof: C:/Projects/Carousel/01-ramayana-vs-doomsday)
+- `layout: "split"` cover: `a`/`b` = {src, box?, pos?, v, label, note?, color}, two full-height images cut by a diagonal seam, title + big numbers on a dark bottom shade. Use `"theme": "arena"` and `vars` {ac, ac2} for the title colours (`*A*` = ac, `__B__` = ac2).
+- `photo` on any slide: a card under the title, {src, box?, pos?, h?, tag?, color?}, or `[a, b]` for a duo with a VS badge (good on the CTA).
+- `vars` per slide: any CSS variable (`bg, card, tile, line, ink, sub, mute, ac, ac2, stx` = stat-box text).
+- `still` {src, o}: a faint blurred still behind the slide (reel rule B1). The finish (grain + vignette, reel rule 11) is on by default; `"finish": false` turns it off.
+- Compare cards take `img`; column items take `img` (round subject thumbs).
+- Auto-fit also shrinks the slide when the source line would touch the content.
+- **POP-OUT frames** (v2, proof: C:/Projects/Carousel/02-ramayana-vs-doomsday-popout): `pop` on any slide (single or `[a, b]` duo with VS), `layout: "popcover"` (a/b = pop + {v, label, note}), and `pop` on compare cards. pop = {bg, bgBox?, bgPos?, cut (transparent PNG), scale (cut height ÷ frame height, 1.25-1.45), cx (cut centre %), h (frame px), tilt (±2.5°), color, tag}. The cut-out leaves the frame only upwards: sides and bottom are clipped, so a flat crop edge never shows.
+- **Making cut-outs:** `rembg` (installed in the user's Python, model isnet-general-use in ~/.u2net). Copy `tools/make_cutouts.py` + `preview.py` from the v2 proof; crop to the subject before removal; run with `py -3 -E` (`-I` hides the user site-packages where rembg lives). Check `cut/_preview.jpg`. Sources under ~600 px give blurry cut-outs, and watermarked stills (e.g. Bollywood Hungama) must not be used where the watermark shows: crop around it or drop the image. Background frame art should differ from the cut-out's own still (another poster/banner) so the character isn't doubled.
 
 ## 4. Build + QA
 ```
