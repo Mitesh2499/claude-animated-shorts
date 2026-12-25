@@ -1,0 +1,34 @@
+# Voxel engine (code route)
+
+`templates/voxel-project/`: three.js 0.170 inside Remotion 4.0.250, using the `node_modules` of an existing project. Read `examples/lantern-road/film.ts` first; it is a full film in about 100 lines.
+
+| File (`src/engine/`) | Gives you |
+|---|---|
+| `clock.ts` | `scene(id)`, `cue(name)`, `word("...")`, `energy(t)`, `pulse(t)`, all from `timeline.json` |
+| `voxels.ts` | `Voxels` grid (`set`, `box`, `room`, `mesh`, `hits`), `wordBlocks`, `plants` |
+| `core.ts` | seeded noise, 16 px block textures (`PAINT`, `addPaint`), the dissolve wave |
+| `character.ts` | `Character(name, look)`, `pose()`, `expression`, `hang()` for carried objects |
+| `props.ts` | lantern, lamp post, boat, campfire, trees, cottage, `part()` for new ones |
+| `sky.ts` | `MOODS`, `mixMood`, `Sky`, `makeWater` (also ice), `particles` |
+| `camera.ts` | `cameraAt(keys, t)`: smooth, never overshoots a key |
+| `View.tsx` | sub-frame accumulation (motion blur + depth of field + anti-aliasing), bloom, grade |
+
+## Writing `film.ts`
+`makeFilm()` builds the world once and returns `frame(t)`. **`frame(t)` must be a pure function of `t`**: frames render in parallel and out of order, several times each. No `Math.random`, no counters, no "previous frame".
+Inside `frame`: pose characters -> set lights and props -> choose the mood -> `cameraAt` -> `sky.apply` -> water and particles -> return the picture.
+
+- **Several places:** make one `THREE.Scene` and `Sky` per world, return the one that is on. For a dissolve return `{ a, b, k }`.
+- **Dissolve wave:** build two grids of the same ground, `mesh({ wave: -1 })` old and `mesh({ wave: 1 })` new, and grow `U.uWave` (x, z, radius).
+- **Words:** `const w = wordBlocks("LIGHT", { block: "gold", size: 3, maxWidth: 5 })`, add `w.group`, call `w.reveal((t - word("light").t0) / 0.4)`.
+- **Camera keys** can ride with a character: `pos: (t) => ...`. In 9:16 the horizontal view is only about 26 degrees at `fov` 45: keep `look` on or near the subject while circling, or it leaves the frame.
+- **Collision guard:** return `solid: (p) => name | null`. Preview lists every collision; the final render stops at the first.
+- `blur` is the lens radius in blocks: 0.02-0.05. Above 0.1, raise `--samples`, or the blur shows as separate copies.
+
+## Look checks
+- Lantern-type lights: `emissiveIntensity` about 0.6 and light power about 4-5. Higher burns to white and loses the pixels.
+- Camera towards the sun gives the reference glow, but faces go dark. For a face moment, light it with a prop or turn away from the sun.
+- `blackout` should still show the silhouette. Check on a phone at half brightness.
+- Yellow turns green when too bright: go more orange and darker in the texture.
+
+## Cost (RTX 3050 laptop, 1080x1920)
+Preview of 28 s: about 90 s. Final of 28 s (846 frames) at 12 samples: 357 s. A full song is many times that: render by range (`video out/part_01.mp4 --range 0-1799`, next `--range 1800-3599` ...), join with `assemble.py . --video "out/part_*.mp4"`, and keep the parts so that one fix does not cost a full render. Each mirror surface nearly doubles the cost of the frames that show it; hide it (`mesh.visible = false`) when it is off screen.

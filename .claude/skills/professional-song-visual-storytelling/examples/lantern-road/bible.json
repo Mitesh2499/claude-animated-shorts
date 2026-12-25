@@ -1,0 +1,264 @@
+{
+ "title": "Lantern Road",
+ "logline": "A keeper carries the last lit lantern through a winter night; when it dies she finds the dawn she was walking towards, and shares the light.",
+ "style": {
+  "profile": "voxel-cinematic",
+  "image_prefix": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light",
+  "rendering": "nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face",
+  "motion_rules": "block edges, texture pixels and background layout; no morphing, no flicker, no new objects",
+  "negative": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping"
+ },
+ "characters": {
+  "noor": {
+   "name": "Noor",
+   "role": "protagonist: the last lantern keeper",
+   "motivation": "has promised to bring a light to the shore before the winter ends",
+   "face": "8x8-pixel face, warm tan skin, green eyes, small mouth",
+   "hair": "black jaw-length bob with a straight fringe",
+   "proportions": "box-limbed, 32 px tall, 8 px cube head, slim 3 px arms",
+   "outfits": {
+    "default": "a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail"
+   },
+   "accessories": "a black-framed amber lantern in her right hand, a small brown satchel",
+   "expressions": [
+    "neutral",
+    "sad",
+    "hope",
+    "smile",
+    "closed"
+   ],
+   "reference_image": null,
+   "look": {
+    "pal": {
+     "h": "#17141f",
+     "s": "#e2a67c",
+     "S": "#cf9068",
+     "w": "#f4f1ea",
+     "e": "#2f6f62",
+     "m": "#a5524a",
+     "c": "#e08d72",
+     "l": "#8e5a45",
+     "b": "#4a2f22",
+     "n": "#1b1420"
+    },
+    "faces": {
+     "neutral": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hwessewh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "closed": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hllssllh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "sad": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hsnssnsh",
+      "hsessesh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "hope": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hnnssnnh",
+      "hwessewh",
+      "hcssssch",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "smile": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hwessewh",
+      "hcmssmch",
+      "hssmmssh",
+      "hhsssshh"
+     ]
+    },
+    "hair": [
+     "#17141f",
+     "#211c2c",
+     "#2a2438"
+    ],
+    "top": [
+     "#1f5a5c",
+     "#276a6b",
+     "#184b4e"
+    ],
+    "sleeve": [
+     "#1f5a5c",
+     "#276a6b",
+     "#184b4e"
+    ],
+    "legs": [
+     "#3b2b26",
+     "#46342d"
+    ],
+    "boots": "#2a1c17",
+    "hand": "#e2a67c",
+    "hairLength": 8,
+    "scarf": [
+     "#a8322a",
+     "#bb3d32",
+     "#93281f"
+    ],
+    "slim": true,
+    "satchel": [
+     "#6b4526",
+     "#7a512e"
+    ]
+   }
+  },
+  "ilan": {
+   "name": "Ilan",
+   "role": "supporting: the one who waits",
+   "motivation": "has kept a fire at the shore every night, with a lantern he cannot light",
+   "face": "8x8-pixel face, brown skin, dark brown eyes",
+   "hair": "short tousled brown hair",
+   "proportions": "box-limbed, 32 px tall, 8 px cube head, 4 px arms",
+   "outfits": {
+    "default": "a mustard-yellow coat, navy trousers, black boots"
+   },
+   "accessories": "a black-framed lantern in his left hand, unlit until Noor lights it",
+   "expressions": [
+    "neutral",
+    "sad",
+    "hope",
+    "smile",
+    "closed"
+   ],
+   "reference_image": null,
+   "look": {
+    "pal": {
+     "h": "#5a3520",
+     "s": "#a86b45",
+     "S": "#94593a",
+     "w": "#f2eee4",
+     "e": "#3b2415",
+     "m": "#6d3328",
+     "c": "#b56a4c",
+     "l": "#5e3823",
+     "b": "#3a2a20",
+     "n": "#2b190f"
+    },
+    "faces": {
+     "neutral": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hshhshsh",
+      "hssssssh",
+      "hwessewh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "closed": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hshhshsh",
+      "hssssssh",
+      "hllssllh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "sad": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hshhshsh",
+      "hsnssnsh",
+      "hsessesh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "hope": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hshhshsh",
+      "hnnssnnh",
+      "hwessewh",
+      "hcssssch",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "smile": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hshhshsh",
+      "hssssssh",
+      "hwessewh",
+      "hcmssmch",
+      "hssmmssh",
+      "hhsssshh"
+     ]
+    },
+    "hair": [
+     "#5a3520",
+     "#6a4128",
+     "#4a2a18"
+    ],
+    "top": [
+     "#c08a24",
+     "#d09a30",
+     "#ad7a1c"
+    ],
+    "sleeve": [
+     "#c08a24",
+     "#d09a30",
+     "#ad7a1c"
+    ],
+    "legs": [
+     "#232c4a",
+     "#2b3658"
+    ],
+    "boots": "#17151a",
+    "hand": "#a86b45",
+    "hairLength": 4
+   }
+  }
+ },
+ "locations": {
+  "road": {
+   "description": "a trodden road winding from a timber cottage through a snowbound pine valley, with four wooden lamp posts",
+   "reference_image": null
+  },
+  "meadow": {
+   "description": "the same valley and road with the snow gone: grass, round oaks, thousands of knee-high sunflowers, the sun huge and low over the road",
+   "reference_image": null
+  },
+  "shore": {
+   "description": "the end of the road: a sand shore on a wide mirror-still lake, a small timber boat, a campfire, far block mountains",
+   "reference_image": null
+  }
+ },
+ "palettes": {
+  "night": "near-black navy #02040f, slate blue #152346, moon white, amber lantern #ffae52",
+  "blackout": "navy-black #010208 only, almost no colour",
+  "golden": "peach sky #f0ad74, cream sun #ffe7b8, violet zenith #5b5c96, meadow green #6ea53d, sunflower #ffd23f",
+  "violet": "dusty rose #b98c98, indigo #2c3a78, ember orange #ff9d62"
+ },
+ "motifs": {
+  "lantern": "black-framed amber lantern with a 16 px flame pattern",
+  "lamp posts": "four log lamp posts along the road",
+  "red scarf": "Noor's brick-red scarf tail, always moving away from where she is going"
+ }
+}

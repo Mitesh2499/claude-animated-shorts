@@ -1,0 +1,376 @@
+{
+ "title": "Lantern Road",
+ "style": "voxel-cinematic",
+ "format": {
+  "aspect": "9:16",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30
+ },
+ "scenes": [
+  {
+   "id": "LR01",
+   "t0": 0,
+   "t1": 5.364,
+   "section": "S01",
+   "music_event": "music box alone, 2 bars",
+   "lyric": null,
+   "story_purpose": "Plant the light, then who carries it, then how alone she is",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "neutral"
+    }
+   ],
+   "action": "Noor stands still outside her door holding the lantern up in front of her; she looks past it, down the road",
+   "environment": {
+    "location": "road",
+    "detail": "deep snow, footprints only as far as the door"
+   },
+   "foreground": "falling snow close to the lens",
+   "background": "the timber cottage with two lit windows, black pines",
+   "camera": {
+    "shot": "extreme close-up opening to a full shot",
+    "angle": "eye level, in front of her",
+    "start_frame": "the lantern flame pattern fills the whole frame",
+    "move": "slow pull-back away from her",
+    "end_frame": "Noor full figure, small lantern glow on snow, cottage behind"
+   },
+   "lighting": {
+    "palette": "night",
+    "description": "the lantern is the key light; weak blue moonlight from the front",
+    "mood": "quiet, alone, watchful"
+   },
+   "animation": "snow falling, scarf tail moving, window glow steady",
+   "transition_out": {
+    "type": "continuous",
+    "how": "the camera drifts round to her side as she takes the first step"
+   },
+   "motifs": [
+    "lantern",
+    "red scarf"
+   ],
+   "sync": [
+    {
+     "t": 5.364,
+     "cue": "first-step",
+     "do": "first step"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. extreme close-up opening to a full shot, eye level, in front of her. the lantern flame pattern fills the whole frame. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: neutral. Action: Noor stands still outside her door holding the lantern up in front of her; she looks past it, down the road. Setting: a trodden road winding from a timber cottage through a snowbound pine valley, with four wooden lamp posts. deep snow, footprints only as far as the door. Foreground: falling snow close to the lens. Background: the timber cottage with two lit windows, black pines. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: the lantern is the key light; weak blue moonlight from the front. Palette: near-black navy #02040f, slate blue #152346, moon white, amber lantern #ffae52. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: quiet, alone, watchful. Continuity: Opening image of the film. Must lead into LR02, which opens on: Noor full figure from the front-side, taking the first step. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: the lantern flame pattern fills the whole frame. Subject motion: Noor stands still outside her door holding the lantern up in front of her; she looks past it, down the road. Environment motion (subtle, looping): snow falling, scarf tail moving, window glow steady. Camera: slow pull-back away from her, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: Noor full figure, small lantern glow on snow, cottage behind. Duration: 5.36s at 30 fps. Sync: at 5.36s first step. Continuity: Opening image of the film. Must lead into LR02, which opens on: Noor full figure from the front-side, taking the first step. Keep unchanged throughout: Noor exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  },
+  {
+   "id": "LR02",
+   "t0": 5.364,
+   "t1": 10.704,
+   "section": "S01",
+   "music_event": "bass and soft kick enter",
+   "lyric": null,
+   "story_purpose": "Her job: every post she passes wakes up",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "neutral"
+    }
+   ],
+   "action": "Noor walks steadily down the road, lantern held forward; each lamp post lights as she reaches it",
+   "environment": {
+    "location": "road",
+    "detail": "four lamp posts, pines crowding the road"
+   },
+   "foreground": "pine branches sliding past",
+   "background": "moon over the valley, dark mountains",
+   "camera": {
+    "shot": "medium-wide tracking shot",
+    "angle": "three-quarter back, chest height",
+    "start_frame": "Noor full figure from the front-side, taking the first step",
+    "move": "swing from her side to behind her, then follow at walking pace",
+    "end_frame": "Noor from behind on the road, moon ahead, lamps lit behind her"
+   },
+   "lighting": {
+    "palette": "night",
+    "description": "moon backlight, warm pools under each lit post",
+    "mood": "resolve, small hope"
+   },
+   "animation": "snow drifting across the road, scarf tail trailing",
+   "transition_out": {
+    "type": "continuous",
+    "how": "no cut: the walk slows"
+   },
+   "motifs": [
+    "lantern",
+    "lamp posts",
+    "red scarf"
+   ],
+   "sync": [
+    {
+     "t": 6.687,
+     "cue": "lamp1",
+     "do": "first lamp lights"
+    },
+    {
+     "t": 8.034,
+     "cue": "lamp2",
+     "do": "second lamp lights"
+    },
+    {
+     "t": 9.358,
+     "cue": "lamp3",
+     "do": "third lamp lights"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. medium-wide tracking shot, three-quarter back, chest height. Noor full figure from the front-side, taking the first step. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: neutral. Action: Noor walks steadily down the road, lantern held forward; each lamp post lights as she reaches it. Setting: a trodden road winding from a timber cottage through a snowbound pine valley, with four wooden lamp posts. four lamp posts, pines crowding the road. Foreground: pine branches sliding past. Background: moon over the valley, dark mountains. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; lamp posts: four log lamp posts along the road; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: moon backlight, warm pools under each lit post. Palette: near-black navy #02040f, slate blue #152346, moon white, amber lantern #ffae52. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: resolve, small hope. Continuity: Continues from LR01, which ends on: Noor full figure, small lantern glow on snow, cottage behind. Must lead into LR03, which opens on: Noor from behind on the road, moon ahead. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: Noor full figure from the front-side, taking the first step. Subject motion: Noor walks steadily down the road, lantern held forward; each lamp post lights as she reaches it. Environment motion (subtle, looping): snow drifting across the road, scarf tail trailing. Camera: swing from her side to behind her, then follow at walking pace, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: Noor from behind on the road, moon ahead, lamps lit behind her. Duration: 5.34s at 30 fps. Sync: at 1.32s first lamp lights; at 2.67s second lamp lights; at 3.99s third lamp lights. Continuity: Continues from LR01, which ends on: Noor full figure, small lantern glow on snow, cottage behind. Must lead into LR03, which opens on: Noor from behind on the road, moon ahead. Keep unchanged throughout: Noor exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  },
+  {
+   "id": "LR03",
+   "t0": 10.704,
+   "t1": 13.351,
+   "section": "S01",
+   "music_event": "instruments leave; silence from 12.98",
+   "lyric": null,
+   "story_purpose": "The cost: the light fails and she stops",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "sad"
+    }
+   ],
+   "action": "the lamps go out one by one from behind her, then her own lantern dies; she stops and lowers her head",
+   "environment": {
+    "location": "road",
+    "detail": "wind has buried the road ahead"
+   },
+   "foreground": "dead lamp post close to the lens",
+   "background": "nothing: black valley, thin stars",
+   "camera": {
+    "shot": "medium shot",
+    "angle": "low, from the front",
+    "start_frame": "Noor from behind on the road, moon ahead",
+    "move": "slow arc to her front, coming to rest as the sound stops",
+    "end_frame": "Noor close, head down, dead lantern, almost black"
+   },
+   "lighting": {
+    "palette": "blackout",
+    "description": "last lantern light collapses; only a faint blue rim left",
+    "mood": "fear, giving up"
+   },
+   "animation": "snow thins and almost hangs in the air",
+   "transition_out": {
+    "type": "continuous",
+    "how": "held stillness; the next downbeat is the reveal"
+   },
+   "motifs": [
+    "lantern",
+    "lamp posts",
+    "red scarf"
+   ],
+   "sync": [
+    {
+     "t": 12.028,
+     "cue": "posts-die",
+     "do": "posts go out"
+    },
+    {
+     "t": 12.67,
+     "cue": "lantern-dies",
+     "do": "her lantern goes out"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. medium shot, low, from the front. Noor from behind on the road, moon ahead. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: sad. Action: the lamps go out one by one from behind her, then her own lantern dies; she stops and lowers her head. Setting: a trodden road winding from a timber cottage through a snowbound pine valley, with four wooden lamp posts. wind has buried the road ahead. Foreground: dead lamp post close to the lens. Background: nothing: black valley, thin stars. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; lamp posts: four log lamp posts along the road; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: last lantern light collapses; only a faint blue rim left. Palette: navy-black #010208 only, almost no colour. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: fear, giving up. Continuity: Continues from LR02, which ends on: Noor from behind on the road, moon ahead, lamps lit behind her. Must lead into LR04, which opens on: Noor close, head down, dead lantern, almost black. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: Noor from behind on the road, moon ahead. Subject motion: the lamps go out one by one from behind her, then her own lantern dies; she stops and lowers her head. Environment motion (subtle, looping): snow thins and almost hangs in the air. Camera: slow arc to her front, coming to rest as the sound stops, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: Noor close, head down, dead lantern, almost black. Duration: 2.65s at 30 fps. Sync: at 1.32s posts go out; at 1.97s her lantern goes out. Continuity: Continues from LR02, which ends on: Noor from behind on the road, moon ahead, lamps lit behind her. Must lead into LR04, which opens on: Noor close, head down, dead lantern, almost black. Keep unchanged throughout: Noor exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  },
+  {
+   "id": "LR04",
+   "t0": 13.351,
+   "t1": 18.692,
+   "section": "S02",
+   "music_event": "full band hits; strongest accent of the song",
+   "lyric": null,
+   "story_purpose": "The reveal: the road led to morning",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "hope"
+    }
+   ],
+   "action": "Noor lifts her head, turns to the light, then breaks into a run through the sunflowers",
+   "environment": {
+    "location": "meadow",
+    "detail": "snow dissolves outward from her feet in block pixels and the meadow is under it"
+   },
+   "foreground": "sunflowers and grass tufts brushing the lens",
+   "background": "a huge low sun over the road, peach clouds, round oaks",
+   "camera": {
+    "shot": "close-up opening to a wide crane shot",
+    "angle": "from her face up to high behind her",
+    "start_frame": "Noor close, head down, dead lantern, almost black",
+    "move": "rise and swing behind her as the meadow opens",
+    "end_frame": "high wide: Noor small on the road, meadow to the horizon, sun ahead"
+   },
+   "lighting": {
+    "palette": "golden",
+    "description": "the sun comes up in under a second and backlights everything",
+    "mood": "release, wonder"
+   },
+   "animation": "petals lift, flowers sway, clouds drift",
+   "transition_out": {
+    "type": "continuous",
+    "how": "the camera sinks towards the shore ahead of her"
+   },
+   "motifs": [
+    "lantern",
+    "red scarf"
+   ],
+   "callback_to": "LR02",
+   "sync": [
+    {
+     "t": 13.351,
+     "cue": "dawn",
+     "do": "sunrise, snow starts dissolving"
+    },
+    {
+     "t": 14.67,
+     "cue": "run",
+     "do": "she starts to run"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. close-up opening to a wide crane shot, from her face up to high behind her. Noor close, head down, dead lantern, almost black. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: hope. Action: Noor lifts her head, turns to the light, then breaks into a run through the sunflowers. Setting: the same valley and road with the snow gone: grass, round oaks, thousands of knee-high sunflowers, the sun huge and low over the road. snow dissolves outward from her feet in block pixels and the meadow is under it. Foreground: sunflowers and grass tufts brushing the lens. Background: a huge low sun over the road, peach clouds, round oaks. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: the sun comes up in under a second and backlights everything. Palette: peach sky #f0ad74, cream sun #ffe7b8, violet zenith #5b5c96, meadow green #6ea53d, sunflower #ffd23f. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: release, wonder. Continuity: Continues from LR03, which ends on: Noor close, head down, dead lantern, almost black. Must lead into LR05, which opens on: high wide over the end of the road, the shore below. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: Noor close, head down, dead lantern, almost black. Subject motion: Noor lifts her head, turns to the light, then breaks into a run through the sunflowers. Environment motion (subtle, looping): petals lift, flowers sway, clouds drift. Camera: rise and swing behind her as the meadow opens, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: high wide: Noor small on the road, meadow to the horizon, sun ahead. Duration: 5.34s at 30 fps. Sync: at 0.00s sunrise, snow starts dissolving; at 1.32s she starts to run. Continuity: Continues from LR03, which ends on: Noor close, head down, dead lantern, almost black. Must lead into LR05, which opens on: high wide over the end of the road, the shore below. Keep unchanged throughout: Noor exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  },
+  {
+   "id": "LR05",
+   "t0": 18.692,
+   "t1": 24.033,
+   "section": "S02",
+   "music_event": "second half of the chorus",
+   "lyric": null,
+   "story_purpose": "The meeting: the light is passed on",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "smile"
+    },
+    {
+     "id": "ilan",
+     "expression": "hope"
+    }
+   ],
+   "action": "Noor reaches the shore where Ilan waits by a campfire; she raises her lantern to his and it lights",
+   "environment": {
+    "location": "shore",
+    "detail": "boat pulled up on the sand, campfire"
+   },
+   "foreground": "campfire flames low in the frame",
+   "background": "mirror lake, far mountains, sun touching the water",
+   "camera": {
+    "shot": "wide to medium two-shot",
+    "angle": "eye level from the road, lake and sun behind them",
+    "start_frame": "high wide over the end of the road, the shore below",
+    "move": "follow her down to the sand, then a slow push towards the two",
+    "end_frame": "two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit"
+   },
+   "lighting": {
+    "palette": "violet",
+    "description": "low sun from the side, ember light on faces",
+    "mood": "tenderness, relief"
+   },
+   "animation": "flames, ripples, coat edges, drifting petals",
+   "transition_out": {
+    "type": "continuous",
+    "how": "the light falls to night while the camera starts to circle them"
+   },
+   "motifs": [
+    "lantern",
+    "red scarf"
+   ],
+   "sync": [
+    {
+     "t": 21.362,
+     "cue": "arrive",
+     "do": "she stops in front of him"
+    },
+    {
+     "t": 22.709,
+     "cue": "pass-light",
+     "do": "his lantern lights"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. wide to medium two-shot, eye level from the road, lake and sun behind them. high wide over the end of the road, the shore below. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: smile. Ilan: 8x8-pixel face, brown skin, dark brown eyes; short tousled brown hair; box-limbed, 32 px tall, 8 px cube head, 4 px arms; wearing a mustard-yellow coat, navy trousers, black boots; a black-framed lantern in his left hand, unlit until Noor lights it. Expression: hope. Action: Noor reaches the shore where Ilan waits by a campfire; she raises her lantern to his and it lights. Setting: the end of the road: a sand shore on a wide mirror-still lake, a small timber boat, a campfire, far block mountains. boat pulled up on the sand, campfire. Foreground: campfire flames low in the frame. Background: mirror lake, far mountains, sun touching the water. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: low sun from the side, ember light on faces. Palette: dusty rose #b98c98, indigo #2c3a78, ember orange #ff9d62. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: tenderness, relief. Continuity: Continues from LR04, which ends on: high wide: Noor small on the road, meadow to the horizon, sun ahead. Must lead into LR06, which opens on: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: high wide over the end of the road, the shore below. Subject motion: Noor reaches the shore where Ilan waits by a campfire; she raises her lantern to his and it lights. Environment motion (subtle, looping): flames, ripples, coat edges, drifting petals. Camera: follow her down to the sand, then a slow push towards the two, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Duration: 5.34s at 30 fps. Sync: at 2.67s she stops in front of him; at 4.02s his lantern lights. Continuity: Continues from LR04, which ends on: high wide: Noor small on the road, meadow to the horizon, sun ahead. Must lead into LR06, which opens on: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Keep unchanged throughout: Noor; Ilan exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  },
+  {
+   "id": "LR06",
+   "t0": 24.033,
+   "t1": 28.2,
+   "section": "S03",
+   "music_event": "band leaves, last bells ring out",
+   "lyric": null,
+   "story_purpose": "The opening image again, no longer lonely",
+   "characters": [
+    {
+     "id": "noor",
+     "expression": "smile"
+    },
+    {
+     "id": "ilan",
+     "expression": "smile"
+    }
+   ],
+   "action": "side by side, they turn to the water and hold the lanterns out",
+   "environment": {
+    "location": "shore",
+    "detail": "night again, but the lamps up the road behind them are all lit"
+   },
+   "foreground": "lantern reflections on the water",
+   "background": "the lit road climbing back to the cottage, stars",
+   "camera": {
+    "shot": "two-shot closing to an extreme close-up",
+    "angle": "high three-quarter, then eye level from the lake",
+    "start_frame": "two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit",
+    "move": "arc round to the lake side, then a slow push in to her lantern",
+    "end_frame": "the lantern flame pattern fills the whole frame"
+   },
+   "lighting": {
+    "palette": "night",
+    "description": "two lanterns and the campfire against blue night",
+    "mood": "rest, together"
+   },
+   "animation": "embers rising, water still",
+   "transition_out": {
+    "type": "end",
+    "how": "last frame equals the first frame, so the video loops"
+   },
+   "motifs": [
+    "lantern",
+    "lamp posts",
+    "red scarf"
+   ],
+   "callback_to": "LR01",
+   "sync": [
+    {
+     "t": 26.703,
+     "cue": "last-bell",
+     "do": "the push-in passes their faces"
+    }
+   ],
+   "image_prompt": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light. two-shot closing to an extreme close-up, high three-quarter, then eye level from the lake. two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Characters: Noor: 8x8-pixel face, warm tan skin, green eyes, small mouth; black jaw-length bob with a straight fringe; box-limbed, 32 px tall, 8 px cube head, slim 3 px arms; wearing a deep-teal wool coat, dark brown trousers and boots, a brick-red scarf with one loose tail; a black-framed amber lantern in her right hand, a small brown satchel. Expression: smile. Ilan: 8x8-pixel face, brown skin, dark brown eyes; short tousled brown hair; box-limbed, 32 px tall, 8 px cube head, 4 px arms; wearing a mustard-yellow coat, navy trousers, black boots; a black-framed lantern in his left hand, unlit until Noor lights it. Expression: smile. Action: side by side, they turn to the water and hold the lanterns out. Setting: the end of the road: a sand shore on a wide mirror-still lake, a small timber boat, a campfire, far block mountains. night again, but the lamps up the road behind them are all lit. Foreground: lantern reflections on the water. Background: the lit road climbing back to the cottage, stars. Recurring objects: lantern: black-framed amber lantern with a 16 px flame pattern; lamp posts: four log lamp posts along the road; red scarf: Noor's brick-red scarf tail, always moving away from where she is going. Lighting: two lanterns and the campfire against blue night. Palette: near-black navy #02040f, slate blue #152346, moon white, amber lantern #ffae52. Rendering: nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face. Mood: rest, together. Continuity: Continues from LR05, which ends on: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Final image of the film. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Subject motion: side by side, they turn to the water and hold the lanterns out. Environment motion (subtle, looping): embers rising, water still. Camera: arc round to the lake side, then a slow push in to her lantern, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: the lantern flame pattern fills the whole frame. Duration: 4.17s at 30 fps. Sync: at 2.67s the push-in passes their faces. Continuity: Continues from LR05, which ends on: two-shot in profile against the lake: Noor left, Ilan right, both lanterns lit. Final image of the film. Keep unchanged throughout: Noor; Ilan exactly as in the start frame (face, hair, outfit, proportions); block edges, texture pixels and background layout; no morphing, no flicker, no new objects.",
+   "negative_prompt": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping",
+   "reference_images": []
+  }
+ ]
+}

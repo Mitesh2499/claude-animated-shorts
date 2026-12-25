@@ -1,0 +1,59 @@
+{
+ "title": "TODO",
+ "style": "voxel-cinematic",
+ "format": {
+  "aspect": "9:16",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30
+ },
+ "scenes": [
+  {
+   "id": "SC01",
+   "t0": 0,
+   "t1": 0,
+   "section": "S01",
+   "music_event": "TODO",
+   "lyric": null,
+   "story_purpose": "TODO",
+   "characters": [
+    {
+     "id": "lead",
+     "outfit": "default",
+     "expression": "neutral"
+    }
+   ],
+   "action": "TODO",
+   "environment": {
+    "location": "place_a",
+    "detail": "TODO"
+   },
+   "foreground": "TODO",
+   "background": "TODO",
+   "camera": {
+    "shot": "TODO",
+    "angle": "TODO",
+    "start_frame": "TODO",
+    "move": "TODO",
+    "end_frame": "TODO",
+    "direction": "TODO"
+   },
+   "lighting": {
+    "palette": "golden",
+    "description": "TODO",
+    "mood": "TODO"
+   },
+   "animation": "TODO",
+   "motifs": [
+    "object_a"
+   ],
+   "sync": [],
+   "transition_out": {
+    "type": "end",
+    "how": "TODO"
+   }
+  }
+ ]
+}
