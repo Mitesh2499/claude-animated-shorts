@@ -20,7 +20,7 @@ A usable logline has a person, a want, an obstacle and a change: "A keeper carri
 | Outro | consequence; the opening image, now meaning something else |
 
 If the song has a different form, follow the song. Repeated choruses must not repeat pictures: same place, later stage of the story.
-In a 3-4 minute song expect 12-30 scenes; in a 30 s one, 4-7.
+In a 3-4 minute song expect 12-30 scenes; in a 30 s one, 4-7 scenes holding 8-14 different pictures (`keep-watching.md`).
 
 ## Visual means
 - **Motif:** 2-3 objects that change state (lit / dead / shared). Each appears at least twice; the last time must differ.

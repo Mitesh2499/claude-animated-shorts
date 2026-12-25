@@ -88,6 +88,17 @@ def check(p):
             elif near(v["t"], beats + phr + [e["t"] for e in song["events"]]) > 2.5 / fps and not v.get("off_beat_reason"): R.append(f"{n}: sync point {v['t']} is on no beat, word or event")
         if i and near(s["t0"], downs) > 2.5 / fps and near(s["t0"], phr) > 2.5 / fps and not s.get("off_beat_reason"):
             R.append(f"{n}: starts {near(s['t0'], downs):.2f} s from a downbeat and on no phrase edge (retime or give off_beat_reason)")
+    new = sorted([(s["t0"], "place") for i, s in enumerate(S) if i] + [(v["t"], v["new"]) for s in S for v in s.get("sync", []) if v.get("new")])
+    if not any(v.get("new") for s in S for v in s.get("sync", [])): R.append("no sync point says what is `new`: a reel needs something new every 3 s (references/keep-watching.md)")
+    else:
+        for kinds, lim, what in ((None, 3, "nothing new"), (("place", "view"), 6, "no new place or view")):
+            ts = [0] + [t for t, k in new if not kinds or k in kinds] + [dur]
+            for a, b in zip(ts, ts[1:]):
+                if b - a > lim + tol and not any(s.get("hold_reason") and s["t0"] < b and s["t1"] > a for s in S): R.append(f"{what} from {a:.1f} to {b:.1f} s (add an idea, or hold_reason on the scene)")
+        if new[0][0] > 1 + tol: R.append(f"the first new thing comes at {new[0][0]:.1f} s: open with movement inside the first second")
+        if new[-1][0] < dur * 0.85: R.append("nothing new in the last 15 %: keep one surprise for the end")
+        bad = sorted({k for _, k in new} - {"place", "view", "thing", "action", "word-form", "light"})
+        if bad: F.append(f"unknown `new` value: {', '.join(bad)}")
     L = [s["t1"] - s["t0"] for s in S]
     if len(L) > 3 and st.pstdev(L) / st.mean(L) < 0.15: R.append("scene lengths are nearly uniform: let the music set the pacing")
     cuts = [s["t1"] for s in S[:-1] if s["transition_out"].get("type") == "cut"]

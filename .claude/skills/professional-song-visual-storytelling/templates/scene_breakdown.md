@@ -18,6 +18,6 @@ One entry per scene, contiguous from 0 to the exact song length. You write 1-12;
 | 12 | `transition_out` | `{type, how, seconds?}` |
 | 13-15 | `image_prompt`, `video_prompt`, `negative_prompt` | compiled |
 
-Optional: `motifs` (from the bible), `callback_to` (earlier scene id), `sync: [{t, cue?, do}]` (`cue` names are used by the film code), `avoid` (extra negatives), `set`.
+Optional: `motifs` (from the bible), `callback_to` (earlier scene id), `sync: [{t, cue?, do, new?}]` (`cue` names are used by the film code; `new`: `place`, `view`, `thing`, `action`, `word-form` or `light`, see `references/keep-watching.md`), `hold_reason` (why a scene may stay still), `avoid` (extra negatives), `set`.
 
 Before `check`: does each `end_frame` equal or lead into the next `start_frame`? Do lengths vary? Does the `story_purpose` column read as a story?

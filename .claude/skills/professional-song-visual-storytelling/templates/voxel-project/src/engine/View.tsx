@@ -11,14 +11,14 @@ import { cancelRender, continueRender, delayRender, getInputProps, useCurrentFra
 import { Shot } from "./camera";
 export type Pic = { scene: THREE.Scene; shot: Shot; exposure: number; saturation: number; /** opens dark areas: 0 = off, 0.3 = strong */ lift?: number; /** colours the dull parts only, leaves vivid ones alone: 0 = off */ vibrance?: number; fade?: number; bloom?: number; /** name of whatever fills a point, or null: guards the camera against flying through things */ solid?: (p: THREE.Vector3) => string | null };
 /** a film returns one picture, or two with a weight while a dissolve runs */
-export type Film = { frame: (t: number) => { a: Pic; b?: Pic; k?: number } };
+export type Film = { frame: (t: number) => { a: Pic; b?: Pic; k?: number; /** x sub-frames, for very fast camera moves (sequence() sets it) */ boost?: number } };
 const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const GRADE = { uniforms: { tDiffuse: { value: null }, ex: { value: 1 }, sat: { value: 1 }, fade: { value: 0 }, lift: { value: 0 }, vib: { value: 0 } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }",
   fragmentShader: `varying vec2 v; uniform sampler2D tDiffuse; uniform float ex, sat, fade, lift, vib; vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
   void main(){ vec3 c = texture2D(tDiffuse, v).rgb * ex * .82; c = aces(c); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, sat); if (vib > 0.) { float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)); c = mix(vec3(l), c, 1. + vib * (1. - clamp((hi - lo) / max(hi, .001), 0., 1.))); } c += vec3(-.004, .0, .012) * (1. - l); c = pow(max(c, 0.), vec3(1./2.2)); if (lift > 0.) { float y = dot(c, vec3(.2126,.7152,.0722)); c *= 1. + lift * 1.6 * pow(1. - clamp(y, 0., 1.), 3.); } vec2 q = v - .5; c *= 1. - dot(q, q) * .42; c *= 1. - fade; c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5) / 255.; gl_FragColor = vec4(c, 1.); }` };
 
 export const View: React.FC<{ make: () => Film }> = ({ make }) => {
-  const f = useCurrentFrame(), { width: W, height: H, fps } = useVideoConfig(), ref = useRef<HTMLCanvasElement>(null), p = getInputProps() as { samples?: number; scale?: number; preview?: boolean }, N = p.samples ?? 12, S = p.scale ?? 1;
+  const f = useCurrentFrame(), { width: W, height: H, fps } = useVideoConfig(), ref = useRef<HTMLCanvasElement>(null), p = getInputProps() as { samples?: number; scale?: number; preview?: boolean }, N0 = p.samples ?? 12, S = p.scale ?? 1;
   const film = useMemo(make, [make]), kit = useRef<any>(null);
   useLayoutEffect(() => {
     const h = delayRender(`voxel frame ${f}`);
@@ -30,7 +30,7 @@ export const View: React.FC<{ make: () => Film }> = ({ make }) => {
         kit.current = { r, one, acc, add, comp, bloom, grade, cam: new THREE.PerspectiveCamera(45, W / H, 0.05, 900), w, hh };
       }
       const { r, one, acc, add, comp, bloom, grade, cam, w, hh } = kit.current as any, right = new THREE.Vector3(), up = new THREE.Vector3(), fw = new THREE.Vector3(); r.setRenderTarget(acc); r.setClearColor(0, 1); r.clear();
-      let mid: Pic | null = null;
+      const N = N0 > 1 ? Math.round(N0 * (film.frame(f / fps).boost ?? 1)) : 1; let mid: Pic | null = null;
       for (let i = 0; i < N; i++) {
         const t = Math.max(0, (f + (N > 1 ? ((i + 0.5) / N - 0.5) * 0.5 : 0)) / fps), q = film.frame(t); if (i === N >> 1) { mid = q.a; const hit = q.a.solid?.(q.a.shot.pos); if (hit) { const msg = `camera is inside ${hit} at ${t.toFixed(2)} s (frame ${f})`; if (p.preview) console.log("HIT " + msg); else throw new Error(msg + ": move the key"); } } // 180 degree shutter
         for (const [pic, k] of [[q.a, 1 - (q.k ?? 0)], [q.b, q.k ?? 0]] as [Pic | undefined, number][]) {

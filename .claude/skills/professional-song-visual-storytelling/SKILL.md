@@ -18,6 +18,7 @@ description: Turn ONE complete song (mp3/wav/m4a) into ONE finished cinematic st
 7. **Original story and designs.** The reference videos teach look and craft; do not copy their characters, scenes or creator tag.
 
 8. **Bright by default.** Reels are watched small, on phones, between brighter posts. Follow `references/colour-for-reels.md` and its targets unless the story needs the dark.
+9. **Something new all the time.** A new place, view, thing or action at least every 3 s, hidden joins, words that are objects. Read `references/keep-watching.md` before the storyboard; movement alone does not count.
 
 ## Workflow
 Do the phases in order. Each ends with something you check.
@@ -44,24 +45,25 @@ Read `song_breakdown.md`, look at `song_map.png`, then fill `role` and `emotion`
 No image or video generator is installed in this project. The code route needs none, and it keeps characters identical and pixels stable by construction, so prefer it for voxel work. For the generator route, `references/generation.md`.
 
 ### 3. Story -> `docs/visual_story.md`
-Read `references/directing.md`, then write logline, want, cost, turn, ending, motifs and the emotional curve against the song's sections. Think of three different concepts and pick the one that needs *this* song. Fill it in before any storyboard.
+Read `references/directing.md`, then write logline, want, cost, turn, ending, motifs, the object that runs through the film, and the emotional curve against the song's sections. Think of three different concepts and pick the one that needs *this* song. Fill it in before any storyboard.
 
 ### 4. Bible -> `bible.json`
 Characters (text + 8x8 face pixels + colours), locations, palettes, motifs, style block. Guide: `docs/character_design.md`. Render or generate one reference sheet per character and look at it before going on.
 
 ### 5. Storyboard -> `storyboard.json`
-Every scene carries all 15 fields (`docs/scene_breakdown.md`). Then:
+Every scene carries all 15 fields (`docs/scene_breakdown.md`). Mark what is `new` at each sync point (`references/keep-watching.md`). Then:
 ```bash
 py -3.10 $SK/scripts/storyboard.py prompts .  && py -3.10 $SK/scripts/storyboard.py check . && py -3.10 $SK/scripts/storyboard.py timeline .
 ```
-`check` fails on gaps, wrong length, unknown characters/outfits, uncompiled prompts and lyrics that are not in the song. It flags uniform pacing, off-beat borders, motifs without a payoff. Fix every FAIL; answer every REVIEW. Show the user the story and storyboard here if they are around: this is the cheap moment to change direction.
+`check` fails on gaps, wrong length, unknown characters/outfits, uncompiled prompts and lyrics that are not in the song. It flags stretches with nothing new, uniform pacing, off-beat borders, motifs without a payoff. Fix every FAIL; answer every REVIEW. Show the user the story and storyboard here if they are around: this is the cheap moment to change direction.
 
 ### 6. Make the picture
-**Code route** (`references/voxel-engine.md`): write `src/film.ts`, then go up the ladder and look at the result at every rung.
+**Code route** (`references/voxel-engine.md`; joins between worlds: `engine/stage.ts`): write `src/film.ts`, then go up the ladder and look at the result at every rung.
 ```bash
 node scripts/render.mjs stills  out/stills/s_ 0,120,240      # composition, one per scene start / middle / end
 node scripts/render.mjs preview out/preview.mp4              # whole film, quarter size: staging, collisions
 node scripts/render.mjs video   out/picture.mp4              # final
+py -3.10 $SK/scripts/pace.py out/preview.mp4 C:/Projects/claude-animated-shorts/Raw/songs_visually/*.mp4   # enough new pictures?
 ```
 **Generator route**: clips named `clips/<scene_id>.mp4`, made from the compiled prompts and approved start frames.
 
@@ -80,7 +82,8 @@ Fix FAILs, then open `out/qa/scenes.jpg` and `transitions.jpg` and go through `d
 Give the path, length, story in two sentences, what was verified by measurement, and what only the user can judge (how the sync feels, lyrics accuracy). If the song is not the user's own, mention once that publishing needs the rights.
 
 ## Files
-- `scripts/` new_project, analyse_song, storyboard (prompts / check / timeline), assemble, qa_music_video
+- `scripts/` new_project, analyse_song, storyboard (prompts / check / timeline), assemble, qa_music_video, pace (new pictures per 10 s, against the references)
 - `templates/*.md` working documents, copied into each project's `docs/`; `templates/*.json` blank bible and storyboard; `templates/voxel-project/` the render engine
 - `examples/lantern-road/` complete worked example with its own synthesised song. Build it with `new_project.py <dest> --example`
-- `references/frames/` stills from the two reference videos, for style study only
+- `examples/transition-lab/` every join and word form in one 20 s film: copy its `film.ts` into an `--example` project
+- `references/frames/` stills from the four reference videos, for style study only

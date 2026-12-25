@@ -6,7 +6,7 @@
 3. **Events** (lift, pause, strongest accents) carry the reveals.
 4. **Beats** carry small things only: a lamp lighting, a footfall, a light swell.
 
-Aim for about one deliberate sync point every 2-4 s, and leave whole phrases with none. If everything hits, nothing does.
+Aim for about one deliberate sync point every 1-3 s in a reel (2-4 s in a full-length song), each bringing something *new* (`keep-watching.md`), and one planned quiet before the biggest moment. New is not the same as loud: a look or a wink counts. If everything hits hard, nothing does.
 
 ## Rules
 - Scenes start on a downbeat or a phrase edge, within 2 frames. If you break this on purpose, write `off_beat_reason`.
@@ -27,7 +27,7 @@ Aim for about one deliberate sync point every 2-4 s, and leave whole phrases wit
 | `fade` | through black: chapter end | centred on the border |
 | `end` | last scene only | |
 
-The default style is unbroken: use `continuous` and `match`. Over a full-length song a few true changes of world are fine; hide them in full-frame darkness, a texture filling the frame, or a surface being crossed.
+The default style *looks* unbroken: use `continuous` and `match`. Whip, dive, wipe, iris and flash from `engine/stage.ts` are all `match` (name the kind in `how`). Change worlds often in a reel; hide the change in full-frame darkness, a texture filling the frame, or a surface being crossed.
 
 ## Clips from a generator
 A clip needs the scene length plus half of each neighbouring dissolve. Up to 1.25x slow-down is applied automatically; anything shorter is refused: regenerate it. Never freeze or loop a clip to fill time.

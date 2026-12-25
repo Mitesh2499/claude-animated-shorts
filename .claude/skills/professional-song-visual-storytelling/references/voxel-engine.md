@@ -10,6 +10,7 @@
 | `character.ts` | `Character(name, look)`, `pose()`, `expression`, `hang()` for carried objects |
 | `props.ts` | lantern, lamp post, boat, campfire, trees, cottage, `part()` for new ones |
 | `sky.ts` | `MOODS`, `mixMood`, `Sky`, `makeWater` (also ice), `particles` |
+| `stage.ts` | `sequence(worlds)` with hidden joins (whip, dive, wipe, iris, flash), `landAt`, `popAt`, `signBoard`, `curtain`, `lensMount` |
 | `camera.ts` | `cameraAt(keys, t)`: smooth, never overshoots a key |
 | `View.tsx` | sub-frame accumulation (motion blur + depth of field + anti-aliasing), bloom, grade |
 
@@ -17,11 +18,11 @@
 `makeFilm()` builds the world once and returns `frame(t)`. **`frame(t)` must be a pure function of `t`**: frames render in parallel and out of order, several times each. No `Math.random`, no counters, no "previous frame".
 Inside `frame`: pose characters -> set lights and props -> choose the mood -> `cameraAt` -> `sky.apply` -> water and particles -> return the picture.
 
-- **Several places:** make one `THREE.Scene` and `Sky` per world, return the one that is on. For a dissolve return `{ a, b, k }`.
+- **Several places:** make one `THREE.Scene` and `Sky` per world, use `sequence()` from `stage.ts` (times from `scene()`; give each world its own keys that start before and end after it). Fast joins raise the sub-frames by themselves, so those frames cost 2-4 times more. For a dissolve return `{ a, b, k }`.
 - **Dissolve wave:** build two grids of the same ground, `mesh({ wave: -1 })` old and `mesh({ wave: 1 })` new, and grow `U.uWave` (x, z, radius).
 - **World breaks apart / rebuilds:** `mesh({ lift: true })` and `plants(..., { lift: true })`, then drive `U.uLift` (centre x, centre z, front radius, height) and `U.uPull` (drift x, y, z, share swallowed). It is reversible: run the radius back to rebuild. Keep such grids 2-3 layers thin, and raise the swallowed share before a big picture, or debris hides it.
 - **Eclipse:** `MOODS.eclipse`, and `mood.eclipse` 0..1 slides a black disc over the sun. Bright words inside the disc read very well.
-- **Flying words:** `flyWord("END", { block, size, maxWidth, glow, from, to })`, `update(kIn, kOut)`: assembles from loose blocks and breaks up again.
+- **Flying words:** `flyWord("END", { block, size, maxWidth, glow, from, to })`, `update(kIn, kOut)`: assembles from loose blocks and breaks up again. `wrap: r` bends it round a cylinder (put the group at the surface; keep `maxWidth` under about 1.7 r or the ends turn away), `arch: r` over a circle.
 - **Hidden change of place:** go black around a character with only their lamp lit, move character and camera together (keys relative to the character), light the new place.
 - **Words:** `const w = wordBlocks("LIGHT", { block: "gold", size: 3, maxWidth: 5 })`, add `w.group`, call `w.reveal((t - word("light").t0) / 0.4)`.
 - **Camera keys** can ride with a character: `pos: (t) => ...`. In 9:16 the horizontal view is only about 26 degrees at `fov` 45: keep `look` on or near the subject while circling, or it leaves the frame.
