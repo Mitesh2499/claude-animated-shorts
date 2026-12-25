@@ -9,13 +9,13 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import { cancelRender, continueRender, delayRender, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { Shot } from "./camera";
-export type Pic = { scene: THREE.Scene; shot: Shot; exposure: number; saturation: number; fade?: number; bloom?: number; /** name of whatever fills a point, or null: guards the camera against flying through things */ solid?: (p: THREE.Vector3) => string | null };
+export type Pic = { scene: THREE.Scene; shot: Shot; exposure: number; saturation: number; /** opens dark areas: 0 = off, 0.3 = strong */ lift?: number; /** colours the dull parts only, leaves vivid ones alone: 0 = off */ vibrance?: number; fade?: number; bloom?: number; /** name of whatever fills a point, or null: guards the camera against flying through things */ solid?: (p: THREE.Vector3) => string | null };
 /** a film returns one picture, or two with a weight while a dissolve runs */
 export type Film = { frame: (t: number) => { a: Pic; b?: Pic; k?: number } };
 const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-const GRADE = { uniforms: { tDiffuse: { value: null }, ex: { value: 1 }, sat: { value: 1 }, fade: { value: 0 } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }",
-  fragmentShader: `varying vec2 v; uniform sampler2D tDiffuse; uniform float ex, sat, fade; vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-  void main(){ vec3 c = texture2D(tDiffuse, v).rgb * ex * .82; c = aces(c); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, sat); c += vec3(-.004, .0, .012) * (1. - l); c = pow(max(c, 0.), vec3(1./2.2)); vec2 q = v - .5; c *= 1. - dot(q, q) * .42; c *= 1. - fade; c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5) / 255.; gl_FragColor = vec4(c, 1.); }` };
+const GRADE = { uniforms: { tDiffuse: { value: null }, ex: { value: 1 }, sat: { value: 1 }, fade: { value: 0 }, lift: { value: 0 }, vib: { value: 0 } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }",
+  fragmentShader: `varying vec2 v; uniform sampler2D tDiffuse; uniform float ex, sat, fade, lift, vib; vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+  void main(){ vec3 c = texture2D(tDiffuse, v).rgb * ex * .82; c = aces(c); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, sat); if (vib > 0.) { float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)); c = mix(vec3(l), c, 1. + vib * (1. - clamp((hi - lo) / max(hi, .001), 0., 1.))); } c += vec3(-.004, .0, .012) * (1. - l); c = pow(max(c, 0.), vec3(1./2.2)); if (lift > 0.) { float y = dot(c, vec3(.2126,.7152,.0722)); c *= 1. + lift * 1.6 * pow(1. - clamp(y, 0., 1.), 3.); } vec2 q = v - .5; c *= 1. - dot(q, q) * .42; c *= 1. - fade; c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5) / 255.; gl_FragColor = vec4(c, 1.); }` };
 
 export const View: React.FC<{ make: () => Film }> = ({ make }) => {
   const f = useCurrentFrame(), { width: W, height: H, fps } = useVideoConfig(), ref = useRef<HTMLCanvasElement>(null), p = getInputProps() as { samples?: number; scale?: number; preview?: boolean }, N = p.samples ?? 12, S = p.scale ?? 1;
@@ -40,7 +40,7 @@ export const View: React.FC<{ make: () => Film }> = ({ make }) => {
           r.shadowMap.needsUpdate = i === 0 || !!q.b; r.setRenderTarget(one); r.setClearColor(0, 1); r.clear(); r.render(pic.scene, cam); r.autoClear = false; add.material.uniforms.k.value = k / N; r.setRenderTarget(acc); add.render(r); r.autoClear = true;
         }
       }
-      grade.uniforms.ex.value = mid!.exposure; grade.uniforms.sat.value = mid!.saturation; grade.uniforms.fade.value = mid!.fade ?? 0; bloom.strength = mid!.bloom ?? 0.32; r.setRenderTarget(null); comp.render(); r.getContext().finish(); continueRender(h);
+      grade.uniforms.ex.value = mid!.exposure; grade.uniforms.sat.value = mid!.saturation; grade.uniforms.fade.value = mid!.fade ?? 0; grade.uniforms.lift.value = mid!.lift ?? 0; grade.uniforms.vib.value = mid!.vibrance ?? 0; bloom.strength = mid!.bloom ?? 0.32; r.setRenderTarget(null); comp.render(); r.getContext().finish(); continueRender(h);
     } catch (e) { cancelRender(e); }
   }, [f]);
   return <canvas ref={ref} style={{ width: W, height: H }} />;

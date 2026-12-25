@@ -19,6 +19,10 @@ Inside `frame`: pose characters -> set lights and props -> choose the mood -> `c
 
 - **Several places:** make one `THREE.Scene` and `Sky` per world, return the one that is on. For a dissolve return `{ a, b, k }`.
 - **Dissolve wave:** build two grids of the same ground, `mesh({ wave: -1 })` old and `mesh({ wave: 1 })` new, and grow `U.uWave` (x, z, radius).
+- **World breaks apart / rebuilds:** `mesh({ lift: true })` and `plants(..., { lift: true })`, then drive `U.uLift` (centre x, centre z, front radius, height) and `U.uPull` (drift x, y, z, share swallowed). It is reversible: run the radius back to rebuild. Keep such grids 2-3 layers thin, and raise the swallowed share before a big picture, or debris hides it.
+- **Eclipse:** `MOODS.eclipse`, and `mood.eclipse` 0..1 slides a black disc over the sun. Bright words inside the disc read very well.
+- **Flying words:** `flyWord("END", { block, size, maxWidth, glow, from, to })`, `update(kIn, kOut)`: assembles from loose blocks and breaks up again.
+- **Hidden change of place:** go black around a character with only their lamp lit, move character and camera together (keys relative to the character), light the new place.
 - **Words:** `const w = wordBlocks("LIGHT", { block: "gold", size: 3, maxWidth: 5 })`, add `w.group`, call `w.reveal((t - word("light").t0) / 0.4)`.
 - **Camera keys** can ride with a character: `pos: (t) => ...`. In 9:16 the horizontal view is only about 26 degrees at `fov` 45: keep `look` on or near the subject while circling, or it leaves the frame.
 - **Collision guard:** return `solid: (p) => name | null`. Preview lists every collision; the final render stops at the first.

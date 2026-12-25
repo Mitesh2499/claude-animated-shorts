@@ -14,7 +14,7 @@ Aim for about one deliberate sync point every 2-4 s, and leave whole phrases wit
 - Vary scene lengths. Long, short, long. `check` flags near-uniform lengths.
 - Hold stillness through real pauses. Do not fill silence.
 - Walking looks right when the step rate is close to the beat or half of it; do not snap each step to a beat.
-- Words appear with the voice: `word("...").t0`. Never earlier, at most 2 frames later.
+- Words appear with the voice: `word("...").t0`. A word that assembles or rises must be *readable* on the sung start, so begin its animation about 80 % of its length earlier. A word that simply appears: never earlier, at most 2 frames later.
 - Resolve on the last phrase: the last deliberate action lands on the final note; the ring-out gets a slow move or a hold. The picture ends with the audio, not before.
 
 ## Transitions

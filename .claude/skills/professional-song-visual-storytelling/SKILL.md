@@ -17,6 +17,8 @@ description: Turn ONE complete song (mp3/wav/m4a) into ONE finished cinematic st
 6. **Never invent lyrics.** Only words in `song.json` may appear. Machine-heard words are guesses until the user or a lyric sheet confirms them.
 7. **Original story and designs.** The reference videos teach look and craft; do not copy their characters, scenes or creator tag.
 
+8. **Bright by default.** Reels are watched small, on phones, between brighter posts. Follow `references/colour-for-reels.md` and its targets unless the story needs the dark.
+
 ## Workflow
 Do the phases in order. Each ends with something you check.
 

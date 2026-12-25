@@ -11,7 +11,7 @@ export class Lantern {
     const map = spriteTex(GLASS, { k: "#2a1c12", a: "#8a3a10", b: "#bd5512", c: "#e0801f", d: "#f7a838", e: "#ffe2a0" }); this.mat = new THREE.MeshLambertMaterial({ map, emissive: "#ffffff", emissiveMap: map }); const s = size, b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), this.mat); b.position.y = -s * 0.75;
     this.group.add(b, part(s * 1.16, s * 0.14, s * 1.16, "ink", 0, -s * 0.2, 0), part(s * 1.16, s * 0.12, s * 1.16, "ink", 0, -s * 1.29, 0), part(s * 0.5, s * 0.16, s * 0.5, "ink", 0, -s * 0.06, 0)); this.light = new THREE.PointLight("#ffae52", 0, reach, 1.6); this.light.position.y = -s * 0.75; this.group.add(this.light);
   }
-  set(k: number, power = 4.5) { this.mat.emissiveIntensity = 0.02 + 0.62 * k; this.light.intensity = power * k; }
+  set(k: number, power = 4.5) { this.mat.emissiveIntensity = 0.02 + 0.62 * k; this.mat.color.setScalar(0.22 + 0.78 * Math.min(1, k)); this.light.intensity = power * k; }
 }
 export const lampPost = () => { const g = new THREE.Group(), l = new Lantern(0.5, 11); g.add(part(0.22, 3, 0.22, "log", 0, 1.5, 0), part(1, 0.2, 0.2, "log", 0.4, 2.9, 0)); l.group.position.set(0.75, 2.8, 0); g.add(l.group); return { group: g, lamp: l }; };
 export const boat = () => { const v = new Voxels(); for (let z = 0; z < 14; z++) { const w = Math.round(3.4 * Math.sin(Math.PI * Math.min(1, (z + 1.6) / 11)) + 0.4), up = z > 11 ? 2 : z < 1 ? 1 : 0; for (let x = -w; x <= w; x++) { v.set(x, 0, z, "darkPlanks"); if (Math.abs(x) === w || z === 0 || z === 13) v.box(x, 1, z, x, 2 + up, z, "planks"); } if (z === 4 || z === 8) v.box(-w + 1, 1, z, w - 1, 1, z, "planks"); } const m = v.mesh(); m.scale.setScalar(0.32); return m; };

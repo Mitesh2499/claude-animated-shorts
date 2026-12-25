@@ -7,7 +7,7 @@ export const rnd = (...n: number[]) => { let h = 2166136261; for (const v of n) 
 export const noise2 = (x: number, y: number, s = 0) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, f = (t: number) => t * t * (3 - 2 * t); return mix(mix(rnd(i, j, s), rnd(i + 1, j, s), f(u)), mix(rnd(i, j + 1, s), rnd(i + 1, j + 1, s), f(u)), f(v)); };
 
 /** uniforms every patched material shares */
-export const U = { uT: { value: 0 }, uWave: { value: new THREE.Vector3(0, 0, -1) } }; // wave: centre x, centre z, radius
+export const U = { uT: { value: 0 }, uWave: { value: new THREE.Vector3(0, 0, -1) }, uLift: { value: new THREE.Vector4(0, 0, -10, 12) }, uPull: { value: new THREE.Vector4(0, 0, 0, 0) } }; // wave: centre x, centre z, radius. lift: centre x, centre z, front radius, height; pull: where loose blocks drift, w = share of them swallowed (0..1)
 
 const canvasTex = (w: number, h: number, draw: (x: number, y: number) => string | null) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!;
@@ -40,18 +40,25 @@ export const blockTex = (name: string) => { if (!texCache.has(name)) { const s =
 export const EMISSIVE: Record<string, number> = { lava: 2.2, window: 1.8, portal: 1.2 };
 
 /** wave: +1 = visible only inside the wave radius, -1 = only outside. The border dissolves in 1/8-block pixels, like reference A at 3.3 s. */
-type Opt = { wave?: 0 | 1 | -1; wind?: number };
-const patch = (m: THREE.Material, { wave = 0, wind = 0 }: Opt) => {
-  if (!wave && !wind) return m;
+type Opt = { wave?: 0 | 1 | -1; wind?: number; lift?: boolean };
+const LIFT = `uniform vec4 uLift; uniform vec4 uPull; float lh(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+  float liftK(vec3 c){ return 1. - exp(-.14 * max(0., uLift.z - distance(c.xz, uLift.xy) - lh(c) * 6.)); }
+  mat3 liftR(vec3 c, float k){ vec3 a = normalize(vec3(lh(c + 3.), lh(c + 5.), lh(c + 7.)) - .5); float g = k * (lh(c + 11.) - .5) * 9. + k * uT * (lh(c + 13.) - .5) * .8, s = sin(g), o = cos(g), i = 1. - o; return mat3(o + a.x*a.x*i, a.y*a.x*i + a.z*s, a.z*a.x*i - a.y*s, a.x*a.y*i - a.z*s, o + a.y*a.y*i, a.z*a.y*i + a.x*s, a.x*a.z*i + a.y*s, a.y*a.z*i - a.x*s, o + a.z*a.z*i); }
+  vec3 liftP(vec3 p, vec3 c){ float k = liftK(c); if (k <= 0.) return p; float h = lh(c + 17.); return liftR(c, k) * (p - c) * (1. - .35 * k) * (1. - smoothstep(0., .25, uPull.w * 1.25 - lh(c + 29.)) * step(.001, uPull.w)) + c + vec3((lh(c + 19.) - .5) * 9., uLift.w * (.25 + .95 * h), (lh(c + 23.) - .5) * 5.) * k + uPull.xyz * k * k * (.35 + .65 * h); }
+`;
+const patch = (m: THREE.Material, { wave = 0, wind = 0, lift = false }: Opt) => {
+  if (!wave && !wind && !lift) return m;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, U);
-    s.vertexShader = "uniform float uT; varying vec3 vWP;\n" + s.vertexShader
+    const cell = `vec3 cc = vec3(0.);\n#ifdef USE_INSTANCING\ncc = vec3(floor(instanceMatrix[3].x) + .5, floor(instanceMatrix[3].y + .01) - .5, floor(instanceMatrix[3].z) + .5);\n#else\ncc = cell;\n#endif\n`;
+    s.vertexShader = "uniform float uT; varying vec3 vWP;\n" + (lift ? LIFT + "#ifndef USE_INSTANCING\nattribute vec3 cell;\n#endif\n" : "") + s.vertexShader
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${wind ? `{ float px = 0., pz = 0.;\n#ifdef USE_INSTANCING\npx = instanceMatrix[3].x; pz = instanceMatrix[3].z;\n#endif\nfloat k = ${wind.toFixed(3)} * max(0., position.y); transformed.x += k * (sin(uT * 1.5 + px * .35 + pz * .22) + .35 * sin(uT * 3.7 + px * 1.3)); transformed.z += k * .5 * sin(uT * 1.1 + pz * .4); }` : ""}`)
-      .replace("#include <project_vertex>", "#include <project_vertex>\n{ vec4 q = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nq = instanceMatrix * q;\n#endif\nvWP = (modelMatrix * q).xyz; }");
+      .replace("#include <project_vertex>", lift ? `vec4 lq = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nlq = instanceMatrix * lq;\n#endif\n{ ${cell} lq.xyz = liftP(lq.xyz, cc); } vWP = lq.xyz; vec4 mvPosition = modelViewMatrix * lq; gl_Position = projectionMatrix * mvPosition;` : "#include <project_vertex>\n{ vec4 q = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nq = instanceMatrix * q;\n#endif\nvWP = (modelMatrix * q).xyz; }")
+      .replace("#include <worldpos_vertex>", lift ? "vec4 worldPosition = lq;" : "#include <worldpos_vertex>");
     s.fragmentShader = "uniform vec3 uWave; varying vec3 vWP; float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }\n" + s.fragmentShader
       .replace("#include <map_fragment>", `#include <map_fragment>\n${wave ? `{ vec3 c = floor(vWP * 8. + .01); float d = distance(vWP.xz, uWave.xy) + (h31(c) - .5) * 5.; if (${wave > 0 ? "d > uWave.z" : "d <= uWave.z"}) discard; }` : ""}`);
   };
-  m.customProgramCacheKey = () => `v${wave}w${wind}${m.type}`; return m;
+  m.customProgramCacheKey = () => `v${wave}w${wind}l${lift}${m.type}`; return m;
 };
 const matCache = new Map<string, THREE.Material>();
 export const blockMat = (name: string, o: Opt = {}) => {
