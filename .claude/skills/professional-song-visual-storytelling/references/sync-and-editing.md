@@ -27,7 +27,7 @@ Aim for about one deliberate sync point every 1-3 s in a reel (2-4 s in a full-l
 | `fade` | through black: chapter end | centred on the border |
 | `end` | last scene only | |
 
-The default style *looks* unbroken: use `continuous` and `match`. Whip, dive, wipe, iris and flash from `engine/stage.ts` are all `match` (name the kind in `how`). Change worlds often in a reel; hide the change in full-frame darkness, a texture filling the frame, or a surface being crossed.
+The default style *looks* unbroken: use `continuous` and `match`. Whip, dive, wipe, iris, flash and melt from `engine/stage.ts` are all `match` (name the kind in `how`). Change worlds often in a reel; hide the change in full-frame darkness, a texture filling the frame, or a surface being crossed.
 
 ## Clips from a generator
 A clip needs the scene length plus half of each neighbouring dissolve. Up to 1.25x slow-down is applied automatically; anything shorter is refused: regenerate it. Never freeze or loop a clip to fill time.

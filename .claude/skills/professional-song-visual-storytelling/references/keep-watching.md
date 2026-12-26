@@ -37,6 +37,7 @@ Aika Dajiba keeps one street and one camera distance for its first 9.5 s and rep
 | Fly into the bangle / eye / ring, out of another thing of the same colour | `{ type: "dive", into, outOf }` | "inside her thoughts", a new chapter |
 | Curtain or cart crosses the lens | `{ type: "wipe", mesh? }` | the world is swapped behind it |
 | Circle closes on black, opens elsewhere | `{ type: "iris", into, outOf }` | the breath before a big picture |
+| Slow dissolve while the subject keeps its place, size and movement | `{ type: "melt", dur: 0.5-0.8 }` | smooth, flowing songs: change the world on the downbeat, never the subject. Each world needs its own copy of the subject |
 | Explosion to white | `{ type: "flash" }` | the hardest hit; once per film |
 | Backdrop drops in behind the same people | `landAt(t, t0)` on a group | new place while the acting goes on |
 | Sign flips open | `signBoard(word)` + `popAt(t, t0)` | words on the beat |

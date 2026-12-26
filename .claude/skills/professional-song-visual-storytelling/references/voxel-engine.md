@@ -10,7 +10,7 @@
 | `character.ts` | `Character(name, look)`, `pose()`, `expression`, `hang()` for carried objects |
 | `props.ts` | lantern, lamp post, boat, campfire, trees, cottage, `part()` for new ones |
 | `sky.ts` | `MOODS`, `mixMood`, `Sky`, `makeWater` (also ice), `particles` |
-| `stage.ts` | `sequence(worlds)` with hidden joins (whip, dive, wipe, iris, flash), `landAt`, `popAt`, `signBoard`, `curtain`, `lensMount` |
+| `stage.ts` | `sequence(worlds)` with hidden joins (whip, dive, wipe, iris, flash, melt), `landAt`, `popAt`, `signBoard`, `curtain`, `lensMount` |
 | `camera.ts` | `cameraAt(keys, t)`: smooth, never overshoots a key |
 | `View.tsx` | sub-frame accumulation (motion blur + depth of field + anti-aliasing), bloom, grade |
 
