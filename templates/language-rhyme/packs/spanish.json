@@ -1,0 +1,34 @@
+{
+  "id": "spanish", "lang": "Spanish", "langNative": "Español", "nativeScript": false, "rhyme": "ato", "handle": "",
+  "voice": { "elder": "es-MX-DaliaNeural", "elderPitch": "-14Hz", "elderRate": "+4%", "kid": "en-US-AnaNeural", "kidPitch": "+0Hz", "kidRate": "+4%" },
+  "look": { "place": "pueblo",
+    "kid": { "hair": "short", "skin": "#d99a6c", "dress": "#ff7a3d", "trim": "#fff3d6", "ribbon": "#ffd23f", "bindi": false },
+    "elder": { "garment": "dress", "skin": "#cf8f62", "dress": "#7048e8", "trim": "#ff9ec4", "blouse": "#e8590c", "bindi": false, "gajra": false } },
+  "cast": { "thief": "cat", "suspects": ["duck", "crow", "cat"] },
+  "treat": "cookie",
+  "hook": { "big": "Spanish is easy, right?", "small": "8 words. 1 missing cookie.", "say": "Spanish is easy, right?" },
+  "easy": { "t": "¡Facilísimo!", "n": "", "g": "Super easy!" },
+  "words": [
+    { "en": "Duck", "t": "Pato", "n": "", "prop": "duck", "gag": "queue" },
+    { "en": "Plate", "t": "Plato", "n": "", "prop": "plate", "gag": "drop" },
+    { "en": "Shoe", "t": "Zapato", "n": "", "prop": "shoe", "gag": "wear" },
+    { "en": "Scribble", "t": "Garabato", "n": "", "prop": "chalk", "gag": "draw" },
+    { "en": "Portrait", "t": "Retrato", "n": "", "prop": "portrait", "gag": "hold" },
+    { "en": "Cheap", "t": "Barato", "n": "", "prop": "tag", "gag": "drop" },
+    { "en": "A while", "t": "Rato", "n": "", "prop": "clock", "gag": "hold" },
+    { "en": "Cat", "t": "Gato", "n": "", "prop": "cat", "gag": "enter" }
+  ],
+  "twist": { "wait": "Wait...", "line": "they all rhyme?!", "say": "Wait, they all rhyme?", "yes": { "t": "¡Claro que sí!", "n": "", "g": "Of course they do!" } },
+  "ask": { "a": "Okay Abuela,", "b": "translate this!", "say": "Okay Abuela, translate this!" },
+  "verse": [
+    { "en": "Here is the [duck],", "words": [["Aquí","","here"],["está","","is"],["el pato","","the duck"]], "scene": "giant", "prop": "duck" },
+    { "en": "there is the [shoe].", "words": [["allí","","there"],["está","","is"],["el zapato","","the shoe"]], "scene": "shower", "prop": "shoe" },
+    { "en": "I'm looking for a [while],", "words": [["Busco","","I search"],["un rato","","a while"]], "scene": "action", "prop": "magnifier" },
+    { "en": "empty is the [plate].", "words": [["vacío","","empty"],["el plato","","the plate"]], "scene": "empty", "prop": "plate" },
+    { "en": "Who is in the [scribble]?", "words": [["¿Quién","","who"],["es","","is"],["el garabato?","","the scribble"]], "scene": "suspects", "prop": "cookie" },
+    { "en": "Look at the [portrait]!", "words": [["¡Mira","","look at"],["el retrato!","","the portrait"]], "scene": "reveal", "prop": "portrait" },
+    { "en": "The cookie was [cheap],", "words": [["Dulce","","a sweet"],["muy barato","","very cheap"]], "scene": "taste", "prop": "cookie" },
+    { "en": "now cries the [cat]!", "words": [["y ahora","","and now"],["llora","","cries"],["el gato!","","the cat"]], "scene": "flood", "prop": "tear" }
+  ],
+  "chorus": { "end": "to to to!", "endNative": "", "endSay": "to" }
+}

@@ -1,5 +1,7 @@
 # Claude Animated Shorts
 
+**All our skills and styles on one page, with prompts to copy: open [`index.html`](index.html).** After adding a skill run `py -3.10 skills-index/build.py`.
+
 The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
 
 It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
