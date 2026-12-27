@@ -89,6 +89,28 @@
       "next": ["ig-caption", "ffmpeg-skill"]
     },
     {
+      "id": "silent-story-film",
+      "group": "video",
+      "name": "Story film without words",
+      "status": "new",
+      "makes": "A short 3D animated film with its own heroes, a wrong, a wonder and a tender ending. No dialogue: the music and the pictures tell it.",
+      "facts": ["60-80 s, 9:16", "Your music, unchanged", "Own characters", "Title card"],
+      "give": "A music file or a film you like, and one line of idea (or none).",
+      "prompts": [
+        "Use the silent-story-film skill. Use the music from [C:\\path\\film.mp4]. Story: [a temple bell stops ringing and a small goat finds out why]. Show me the story in ten lines before you build.",
+        "Use the silent-story-film skill. Study this film first: [C:\\path\\reference.mp4]. Then make our very own story on the same music, with [a kite maker and his grandson] as heroes.",
+        "Use the silent-story-film skill. Make part 2 of DARYA: [the girl with the red cap keeps the light, and one night a ship from far away answers]. Music: [C:\\path\\music.mp3]."
+      ],
+      "examples": [
+        {"title": "DARYA, keeper of the light", "file": "../Reel/22-darya/out/final.mp4", "t": [31.4, 42.6, 65, 77.9]}
+      ],
+      "goals": ["story", "reach"],
+      "gets": ["tall"],
+      "starts": ["idea", "song", "file"],
+      "uses": ["Tell a story every country understands", "Make a hero for a series of your own", "Turn a piece of music into a small movie"],
+      "next": ["ig-caption", "ffmpeg-skill"]
+    },
+    {
       "id": "realistic-film",
       "group": "video",
       "name": "Realistic film from a prompt",

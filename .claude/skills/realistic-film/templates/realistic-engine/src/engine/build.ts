@@ -4,7 +4,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { glowMat, solidMat } from "./material";
 import { G } from "./place";
 import { mix, rnd } from "./core";
-export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z); const PI = Math.PI;
+export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z); const PI = Math.PI;
 export const mesh = (g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = !(m as any).isMeshBasicMaterial; return o; };
 export const box = (w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y + h / 2, z);
 export const lathe = (pts: [number, number][], m: THREE.Material, n = 40) => mesh(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(...p)), n), m);

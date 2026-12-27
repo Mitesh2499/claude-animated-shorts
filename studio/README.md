@@ -16,6 +16,7 @@ C:/Projects/Reel/<nn-name>/        a reel:       film.json, script.json (or pack
 | Look (`film.json`) | Skill |
 |---|---|
 | `voxel`, `neon-lyrics` (only when named) | professional-song-visual-storytelling (start with its `new_project.py`) |
+| `story` | silent-story-film (80 s with three people: about 20 minutes) |
 | `realistic` | realistic-film |
 | `language-rhyme` | language-rhyme-reel (start with `templates/language-rhyme/new_project.py`) |
 | `data-story`, `kinetic-listicle`, `phonics` | the skill of the same name |
@@ -25,6 +26,8 @@ Cartoon-3d and illustrated shorts live in one project already: one folder each i
 **How it works.** `film.mjs` looks for each file in the film folder first, then in the engine of its look. So a film can replace any file by having its own (`film.mjs own <folder> <file>`), and an engine fix reaches every film. Commands: run `film.mjs` without arguments.
 
 **Older films.** They have their own engine copy and still render: `film.mjs video <old folder>` works on them as they are. `film.json` stores the engine commit a film was started with; if a later engine change alters an old film, render it from that commit.
+
+**See the whole film in a minute:** `film.mjs sheet <folder> 27 --samples 3` (one browser page for all pictures; `stills` starts the world again for each picture).
 
 **Reuse.** Before building: look at `parts/*.jpg`, then search earlier films (`grep -n "^const make\|^const .* = (S" C:/Projects/MusicVideo/**/src/film.ts`). Used a second time -> move it to the look's `library.ts`, add one line in `parts/<look>/src/film.ts`, run `py -3.10 studio/parts/make.py <look>`.
 

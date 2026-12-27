@@ -32,6 +32,7 @@ Ours adds: every frame is the average of 14 exposures, so motion blur, lens blur
 - **A flat empty foreground:** put the lens behind flowers, a branch, a railing, a wet stone.
 - **Giraffe skin:** crack patterns on stone or plaster. Cracks must be rare and thin.
 - **Lamp light too strong at night:** `exposure` is high in the night moods, so a lamp needs 3-5, not 15.
+- **Final differs from the test pictures:** always compare the same second at the final `--samples`. (Two such faults were found and fixed in the engine on 2026-12-27: light directions that lined up at 14 exposures, and sky light kept from the first frame of a piece.)
 - **Toy look:** wrong size, too much blur in a wide shot (keep `blur` under 0.008 beyond 20 m), or too clean.
 
 ## What does not look real (do not promise it)

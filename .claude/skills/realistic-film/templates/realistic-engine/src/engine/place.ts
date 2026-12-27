@@ -29,6 +29,8 @@ vec3 skyFull(vec3 d, float disc){ vec3 c = skyBase(d); float s = max(dot(d, sunD
   c += sunCol * disc * smoothstep(.99985, .99996, s) * 22.;
   if (d.y > .015) { vec2 p = d.xz / (d.y + .16) * 1.5; float cov = .93 - clouds * .7, n = cden(p), k = smoothstep(cov, cov + .24, n); vec2 l = normalize(sunDir.xz + 1e-4) * .1; float sh = clamp((cden(p + l) - n) * 2.6 + .38 + (cden(p + l * 2.6) - n) * 1.2, 0., 1.); vec3 cc = mix(cloudLit, cloudDark, sh * .85 + .1 * k); cc += glow * pow(s, 8.) * (1. - k) * 1.1; c = mix(c, cc, k * .94 * smoothstep(.015, .16, d.y)); }
   return c; }`;
+/** i-th of n numbers spread evenly over 0..1, in an order that never lines up with another one, for ANY n (i * 7 % n fell on two values for n = 14) */
+export const spread = (i: number, n: number, g: number) => { const a = Array.from({ length: n }, (_, k) => [(k * g) % 1, k]).sort((x, y) => x[0] - y[0]); return (a.findIndex((x) => x[1] === i) + 0.5) / n; };
 const ortho = (r: number, size: number) => { const l = new THREE.DirectionalLight("#fff", 1); l.castShadow = true; l.shadow.mapSize.set(size, size); const c = l.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 1; c.far = r * 4; return l; };
 /** what View needs to know about a place. shade = how far (m) shadows reach round the point the camera looks at */
 export class Place {
@@ -41,6 +43,6 @@ export class Place {
   /** sub-frame i of n: the sun moves inside its own disc, and the sky light comes from another part of the sky each time. The average is real soft light with real dark corners. */
   sub(i: number, n: number) { this.light(this.tt, this.mood, this.at); G.seed.value = i; /* two places may share a frame in a melt */ const m = this.mood, g = 2.399963, r = Math.sqrt((i + 0.5) / n) * m.soft, a = i * g; const put = (l: THREE.DirectionalLight, d: THREE.Vector3) => { l.target.position.copy(this.at); l.position.copy(this.at).addScaledVector(d, this.R * 2); l.target.updateMatrixWorld(); l.updateMatrixWorld(); };
     put(this.sun, dirOf(m.az + (Math.cos(a) * r) / Math.max(0.2, Math.cos((m.el * Math.PI) / 180)), Math.max(1.5, m.el + Math.sin(a) * r))); this.sun.color.set(m.sun); this.sun.intensity = m.power;
-    const y = 0.12 + 0.88 * ((((i * 7) % n) + 0.5) / n), h = Math.sqrt(1 - y * y), b = i * g + 0.6, d = V(Math.cos(b) * h, y, Math.sin(b) * h), s = clamp(d.dot(dirOf(m.az, m.el))); put(this.fill, d); this.fill.color.set(m.zenith).lerp(c1.set(m.horizon), Math.pow(1 - Math.min(1, y * 1.1), 1.6)).lerp(c1.set(m.cloudLit), m.clouds * 0.45).lerp(c1.set(m.glow), 0.5 * s ** 4); this.fill.intensity = m.sky * 5.2;
+    const y = 0.12 + 0.88 * spread(i, n, 0.618034), h = Math.sqrt(1 - y * y), b = i * g + 0.6, d = V(Math.cos(b) * h, y, Math.sin(b) * h), s = clamp(d.dot(dirOf(m.az, m.el))); put(this.fill, d); this.fill.color.set(m.zenith).lerp(c1.set(m.horizon), Math.pow(1 - Math.min(1, y * 1.1), 1.6)).lerp(c1.set(m.cloudLit), m.clouds * 0.45).lerp(c1.set(m.glow), 0.5 * s ** 4); this.fill.intensity = m.sky * 5.2;
     const bias = (l: THREE.DirectionalLight, k: number) => { l.shadow.bias = -0.00035 * k; l.shadow.normalBias = 0.05 * k; }; bias(this.sun, 1); bias(this.fill, 2); }
 }

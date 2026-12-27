@@ -1,0 +1,684 @@
+{
+ "title": "DARYA",
+ "idea": "When the light that brings everyone home goes out, the smallest one carries it, and the sea carries her.",
+ "aspect": "9:16",
+ "fps": 30,
+ "music_file": "audio/music.m4a",
+ "shots": [
+  {
+   "id": "goodbye",
+   "seconds": 2.6,
+   "see": "Evening: a girl and the old keeper wave from the pier as the boats sail out",
+   "why": "Everything we can lose, in one picture",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the sun",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "flame",
+   "seconds": 1.3333333333333333,
+   "see": "The keeper holds the lantern, the girl smiles at the flame",
+   "why": "The flame matters to both",
+   "camera": {
+    "size": "close",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the flame",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "strike",
+   "seconds": 2.566666666666667,
+   "see": "Storm. Lightning hits the tower and its lamp dies",
+   "why": "The wrong is done: the way home is gone",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the bolt",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "seconds": 1.7,
+   "see": "The keeper runs with the lantern, a wave throws him down",
+   "why": "The one who should fix it cannot",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "slide",
+   "seconds": 1.1666666666666667,
+   "see": "The lantern slides over wet stone and stops at two small bare feet",
+   "why": "The task finds its hero",
+   "camera": {
+    "size": "insert",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the flame",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "decide",
+   "seconds": 2.1,
+   "see": "She lifts it. One small flame. She looks up at the dark tower",
+   "why": "The decision, without a word",
+   "camera": {
+    "size": "close",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the flame",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "seconds": 3.3333333333333335,
+   "see": "She runs down the pier, waves burst on both sides",
+   "why": "Courage",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the flame",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "seconds": 2.6,
+   "see": "At sea her father searches for a light that is not there",
+   "why": "What it is for",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "seconds": 2.5,
+   "see": "A wave taller than the pier rises beside her",
+   "why": "Too big for a child",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "seconds": 2.4,
+   "see": "It breaks over her. The flame is gone",
+   "why": "All is lost",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "rocks",
+   "seconds": 2.6,
+   "see": "The boats drift in the dark",
+   "why": "The clock",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "tear",
+   "seconds": 3.3666666666666667,
+   "see": "She looks at the dead lantern, then at the sea",
+   "why": "She asks for help",
+   "camera": {
+    "size": "close",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "touch",
+   "seconds": 1.6333333333333333,
+   "see": "Her hand touches the black water. One blue spark",
+   "why": "Silence, then an answer",
+   "camera": {
+    "size": "insert",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the blue light",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "wake",
+   "seconds": 4.1,
+   "see": "Blue light runs out from her over the whole sea",
+   "why": "The biggest change in the film",
+   "camera": {
+    "size": "very wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the blue light",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "wonder",
+   "seconds": 3.5,
+   "see": "The glow on her face",
+   "why": "We feel it with her",
+   "camera": {
+    "size": "close",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the blue light",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "under",
+   "seconds": 3.5,
+   "see": "Something huge and shining passes under her father's boat",
+   "why": "A question",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the blue light",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "leap",
+   "seconds": 5.5,
+   "see": "A whale of light leaps over the boats",
+   "why": "The answer",
+   "camera": {
+    "size": "very wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the whale",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "seconds": 3.3,
+   "see": "Its spray of light flies to the tower: the lamp burns",
+   "why": "The wrong is repaired",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the tower",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "beam",
+   "seconds": 3.2666666666666666,
+   "see": "The beam finds the boats, her father throws up his arms",
+   "why": "Relief",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "road",
+   "seconds": 3.933333333333333,
+   "see": "All boats turn home on a road of light",
+   "why": "Order returns",
+   "camera": {
+    "size": "very wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "seconds": 4.433333333333334,
+   "see": "The girl at the end of the pier, lantern high, the beam above her",
+   "why": "This is who she is now",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "seconds": 6.8,
+   "see": "Dawn. Her father holds her",
+   "why": "The feeling",
+   "camera": {
+    "size": "medium",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the sky",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "cap",
+   "seconds": 3.7666666666666666,
+   "see": "The old keeper puts his red cap on her head",
+   "why": "The task is handed on",
+   "camera": {
+    "size": "close",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "seconds": 3.5,
+   "see": "In the lantern swims a tiny whale of light",
+   "why": "The magic was real",
+   "camera": {
+    "size": "insert",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "seconds": 4.066666666666666,
+   "title": ["DARYA", "KEEPER OF THE LIGHT"], "see": "Title",
+   "why": "Name it",
+   "camera": {
+    "size": "wide",
+    "move": "see film.ts",
+    "focus": "subject"
+   },
+   "light": "see docs/colour",
+   "brightest": "the lamp",
+   "motion": [
+    {
+     "what": "subject"
+    },
+    {
+     "what": "hair and cloth",
+     "after_ms": 120
+    }
+   ],
+   "sound": [
+    {
+     "what": "music"
+    }
+   ]
+  }
+ ]
+}
