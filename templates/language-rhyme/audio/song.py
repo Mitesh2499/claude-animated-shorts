@@ -5,7 +5,7 @@
 import json, os, sys, wave
 import numpy as np, pyworld as pw
 from scipy import signal
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.environ.get('FILM') or os.path.dirname(HERE); AUD = os.path.join(ROOT, 'audio'); os.makedirs(os.path.join(ROOT, 'src'), exist_ok=True); sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf8")
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, fades, place, widen, dbg, write_wav, make_ir, convolve_st, pan
 from instruments import m2f, pluck, glock, triangle, cymbal, pad
@@ -27,11 +27,11 @@ mouth = {w: np.zeros(BARS * FBAR + 60) for w in ("kid", "elder")}
 
 # ------------------------------------------------------------ voices
 def load(k):
-    own = os.path.join(HERE, "recorded", k + ".wav"); p = own if os.path.exists(own) else os.path.join(HERE, "voice", k + ".wav")
+    own = os.path.join(AUD, "recorded", k + ".wav"); p = own if os.path.exists(own) else os.path.join(AUD, "voice", k + ".wav")
     with wave.open(p) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768; x = x.reshape(-1, w.getnchannels()).mean(1); sr = w.getframerate()
     if sr != SR: x = signal.resample_poly(x, SR, sr)
-    j = os.path.join(HERE, "voice", k + ".json")
+    j = os.path.join(AUD, "voice", k + ".json")
     W = json.load(open(j, encoding="utf8"))["words"] if p != own and os.path.exists(j) else []
     e = np.convolve(np.abs(x), np.ones(480) / 480, "same"); on = np.nonzero(e > e.max() * 0.04)[0]
     a, z = max(0, on[0] - 480), min(len(x), on[-1] + 1400)
@@ -192,8 +192,8 @@ vox = hp(vox, 110); vox = vox + .10 * convolve_st(vox, make_ir(.7, 7)); mus = mu
 lv = lufs(vox.T, SR); mus *= dbg(lv - 6.5 - lufs(mus.T, SR)); sfx *= dbg(lv - 13 - lufs(sfx.T, SR))
 env = np.convolve(np.abs(vox).max(0), np.ones(2400) / 2400, "same"); du = 1 - (1 - dbg(-3)) * np.clip(env / (env.max() * .15), 0, 1); du = np.convolve(du, np.ones(3840) / 3840, "same")
 m = (vox + mus * du + sfx)[:, :ns(DUR)]; m[:, -1400:] *= np.linspace(1, 0, 1400)
-y, rep = master(m.T, SR); write_wav(os.path.join(HERE, "mix.wav"), y.T)
-write_wav(os.path.join(HERE, "vocals_only.wav"), vox[:, :ns(DUR)])
+y, rep = master(m.T, SR); write_wav(os.path.join(AUD, "mix.wav"), y.T)
+write_wav(os.path.join(AUD, "vocals_only.wav"), vox[:, :ns(DUR)])
 sm = lambda a: [round(float(v), 2) for v in np.convolve(a, [.2, .6, .2], "same")[: BARS * FBAR]]
 cues["mouth"] = {k: sm(v) for k, v in mouth.items()}
 json.dump(cues, open(os.path.join(ROOT, "src", "cues.json"), "w"))

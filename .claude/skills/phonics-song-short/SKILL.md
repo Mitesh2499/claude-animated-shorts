@@ -6,7 +6,7 @@ description: Make a ~25-30 s vertical kids' ALPHABET / PHONICS SONG short ("A is
 # Phonics song short (Remotion + synthesized song)
 
 Style source: `references/phonics/STYLE_BIBLE_PHONICS.md` (measured timings, curves, palette, sound) and `references/phonics/sheets/`.
-Template (complete, proven project): `templates/phonics/` - copy it, edit `song.json`, run 4 commands.
+Engine (shared, proven): `templates/phonics/` - make a folder, edit `song.json`, run 4 commands.
 The reference in `Raw/` is someone else's channel content: study only. Never reuse its images, melody or recording.
 
 ## The format in one breath
@@ -32,29 +32,27 @@ The reference in `Raw/` is someone else's channel content: study only. Never reu
 1. **Plan the 8 items.** Words a toddler knows, one clear object each, easy to draw. Avoid words whose sound
    misleads (e.g. "Giraffe" for G is fine for letter-name songs, bad for phonics sound songs). Check with the user
    only if the theme is unclear; otherwise just pick (part N of the series = next 8 letters).
-2. **New project:** copy `templates/phonics/` to `c:\Projects\<name>`; link node_modules from a project that has
-   Remotion 4.0.250 (`cmd //c "mklink /J node_modules ..\jab-bhagwan\node_modules"`), or `npm i remotion@4.0.250 @remotion/cli@4.0.250 @remotion/bundler@4.0.250 @remotion/renderer@4.0.250 react react-dom`.
+2. **Folder:** **A film is a folder, never a project** (`studio/README.md`): no copied template, no `node_modules`, no junction. 
+   `node studio/film.mjs new phonics C:/Projects/Reel/<nn-name>` (run from the skills repo) makes it with a starter `song.json`. Below, `F` = `node studio/film.mjs`, `D` = the folder.
 3. **Edit `song.json`:** `items: [{letter, word, toy, image?, color?, say?}]`, `bpm` (76), `introBeats` 2, `tailBeats` 2,
    `voice` (en-US-AnaNeural; en-GB-MaisieNeural for British), optional `voiceRate`/`voicePitch`.
-4. **Toys:** `src/toys.tsx` has apple, banana, cat, dog, elephant, fish, guitar, hat. For a new word either
+4. **Toys:** `templates/phonics/src/toys.tsx` (shared: a toy drawn once is there for every later song) has apple, banana, cat, dog, elephant, fish, guitar, hat. For a new word either
    (a) draw a toy component there (flat shapes in a 600x600 box centred on 300,300; body parts in `<P>` = puff filter,
    eyes/details on top unfiltered; big head, short body, facing camera), or (b) put a transparent PNG in
    `public/objects/` and set `"image": "objects/x.png"` (an image model gives the closest match to the reference's
    3D toy renders; prompt: "cute glossy 3D vinyl toy <object>, kawaii, soft studio light, centred, isolated on
    transparent background"). Unknown toy without image = the word as text (visible placeholder, fix it).
-5. **Vocals:** `py -3.10 audio/gen_vocals.py` -> one TTS line per letter, "B, is for banana!", saved with edge-tts
+5. **Vocals:** `F run D audio/gen_vocals.py` -> one TTS line per letter, "B, is for banana!", saved with edge-tts
    word boundaries (`vocals/line{i}.mp3/.json`). The service sometimes fails: the script retries.
-6. **Song:** `py -3.10 audio/song.py` -> `audio/mix.wav` + `cues.json`. It cuts each line at the boundaries into
+6. **Song:** `F run D audio/song.py` -> `audio/mix.wav` + `cues.json`. It cuts each line at the boundaries into
    letter / "is for" / word, tape-tunes each piece (max +-4 st) toward the melody note, puts them on beats 1 / 2 / 3,
    and synthesizes the band on the same grid: uke strums (C-F-G-C per 4 lines), bass, kick 1+3, clap 2+4, 8th shaker,
    glock doubling the melody, intro arpeggio, tail ring, swish SFX on each push and a bubble pop on each object.
    Master -14 LUFS integrated, <= -1.5 dBTP.
-7. **Stills:** `node scripts/stills.mjs out/s/p_ 10,47,75,96,98,120 0.4` (hook, mid-push, letter, pop frames, object).
+7. **Stills:** `F stills D 10,47,75,96,98,120 --scale 0.4` (hook, mid-push, letter, pop frames, object).
    Letter i is on screen at frame `round((1.58 + 3.158*i + 1.0)*30)`, object i at `round((3.158*(i+1) + 0.6)*30)`.
    Check: face on body (not in a hole), counters of B/D/O/P/R open, toy fills ~70 % width, label readable.
-8. **Render + mux:** `node scripts/render.mjs out/video.mp4`, then
-   `ffmpeg -i out/video.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest out/<name>.mp4`
-   (ffmpeg = `node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`).
+8. **Render + mux:** `F video D`, then `F mux D audio/mix.wav <name>`.
 9. **QA:** transcribe the mix with Whisper (no prompt) - every line must read "X is for Y". If a letter is misheard,
    set `say` (e.g. `"say": "Zee"`) and regenerate that line. Verify duration = `TOTAL` frames / 30.
 10. **Deliver** the mp4 and save memory.

@@ -10,7 +10,7 @@ import json, os, sys
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.environ.get('FILM') or TPL   # FILM: the film folder, set by studio/film.mjs
 CARDS = os.path.join(ROOT, 'public', 'brand', 'cards')
 PM = json.load(open(os.path.join(ROOT, 'src', 'posters.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'src', 'posters.json')) else {}
 INK = (11, 18, 32)   # #0B1220

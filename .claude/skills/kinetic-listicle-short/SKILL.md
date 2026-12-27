@@ -115,14 +115,14 @@ Be explicit with the user that this is frame + signal analysis, not literal view
    - `sections[]` kinds: `hook` (blocks + card), `item` (ordinal, badge {name, say?, color, glyph|logo}, head, card, sub, bullets), `recap` (blocks), `cta` (blocks, keyword in the first lines, optional `cover` image), `follow` (blocks).
    - A line is a list of spans `{t, s?: small|reg|big|huge|italic|bar, say?}`; use `say` when the display differs from speech ("/init" -> "slash init", "CLAUDE.md" -> "Claude dot M D").
    - Show the user the script text first ("just do it" once approved).
-2. **Project**: copy `templates/kinetic-listicle/*` to `c:\Projects\<name>`, `script.json` beside `build.py`, junction `node_modules` to `c:\Projects\bitter-fruit\node_modules` (`mklink /J`), copy tsconfig/remotion.config from an existing project. Put real recordings/screenshots in `public/cards/` and point `card.src` at them.
-3. **Voice + timing + mix**: `python -I build.py` -> `audio/voice/sNN.mp3`, `src/timeline.json` (section t0/t1 + spoken time of every displayed word), `public/audio/mix.wav`. Voice `en-US-AndrewNeural` +10 % (others: Brian, Christopher, Guy). edge-tts must be called with `boundary="WordBoundary"` (v7 defaults to sentences); the build retries NoAudioReceived.
-4. **Stills**: `node scripts/stills.mjs out/s/f_ 30,95,140,... 0.4` -> contact sheet -> check: no text over the card, nothing wraps awkwardly, badge readable, terminal text legible, watermark clear of content.
-5. **Render**: `node scripts/render.mjs out/silent.mp4` then mux `ffmpeg -i out/silent.mp4 -i public/audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest out/<name>.mp4` (Remotion's ffmpeg: `bitter-fruit/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`).
+2. **Folder**: **A film is a folder, never a project** (`studio/README.md`): no copied template, no `node_modules`, no junction. `node studio/film.mjs new kinetic-listicle C:/Projects/Reel/<nn-name>` (run from the skills repo) makes it with a starter `script.json`. Put real recordings/screenshots in its `public/cards/` and point `card.src` at them. Below, `F` = `node studio/film.mjs`, `D` = the folder.
+3. **Voice + timing + mix**: `F run D build.py` -> `audio/voice/sNN.mp3`, `src/timeline.json` (section t0/t1 + spoken time of every displayed word), `public/audio/mix.wav`. Voice `en-US-AndrewNeural` +10 % (others: Brian, Christopher, Guy). edge-tts must be called with `boundary="WordBoundary"` (v7 defaults to sentences); the build retries NoAudioReceived.
+4. **Stills**: `F stills D 30,95,140,... --scale 0.4` (`out/test/`) -> contact sheet -> check: no text over the card, nothing wraps awkwardly, badge readable, terminal text legible, watermark clear of content.
+5. **Render**: `F video D`, `F mux D public/audio/mix.wav <name>`, then QA: `F run D scripts/reel_qa.py out/<name>.mp4 --out out/qa`.
 6. **Deliver** the mp4 + script.json to `stories/<name>/`, keep earlier versions (`v1_`, `v2_` ...), save memory.
 
 ## Voice (user rule 2026-11-25)
-edge-tts sounds robotic to the user. Use the Kokoro engine for new videos (`"engine": "kokoro"` - see `data-story-reel` section 0; build.py in `templates/data-story/` has it, copy that build.py). Never raise the voice rate to shorten a video; cut words.
+edge-tts sounds robotic to the user. Use the Kokoro engine for new videos (`"engine": "kokoro"` - see `data-story-reel` section 0; `build.py` of the data-story look has it: `F run` that look, or bring the engine into `templates/kinetic-listicle/build.py` once, for all films). Never raise the voice rate to shorten a video; cut words.
 
 ## Pronunciation (user rule)
 - On screen acronyms stay as written; the voice says them the way the creator says them. `brand/profile.json` -> `"pronounce": {"RAG": "rag"}` (also per script `pronounce`). build.py applies it to every span without an explicit `say`. RAG is said "rag" (one word), never R-A-G. Ask the user when a new acronym appears (MCP = M-C-P, LLM = L-L-M, SQL?).
@@ -139,7 +139,7 @@ edge-tts sounds robotic to the user. Use the Kokoro engine for new videos (`"eng
 - `sectionLines()` in Listicle.tsx and `lines()` in build.py must list tokens in the same order (ordinal, badge, head, sub, bullets / blocks). Change both or timing drifts.
 - Never call hooks inside `.map` branches (TextLine computes `now` once at the top).
 - Text width: a `huge` span longer than ~12 characters wraps; split it ("3" huge + "commands" big) or use big.
-- Remotion bundles copy `public/` to TEMP: render with TEMP/TMP set to `C:/Users/mithi/AppData/Local/Temp/remotion-tmp` (the scripts do it).
+- Render only through `studio/film.mjs`: the old `scripts/render.mjs` left a full bundle in TEMP after every run (5 GB in 414 folders by 2026-12).
 - Windows paths inside Python source: use forward slashes (`C:/Projects/...`). A patch once turned `\b` in `...shorts\brand` into a backspace and the brand copy silently failed.
 
 ## Craft upgrade (2026-11-25)

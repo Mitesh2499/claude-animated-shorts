@@ -154,11 +154,11 @@ Colours accept names (red, green, amber, blue, cyan, violet, slate, saffron, nav
 
 ## 6. Pipeline
 1. Intake (above) -> write `script.json` from `script.example.json` (show the user the voice-over first unless they said "just build").
-2. `mkdir c:\Projects\<name>`, copy `templates/data-story/*`, junction `node_modules` -> `C:\Projects\bitter-fruit\node_modules`.
-3. `python -I build.py` (voice per section with WordBoundary timings, `src/timeline.json`, `public/audio/mix.wav`, posters). Loop it up to 3x - edge-tts can drop a request. Check total length: target 55-70 s; Hindi runs long - shorten lines before raising the rate past +25 %.
-   **Layout preview before any voice:** `node scripts/dry_timeline.mjs 2.4` writes fake word timings + a silent mix, so you can check stills and rough-cut the 2.5D scenes in minutes, then run build.py for the real voice.
-4. `npx tsc --noEmit -p .`, then stills at each section end with red guide lines at 14 % and 65 % (all headline/number/subtitle pixels between them).
-5. Render silent -> mux (`-map 0:v:0 -map 1:a:0`) -> QA on the final MP4: 0 black frames, motion metric (0.4 s windows, start-vs-end mean diff > 1.0) >= 90 % (safe-mode canvas push-in 7 %, origin 50 % 92 % so the canvas grows upward and never covers the subtitles, gives ~94 %), audio about -13 to -15 dB, peak <= 0.95.
+2. **A film is a folder, never a project** (`studio/README.md`): no copied template, no `node_modules`, no junction. `node studio/film.mjs new data-story C:/Projects/Reel/<nn-name>` (run from the skills repo), then put your `script.json` in it. Below, `F` = `node studio/film.mjs`, `D` = the folder.
+3. `F run D build.py` (voice per section with WordBoundary timings, `src/timeline.json`, `public/audio/mix.wav`, posters). Loop it up to 3x - edge-tts can drop a request. Check total length: target 55-70 s; Hindi runs long - shorten lines before raising the rate past +25 %.
+   **Layout preview before any voice:** `F run D scripts/dry_timeline.mjs 2.4` writes fake word timings + a silent mix, so you can check stills and rough-cut the 2.5D scenes in minutes, then run build.py for the real voice.
+4. `F check D`, then `F stills D <frames>` at each section end with red guide lines at 14 % and 65 % (all headline/number/subtitle pixels between them).
+5. `F video D` -> `F mux D public/audio/mix.wav <name>` -> QA on the final MP4: 0 black frames, motion metric (0.4 s windows, start-vs-end mean diff > 1.0) >= 90 % (safe-mode canvas push-in 7 %, origin 50 % 92 % so the canvas grows upward and never covers the subtitles, gives ~94 %), audio about -13 to -15 dB, peak <= 0.95.
 6. Deliver mp4 + cover still (hook end frame) + script.json + SCRIPT.md to `stories/<name>/`; keep older versions as `v1_`, `v2_`.
 
 ## Craft upgrade (2026-11-25): measured motion, finish, loudness, QA, assets
@@ -174,7 +174,7 @@ Read `templates/_shared/MOTION.md` before building. It condenses motionmaxxing, 
   - Shutter blur is active only inside zoom, whip and dive windows.
   - The vignette stays at 0.05 on the white/paper grounds the user's feed uses.
 - **Loudness:** `build.py` masters to −14 LUFS with true peak ≤ −1.5 dBTP (`"loudness": false` turns it off).
-- **QA:** `rebuild.cmd` ends with `py -I scripts/reel_qa.py out/<final>.mp4 --out out/qa`. Quote its gates. Look at `out/qa/sheet.jpg` and describe every tile before delivering.
+- **QA:** `F run D scripts/reel_qa.py out/<name>.mp4 --out out/qa`. Quote its gates. Look at `out/qa/sheet.jpg` and describe every tile before delivering.
 - **Icons and animated assets on any section:** `"stickers": [{"src": "brand/animated/motive/check-circle-draw.svg", "at": "spoken word", "x": 820, "y": 40, "w": 180, "mode": "draw|arrive|stagger"}]` (canvas coordinates 1080 × 600). Animated SVG, Lottie (`.json`), GIF and MP4 are seeked to the frame (`src/assets.tsx`).
 - **Icons: theSVG first** ([thesvg.org](https://thesvg.org), MIT, 7,900+ brand logos and 1,100+ UI icons): `python -I brand/fetch_icon.py search <words>`, then `ui <slug> [look]` or `brand <slug>`.
 - **Animated assets:** `python -I brand/fetch_anim.py search <words>`, then one of:

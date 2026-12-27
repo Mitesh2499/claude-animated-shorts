@@ -1,0 +1,558 @@
+{
+ "title": "Dhaga (neon lyrics)",
+ "style": "neon-lyrics",
+ "format": {
+  "aspect": "9:16",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30
+ },
+ "scenes": [
+  {
+   "id": "N1",
+   "t0": 0,
+   "t1": 3.55,
+   "section": "S01",
+   "music_event": "voice, soft band",
+   "lyric": "सांग जरा असे कसे",
+   "story_purpose": "A secret is held in the open",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "shy"
+    },
+    {
+     "id": "neel",
+     "expression": "wow"
+    }
+   ],
+   "action": "Juhi holds a glowing spool; Neel walks up under a blue umbrella; she hides it behind her back",
+   "environment": {
+    "location": "shop",
+    "detail": "marquee board above lights word by word"
+   },
+   "foreground": "spool",
+   "background": "marquee board above lights word by word",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "close-up of spool and face",
+    "move": "pull back to a low wide under the board",
+    "end_frame": "she looks away, spool hidden"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "a secret is held in the open"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 0.6,
+     "cue": "board",
+     "do": "camera has pulled out; the marquee lights with the first word",
+     "new": "view"
+    },
+    {
+     "t": 2.09,
+     "cue": "hide",
+     "do": "she hides the spool",
+     "new": "action"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. close-up of spool and face. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: shy. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: wow. Action: Juhi holds a glowing spool; Neel walks up under a blue umbrella; she hides it behind her back. Setting: street of painted houses with arched lit windows and striped awnings. marquee board above lights word by word. Foreground: spool. Background: marquee board above lights word by word. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: a secret is held in the open. Continuity: Opening image of the film. Must lead into N2, which opens on: her eyes over the unlit word. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: close-up of spool and face. Subject motion: Juhi holds a glowing spool; Neel walks up under a blue umbrella; she hides it behind her back. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: pull back to a low wide under the board, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: she looks away, spool hidden. Duration: 3.55s at 30 fps. Sync: at 0.60s camera has pulled out; the marquee lights with the first word; at 2.09s she hides the spool. Continuity: Opening image of the film. Must lead into N2, which opens on: her eyes over the unlit word. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "N2",
+   "t0": 3.55,
+   "t1": 6.8,
+   "section": "S01",
+   "music_event": "accent at 4.09",
+   "lyric": "लपायचे हे आता",
+   "story_purpose": "Hiding does not work",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "wow"
+    },
+    {
+     "id": "neel",
+     "expression": "wow"
+    }
+   ],
+   "action": "she ducks behind the word that means 'to hide'; the thread crawls out and stops at his feet",
+   "environment": {
+    "location": "shop",
+    "detail": "giant pink word on the wet street"
+   },
+   "foreground": "the word",
+   "background": "giant pink word on the wet street",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "her eyes over the unlit word",
+    "move": "slow drift",
+    "end_frame": "he looks down at the thread"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "hiding does not work"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "dissolve",
+    "how": "soft melt as the music stops"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 3.88,
+     "cue": "escape",
+     "do": "thread crawls out",
+     "off_beat_reason": "first beat of the seven-beat cycle",
+     "new": "thing"
+    },
+    {
+     "t": 5.85,
+     "cue": "notice",
+     "do": "he sees the thread",
+     "off_beat_reason": "acting beat inside the voice",
+     "new": "action"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. her eyes over the unlit word. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: wow. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: wow. Action: she ducks behind the word that means 'to hide'; the thread crawls out and stops at his feet. Setting: street of painted houses with arched lit windows and striped awnings. giant pink word on the wet street. Foreground: the word. Background: giant pink word on the wet street. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: hiding does not work. Continuity: Continues from N1, which ends on: she looks away, spool hidden. Must lead into N3, which opens on: medium shot, drops hanging. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: her eyes over the unlit word. Subject motion: she ducks behind the word that means 'to hide'; the thread crawls out and stops at his feet. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: slow drift, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: he looks down at the thread. Duration: 3.25s at 30 fps. Sync: at 0.33s thread crawls out; at 2.30s he sees the thread. Continuity: Continues from N1, which ends on: she looks away, spool hidden. Must lead into N3, which opens on: medium shot, drops hanging. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N3",
+   "t0": 6.8,
+   "t1": 8.43,
+   "section": "S02",
+   "music_event": "silence",
+   "lyric": "",
+   "story_purpose": "Held breath",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "wow"
+    }
+   ],
+   "action": "rain hangs in the air while the spool falls",
+   "environment": {
+    "location": "square",
+    "detail": "frozen drops, blue light"
+   },
+   "foreground": "falling spool",
+   "background": "frozen drops, blue light",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "medium shot, drops hanging",
+    "move": "sinks with the spool",
+    "end_frame": "spool just above the water"
+   },
+   "lighting": {
+    "palette": "silence",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "held breath"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "flash as the band returns"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. medium shot, drops hanging. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: wow. Action: rain hangs in the air while the spool falls. Setting: open wet square. frozen drops, blue light. Foreground: falling spool. Background: frozen drops, blue light. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: deep blue #1c4aa0, ice #a8e6ff, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: held breath. Continuity: Continues from N2, which ends on: he looks down at the thread. Must lead into N4, which opens on: low, behind the running spool. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: medium shot, drops hanging. Subject motion: rain hangs in the air while the spool falls. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: sinks with the spool, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: spool just above the water. Duration: 1.63s at 30 fps. Sync: silence. Continuity: Continues from N2, which ends on: he looks down at the thread. Must lead into N4, which opens on: low, behind the running spool. Keep unchanged throughout: Juhi exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N4",
+   "t0": 8.43,
+   "t1": 12.29,
+   "section": "S03",
+   "music_event": "chorus returns",
+   "lyric": "मन धागा धागा जोडते",
+   "story_purpose": "The secret runs free",
+   "characters": [
+    {
+     "id": "neel",
+     "expression": "wow"
+    }
+   ],
+   "action": "the thread races down the street under the words and leaps into Neel's hand",
+   "environment": {
+    "location": "street",
+    "detail": "neighbours with umbrellas"
+   },
+   "foreground": "thread end",
+   "background": "neighbours with umbrellas",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "low, behind the running spool",
+    "move": "fast ride under four word gates",
+    "end_frame": "Neel holds the thread"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "the secret runs free"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip up"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 10.95,
+     "cue": "catch",
+     "do": "he catches the thread",
+     "off_beat_reason": "on the sung word",
+     "new": "action"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. low, behind the running spool. Characters: Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: wow. Action: the thread races down the street under the words and leaps into Neel's hand. Setting: long street with word gates. neighbours with umbrellas. Foreground: thread end. Background: neighbours with umbrellas. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: the secret runs free. Continuity: Continues from N3, which ends on: spool just above the water. Must lead into N5, which opens on: behind Neel's roof. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: low, behind the running spool. Subject motion: the thread races down the street under the words and leaps into Neel's hand. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: fast ride under four word gates, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: Neel holds the thread. Duration: 3.86s at 30 fps. Sync: at 2.52s he catches the thread. Continuity: Continues from N3, which ends on: spool just above the water. Must lead into N5, which opens on: behind Neel's roof. Keep unchanged throughout: Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N5",
+   "t0": 12.29,
+   "t1": 15.43,
+   "section": "S03",
+   "music_event": "long note",
+   "lyric": "नवा",
+   "story_purpose": "The city answers",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "smile"
+    },
+    {
+     "id": "neel",
+     "expression": "smile"
+    }
+   ],
+   "action": "tower windows light up as the word; the thread circles it and reaches Juhi",
+   "environment": {
+    "location": "roofs",
+    "detail": "tower, lanterns"
+   },
+   "foreground": "two roofs",
+   "background": "tower, lanterns",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "behind Neel's roof",
+    "move": "rise and widen",
+    "end_frame": "both hold one thread"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "the city answers"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip down"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 14.07,
+     "cue": "run",
+     "do": "they see each other",
+     "new": "thing"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. behind Neel's roof. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: smile. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: smile. Action: tower windows light up as the word; the thread circles it and reaches Juhi. Setting: two flat roofs before a tall tower. tower, lanterns. Foreground: two roofs. Background: tower, lanterns. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: the city answers. Continuity: Continues from N4, which ends on: Neel holds the thread. Must lead into N6, which opens on: side on, word above her. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: behind Neel's roof. Subject motion: tower windows light up as the word; the thread circles it and reaches Juhi. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: rise and widen, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: both hold one thread. Duration: 3.14s at 30 fps. Sync: at 1.78s they see each other. Continuity: Continues from N4, which ends on: Neel holds the thread. Must lead into N6, which opens on: side on, word above her. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N6",
+   "t0": 15.43,
+   "t1": 18.05,
+   "section": "S04",
+   "music_event": "chorus line two",
+   "lyric": "मन धागा धागा",
+   "story_purpose": "She follows it",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "smile"
+    }
+   ],
+   "action": "Juhi walks over the canal on the thread; words rise out of the water",
+   "environment": {
+    "location": "canal",
+    "detail": "painted houses"
+   },
+   "foreground": "lanterns",
+   "background": "painted houses",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "side on, word above her",
+    "move": "tracks and settles on each word",
+    "end_frame": "she walks out right"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "she follows it"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 15.99,
+     "cue": "word2",
+     "do": "second word rises",
+     "new": "word-form"
+    },
+    {
+     "t": 16.83,
+     "cue": "word3",
+     "do": "third word rises",
+     "new": "word-form",
+     "off_beat_reason": "on the start of the sung word"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. side on, word above her. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: smile. Action: Juhi walks over the canal on the thread; words rise out of the water. Setting: canal between painted houses. painted houses. Foreground: lanterns. Background: painted houses. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: she follows it. Continuity: Continues from N5, which ends on: both hold one thread. Must lead into N7, which opens on: wide, both at the edges. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: side on, word above her. Subject motion: Juhi walks over the canal on the thread; words rise out of the water. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: tracks and settles on each word, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: she walks out right. Duration: 2.62s at 30 fps. Sync: at 0.56s second word rises; at 1.40s third word rises. Continuity: Continues from N5, which ends on: both hold one thread. Must lead into N7, which opens on: wide, both at the edges. Keep unchanged throughout: Juhi exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N7",
+   "t0": 18.05,
+   "t1": 22.5,
+   "section": "S04",
+   "music_event": "accent at 19.55",
+   "lyric": "रेशमी दुवा",
+   "story_purpose": "The silk link",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "smile"
+    },
+    {
+     "id": "neel",
+     "expression": "smile"
+    }
+   ],
+   "action": "the thread weaves a bridge; they meet in the middle",
+   "environment": {
+    "location": "canal",
+    "detail": "pink sky, petals"
+   },
+   "foreground": "woven bridge",
+   "background": "pink sky, petals",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "wide, both at the edges",
+    "move": "push in, small arc",
+    "end_frame": "hands together"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "the silk link"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip up into a top view"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 19.55,
+     "cue": "meet",
+     "do": "hands touch, petals fly",
+     "new": "thing"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. wide, both at the edges. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: smile. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: smile. Action: the thread weaves a bridge; they meet in the middle. Setting: canal between painted houses. pink sky, petals. Foreground: woven bridge. Background: pink sky, petals. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: the silk link. Continuity: Continues from N6, which ends on: she walks out right. Must lead into N8, which opens on: top view. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: wide, both at the edges. Subject motion: the thread weaves a bridge; they meet in the middle. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: push in, small arc, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: hands together. Duration: 4.45s at 30 fps. Sync: at 1.50s hands touch, petals fly. Continuity: Continues from N6, which ends on: she walks out right. Must lead into N8, which opens on: top view. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N8",
+   "t0": 22.5,
+   "t1": 26.31,
+   "section": "S05",
+   "music_event": "chorus again",
+   "lyric": "मन धागा धागा जोडते",
+   "story_purpose": "It ties everyone",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "smile"
+    },
+    {
+     "id": "neel",
+     "expression": "smile"
+    }
+   ],
+   "action": "seen from above, the thread draws a heart round them as umbrellas close in",
+   "environment": {
+    "location": "square",
+    "detail": "ring of umbrellas"
+   },
+   "foreground": "words on the ground",
+   "background": "ring of umbrellas",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "top view",
+    "move": "rises and turns slowly",
+    "end_frame": "complete heart"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "it ties everyone"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "cut",
+    "how": "flash"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 24.79,
+     "cue": "heart",
+     "do": "heart closes, ring of umbrellas dances",
+     "new": "action",
+     "off_beat_reason": "on the start of the sung word"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. top view. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: smile. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: smile. Action: seen from above, the thread draws a heart round them as umbrellas close in. Setting: open wet square. ring of umbrellas. Foreground: words on the ground. Background: ring of umbrellas. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: it ties everyone. Continuity: Continues from N7, which ends on: hands together. Must lead into N9, which opens on: low, giant word. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: top view. Subject motion: seen from above, the thread draws a heart round them as umbrellas close in. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: rises and turns slowly, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: complete heart. Duration: 3.81s at 30 fps. Sync: at 2.29s heart closes, ring of umbrellas dances. Continuity: Continues from N7, which ends on: hands together. Must lead into N9, which opens on: low, giant word. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return"
+  },
+  {
+   "id": "N9",
+   "t0": 26.31,
+   "t1": 30.0,
+   "section": "S05",
+   "music_event": "last long note",
+   "lyric": "नवा",
+   "story_purpose": "A new city",
+   "characters": [
+    {
+     "id": "juhi",
+     "expression": "smile"
+    },
+    {
+     "id": "neel",
+     "expression": "smile"
+    }
+   ],
+   "action": "both dance on top of the word, threads and lanterns over the city; back into the spool",
+   "environment": {
+    "location": "street",
+    "detail": "pink dawn sky, threads"
+   },
+   "foreground": "the word",
+   "background": "pink dawn sky, threads",
+   "camera": {
+    "shot": "medium to wide",
+    "angle": "eye level or top view as described",
+    "start_frame": "low, giant word",
+    "move": "pull out, then dive to the spool",
+    "end_frame": "spool and face, as in the first picture"
+   },
+   "lighting": {
+    "palette": "neon",
+    "description": "warm windows and lit words on a blue-violet night",
+    "mood": "a new city"
+   },
+   "animation": "rain, ripples, bulbs",
+   "transition_out": {
+    "type": "end",
+    "how": "loops to N1"
+   },
+   "motifs": [
+    "thread",
+    "words"
+   ],
+   "sync": [
+    {
+     "t": 29.05,
+     "cue": "dive",
+     "do": "camera goes to the spool",
+     "new": "view"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. medium to wide, eye level or top view as described. low, giant word. Characters: Juhi: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing hot-pink blouse, teal skirt with gold hem, gold sash; glowing red spool. Expression: smile. Neel: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing mustard sweater, indigo trousers, sky-blue scarf, white shoes; sky-blue umbrella. Expression: smile. Action: both dance on top of the word, threads and lanterns over the city; back into the spool. Setting: long street with word gates. pink dawn sky, threads. Foreground: the word. Background: pink dawn sky, threads. Recurring objects: thread: glowing red thread and its spool; words: every sung word as a sign that lights while it is sung. Lighting: warm windows and lit words on a blue-violet night. Palette: night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: a new city. Continuity: Continues from N8, which ends on: complete heart. Final image of the film. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: low, giant word. Subject motion: both dance on top of the word, threads and lanterns over the city; back into the spool. Environment motion (subtle, looping): rain, ripples, bulbs. Camera: pull out, then dive to the spool, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: spool and face, as in the first picture. Duration: 3.69s at 30 fps. Sync: at 2.74s camera goes to the spool. Continuity: Continues from N8, which ends on: complete heart. Final image of the film. Keep unchanged throughout: Juhi; Neel exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": [],
+   "off_beat_reason": "cut sits on the start of the sung word / the band's stop or return",
+   "callback_to": "N1"
+  }
+ ]
+}

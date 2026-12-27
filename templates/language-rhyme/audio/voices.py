@@ -4,10 +4,10 @@
 import asyncio, inspect, json, os, subprocess, sys
 import edge_tts
 sys.stdout.reconfigure(encoding="utf8")
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.environ.get('FILM') or TPL   # FILM: the film folder, set by studio/film.mjs
 P = json.load(open(os.path.join(ROOT, "pack.json"), encoding="utf8"))
 OUT = os.path.join(ROOT, "audio", "voice"); os.makedirs(OUT, exist_ok=True)
-FF = os.environ.get("FFMPEG") or os.path.join(ROOT, "node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe")
+FF = os.environ.get("FFMPEG") or "C:/Projects/claude-animated-shorts/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe"
 KW = {"boundary": "WordBoundary"} if "boundary" in inspect.signature(edge_tts.Communicate).parameters else {}
 nat = lambda o: o.get("say") or o.get("n") or o["t"]
 clean = lambda s: s.replace("[", "").replace("]", "")

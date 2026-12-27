@@ -1,0 +1,135 @@
+{
+ "title": "TODO",
+ "logline": "TODO",
+ "style": {
+  "profile": "voxel-cinematic",
+  "image_prefix": "Cinematic voxel pixel-art still: a world made only of 1-metre cubes with 16x16-pixel block textures, path-traced-looking light",
+  "rendering": "nearest-neighbour 16 px block textures with 4-6 close shades each, no smoothing; soft ambient occlusion where blocks meet; one warm low key light with long soft shadows and cool blue-violet fill; shallow depth of field; gentle bloom on light sources only; soft volumetric-looking clouds behind hard-edged blocks; box-limb characters 32 pixels tall with an 8x8-pixel face",
+  "motion_rules": "block edges, texture pixels and background layout; no morphing, no flicker, no new objects",
+  "negative": "smooth rounded 3D, plastic toy look, flat 2D sprite, 8-bit retro screen, anime, photoreal skin, blurry textures, anti-aliased texture pixels, neon colours, extra limbs, extra characters, changed clothing, text, letters, watermark, logo, UI, hearts or hotbar, frame border, flicker, warping"
+ },
+ "characters": {
+  "lead": {
+   "name": "TODO",
+   "role": "protagonist: TODO",
+   "motivation": "TODO",
+   "face": "TODO",
+   "hair": "TODO",
+   "proportions": "box-limbed, 32 px tall, 8 px cube head",
+   "outfits": {
+    "default": "TODO"
+   },
+   "accessories": "TODO",
+   "expressions": [
+    "neutral",
+    "closed",
+    "sad",
+    "hope",
+    "smile"
+   ],
+   "reference_image": null,
+   "look": {
+    "pal": {
+     "h": "#17141f",
+     "s": "#e2a67c",
+     "S": "#cf9068",
+     "w": "#f4f1ea",
+     "e": "#2f6f62",
+     "m": "#a5524a",
+     "c": "#e08d72",
+     "l": "#8e5a45",
+     "b": "#4a2f22",
+     "n": "#1b1420"
+    },
+    "faces": {
+     "neutral": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hwessewh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "closed": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hllssllh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "sad": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hsnssnsh",
+      "hsessesh",
+      "hssssssh",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "hope": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hnnssnnh",
+      "hwessewh",
+      "hcssssch",
+      "hssmmssh",
+      "hhsssshh"
+     ],
+     "smile": [
+      "hhhhhhhh",
+      "hhhhhhhh",
+      "hhshhshh",
+      "hssssssh",
+      "hwessewh",
+      "hcmssmch",
+      "hssmmssh",
+      "hhsssshh"
+     ]
+    },
+    "hair": [
+     "#17141f",
+     "#211c2c",
+     "#2a2438"
+    ],
+    "top": [
+     "#1f5a5c",
+     "#276a6b",
+     "#184b4e"
+    ],
+    "sleeve": [
+     "#1f5a5c",
+     "#276a6b",
+     "#184b4e"
+    ],
+    "legs": [
+     "#3b2b26",
+     "#46342d"
+    ],
+    "boots": "#2a1c17",
+    "hand": "#e2a67c",
+    "hairLength": 8,
+    "slim": true
+   }
+  }
+ },
+ "locations": {
+  "place_a": {
+   "description": "TODO",
+   "reference_image": null
+  }
+ },
+ "palettes": {
+  "golden": "TODO",
+  "night": "TODO"
+ },
+ "motifs": {
+  "object_a": "TODO"
+ }
+}

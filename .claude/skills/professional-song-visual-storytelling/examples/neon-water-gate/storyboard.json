@@ -1,0 +1,926 @@
+{
+ "title": "The Water Gate",
+ "style": "neon-lyrics",
+ "format": {
+  "aspect": "9:16",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30
+ },
+ "scenes": [
+  {
+   "id": "K01",
+   "t0": 0,
+   "t1": 5.22,
+   "section": "S01",
+   "music_event": "sung line",
+   "lyric": "किसका रस्ता देखे",
+   "story_purpose": "She waits for someone",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    }
+   ],
+   "action": "Tara carries a lit paper boat along the pier past the words and looks out",
+   "environment": {
+    "location": "pier",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "boat and face close up",
+    "move": "walks with her, stopping at each word",
+    "end_frame": "she looks out from the end"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "she waits for someone"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 0.45,
+     "cue": "wide",
+     "do": "wide",
+     "new": "view"
+    },
+    {
+     "t": 1.6,
+     "cue": "word2",
+     "do": "word2",
+     "new": "word-form"
+    },
+    {
+     "t": 2.95,
+     "cue": "word3",
+     "do": "word3",
+     "new": "word-form",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    },
+    {
+     "t": 4.11,
+     "cue": "looks",
+     "do": "looks",
+     "new": "action"
+    }
+   ],
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. boat and face close up. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Action: Tara carries a lit paper boat along the pier past the words and looks out. Setting: long pier on a canal. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: she waits for someone. Continuity: Opening image of the film. Must lead into K02, which opens on: heart sign and steps. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: boat and face close up. Subject motion: Tara carries a lit paper boat along the pier past the words and looks out. Environment motion (subtle, looping): water, rain, lanterns. Camera: walks with her, stopping at each word, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: she looks out from the end. Duration: 5.22s at 30 fps. Sync: at 0.45s wide; at 1.60s word2; at 2.95s word3; at 4.11s looks. Continuity: Opening image of the film. Must lead into K02, which opens on: heart sign and steps. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K02",
+   "t0": 5.22,
+   "t1": 10.05,
+   "section": "S02",
+   "music_event": "sung line",
+   "lyric": "ऐ दिल ऐ सौदाई",
+   "story_purpose": "Her heart will not listen",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    }
+   ],
+   "action": "she sets the boat on the water under a beating heart sign and waves",
+   "environment": {
+    "location": "steps",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "heart sign and steps",
+    "move": "low drift, sinks to the water with the boat",
+    "end_frame": "boat sails past the lens"
+   },
+   "lighting": {
+    "palette": "purple",
+    "description": "bright night, warm windows, lit words",
+    "mood": "her heart will not listen"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip down"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 7.1,
+     "cue": "sign",
+     "do": "sign",
+     "new": "light"
+    },
+    {
+     "t": 8.8,
+     "cue": "boatnear",
+     "do": "boatnear",
+     "new": "action"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. heart sign and steps. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Action: she sets the boat on the water under a beating heart sign and waves. Setting: stone steps by the water. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #5a1f90 #8a3dff #ff3f7c #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: her heart will not listen. Continuity: Continues from K01, which ends on: she looks out from the end. Must lead into K03, which opens on: moon over a wide sea. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: heart sign and steps. Subject motion: she sets the boat on the water under a beating heart sign and waves. Environment motion (subtle, looping): water, rain, lanterns. Camera: low drift, sinks to the water with the boat, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: boat sails past the lens. Duration: 4.83s at 30 fps. Sync: at 1.88s sign; at 3.58s boatnear. Continuity: Continues from K01, which ends on: she looks out from the end. Must lead into K03, which opens on: moon over a wide sea. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K03",
+   "t0": 10.05,
+   "t1": 15.45,
+   "section": "S02",
+   "music_event": "sung line",
+   "lyric": "मीलों है खामोशी",
+   "story_purpose": "How far, how quiet",
+   "characters": [],
+   "action": "the boat sails alone; the rain stops in the air; the word silence rises",
+   "environment": {
+    "location": "sea",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "moon over a wide sea",
+    "move": "sinks slowly",
+    "end_frame": "boat small before the word"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "how far, how quiet"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "dissolve",
+    "how": "soft melt"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 12.4,
+     "cue": "still",
+     "do": "still",
+     "new": "word-form",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "hold_reason": "the word is silence: the rain and the picture hold still on purpose",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. moon over a wide sea. No characters in frame. Action: the boat sails alone; the rain stops in the air; the word silence rises. Setting: open sea, moon, buoys. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: how far, how quiet. Continuity: Continues from K02, which ends on: boat sails past the lens. Must lead into K04, which opens on: her window. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: moon over a wide sea. Subject motion: the boat sails alone; the rain stops in the air; the word silence rises. Environment motion (subtle, looping): water, rain, lanterns. Camera: sinks slowly, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: boat small before the word. Duration: 5.40s at 30 fps. Sync: at 2.35s still. Continuity: Continues from K02, which ends on: boat sails past the lens. Must lead into K04, which opens on: her window. Keep unchanged throughout: letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K04",
+   "t0": 15.45,
+   "t1": 20.02,
+   "section": "S02",
+   "music_event": "sung line",
+   "lyric": "बरसों है तनहाई",
+   "story_purpose": "How long",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "calm"
+    }
+   ],
+   "action": "seasons blow past; window after window goes dark until only hers is lit",
+   "environment": {
+    "location": "tower",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "her window",
+    "move": "pulls back in two steps",
+    "end_frame": "one lit window in a dark tower"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "how long"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip up"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 16.9,
+     "cue": "snow",
+     "do": "snow",
+     "new": "light"
+    },
+    {
+     "t": 17.35,
+     "cue": "tower",
+     "do": "tower",
+     "new": "view"
+    },
+    {
+     "t": 18.6,
+     "cue": "leaves",
+     "do": "leaves",
+     "new": "thing"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. her window. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: calm. Action: seasons blow past; window after window goes dark until only hers is lit. Setting: tall blue block of windows. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: how long. Continuity: Continues from K03, which ends on: boat small before the word. Must lead into K05, which opens on: little planet with houses. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: her window. Subject motion: seasons blow past; window after window goes dark until only hers is lit. Environment motion (subtle, looping): water, rain, lanterns. Camera: pulls back in two steps, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: one lit window in a dark tower. Duration: 4.57s at 30 fps. Sync: at 1.45s snow; at 1.90s tower; at 3.15s leaves. Continuity: Continues from K03, which ends on: boat small before the word. Must lead into K05, which opens on: little planet with houses. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K05",
+   "t0": 20.02,
+   "t1": 23.05,
+   "section": "S03",
+   "music_event": "sung line",
+   "lyric": "भूली दुनिया कभी की",
+   "story_purpose": "The world has moved on",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "sad"
+    }
+   ],
+   "action": "she walks alone round a tiny turning world",
+   "environment": {
+    "location": "planet",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "little planet with houses",
+    "move": "swings round it",
+    "end_frame": "words under the planet"
+   },
+   "lighting": {
+    "palette": "pink",
+    "description": "bright night, warm windows, lit words",
+    "mood": "the world has moved on"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 21.8,
+     "cue": "under",
+     "do": "under",
+     "new": "word-form",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. little planet with houses. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: sad. Action: she walks alone round a tiny turning world. Setting: tiny planet with houses. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #e0508a #a02a88 #ffd050 #25d9b4. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: the world has moved on. Continuity: Continues from K04, which ends on: one lit window in a dark tower. Must lead into K06, which opens on: Tara at the wall. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: little planet with houses. Subject motion: she walks alone round a tiny turning world. Environment motion (subtle, looping): water, rain, lanterns. Camera: swings round it, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: words under the planet. Duration: 3.03s at 30 fps. Sync: at 1.78s under. Continuity: Continues from K04, which ends on: one lit window in a dark tower. Must lead into K06, which opens on: Tara at the wall. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K06",
+   "t0": 23.05,
+   "t1": 25.72,
+   "section": "S03",
+   "music_event": "sung line",
+   "lyric": "तुझे भी मुझे भी",
+   "story_purpose": "He waits too",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "sad"
+    },
+    {
+     "id": "kabir",
+     "expression": "sad"
+    }
+   ],
+   "action": "on the other side of the same wall stands Kabir with a blue boat",
+   "environment": {
+    "location": "wall",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "Tara at the wall",
+    "move": "slides across to show both",
+    "end_frame": "both with their backs to one wall"
+   },
+   "lighting": {
+    "palette": "purple",
+    "description": "bright night, warm windows, lit words",
+    "mood": "he waits too"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "dissolve",
+    "how": "soft melt"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 24.5,
+     "cue": "reveal",
+     "do": "reveal",
+     "new": "thing",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. Tara at the wall. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: sad. Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: sad. Action: on the other side of the same wall stands Kabir with a blue boat. Setting: one wall between two quays. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #5a1f90 #8a3dff #ff3f7c #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: he waits too. Continuity: Continues from K05, which ends on: words under the planet. Must lead into K07, which opens on: her face. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: Tara at the wall. Subject motion: on the other side of the same wall stands Kabir with a blue boat. Environment motion (subtle, looping): water, rain, lanterns. Camera: slides across to show both, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: both with their backs to one wall. Duration: 2.67s at 30 fps. Sync: at 1.45s reveal. Continuity: Continues from K05, which ends on: words under the planet. Must lead into K07, which opens on: her face. Keep unchanged throughout: Tara; Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K07",
+   "t0": 25.72,
+   "t1": 30.15,
+   "section": "S04",
+   "music_event": "sung line",
+   "lyric": "फिर क्यों आँख भर आई",
+   "story_purpose": "It still hurts",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "sad"
+    }
+   ],
+   "action": "a tear falls; the words come up with the splash",
+   "environment": {
+    "location": "steps",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "her face",
+    "move": "close, then quickly wide",
+    "end_frame": "rings on the water"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "it still hurts"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip up"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 27.2,
+     "cue": "wide2",
+     "do": "wide2",
+     "new": "view"
+    },
+    {
+     "t": 28.2,
+     "cue": "tear",
+     "do": "tear",
+     "new": "action",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. her face. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: sad. Action: a tear falls; the words come up with the splash. Setting: stone steps by the water. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: it still hurts. Continuity: Continues from K06, which ends on: both with their backs to one wall. Must lead into K08, which opens on: boats at the foot of a gate. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: her face. Subject motion: a tear falls; the words come up with the splash. Environment motion (subtle, looping): water, rain, lanterns. Camera: close, then quickly wide, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: rings on the water. Duration: 4.43s at 30 fps. Sync: at 1.48s wide2; at 2.48s tear. Continuity: Continues from K06, which ends on: both with their backs to one wall. Must lead into K08, which opens on: boats at the foot of a gate. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K08",
+   "t0": 30.15,
+   "t1": 36.18,
+   "section": "S04",
+   "music_event": "sung line",
+   "lyric": "ओ किसका रस्ता देखे",
+   "story_purpose": "Where the boats went",
+   "characters": [
+    {
+     "id": "kabir",
+     "expression": "wow"
+    }
+   ],
+   "action": "hundreds of boats are stuck at a closed gate; Kabir finds them and turns the wheel",
+   "environment": {
+    "location": "gate",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "boats at the foot of a gate",
+    "move": "rises, then closes in on him",
+    "end_frame": "the gate lifts"
+   },
+   "lighting": {
+    "palette": "pink",
+    "description": "bright night, warm windows, lit words",
+    "mood": "where the boats went"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "flash"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 31.6,
+     "cue": "walks",
+     "do": "walks",
+     "new": "action"
+    },
+    {
+     "t": 34.0,
+     "cue": "wheel",
+     "do": "wheel",
+     "new": "action",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    },
+    {
+     "t": 35.7,
+     "cue": "open",
+     "do": "open",
+     "new": "thing",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. boats at the foot of a gate. Characters: Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: wow. Action: hundreds of boats are stuck at a closed gate; Kabir finds them and turns the wheel. Setting: closed steel water gate full of boats. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #e0508a #a02a88 #ffd050 #25d9b4. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: where the boats went. Continuity: Continues from K07, which ends on: rings on the water. Must lead into K09, which opens on: canal full of boats. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: boats at the foot of a gate. Subject motion: hundreds of boats are stuck at a closed gate; Kabir finds them and turns the wheel. Environment motion (subtle, looping): water, rain, lanterns. Camera: rises, then closes in on him, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: the gate lifts. Duration: 6.03s at 30 fps. Sync: at 1.45s walks; at 3.85s wheel; at 5.55s open. Continuity: Continues from K07, which ends on: rings on the water. Must lead into K09, which opens on: canal full of boats. Keep unchanged throughout: Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K09",
+   "t0": 36.18,
+   "t1": 41.935,
+   "section": "S04",
+   "music_event": "sung line",
+   "lyric": "ऐ दिल ऐ सौदाई",
+   "story_purpose": "Everything held back is free",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "wow"
+    }
+   ],
+   "action": "down the canal with all the boats, to Tara on the bridge",
+   "environment": {
+    "location": "canal",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "canal full of boats",
+    "move": "fast ride at water level",
+    "end_frame": "Tara jumping on the bridge"
+   },
+   "lighting": {
+    "palette": "pink",
+    "description": "bright night, warm windows, lit words",
+    "mood": "everything held back is free"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 37.65,
+     "cue": "gate2",
+     "do": "gate2",
+     "new": "word-form"
+    },
+    {
+     "t": 39.3,
+     "cue": "bridge",
+     "do": "bridge",
+     "new": "thing"
+    },
+    {
+     "t": 41.0,
+     "cue": "tara",
+     "do": "tara",
+     "new": "action"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. canal full of boats. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: wow. Action: down the canal with all the boats, to Tara on the bridge. Setting: canal between painted houses. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #e0508a #a02a88 #ffd050 #25d9b4. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: everything held back is free. Continuity: Continues from K08, which ends on: the gate lifts. Must lead into K10, which opens on: she lands in the boat. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: canal full of boats. Subject motion: down the canal with all the boats, to Tara on the bridge. Environment motion (subtle, looping): water, rain, lanterns. Camera: fast ride at water level, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: Tara jumping on the bridge. Duration: 5.76s at 30 fps. Sync: at 1.47s gate2; at 3.12s bridge; at 4.82s tara. Continuity: Continues from K08, which ends on: the gate lifts. Must lead into K10, which opens on: she lands in the boat. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K10",
+   "t0": 41.935,
+   "t1": 44.977,
+   "section": "S04",
+   "music_event": "instrumental, loud",
+   "lyric": "",
+   "story_purpose": "She goes herself",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    }
+   ],
+   "action": "she leaps into a boat and rides",
+   "environment": {
+    "location": "canal",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "she lands in the boat",
+    "move": "side on, moving with her",
+    "end_frame": "riding among her boats"
+   },
+   "lighting": {
+    "palette": "pink",
+    "description": "bright night, warm windows, lit words",
+    "mood": "she goes herself"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip left"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 43.7,
+     "cue": "wide3",
+     "do": "wide3",
+     "new": "view"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. she lands in the boat. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Action: she leaps into a boat and rides. Setting: canal between painted houses. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #e0508a #a02a88 #ffd050 #25d9b4. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: she goes herself. Continuity: Continues from K09, which ends on: Tara jumping on the bridge. Must lead into K11, which opens on: Kabir from the front. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: she lands in the boat. Subject motion: she leaps into a boat and rides. Environment motion (subtle, looping): water, rain, lanterns. Camera: side on, moving with her, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: riding among her boats. Duration: 3.04s at 30 fps. Sync: at 1.77s wide3. Continuity: Continues from K09, which ends on: Tara jumping on the bridge. Must lead into K11, which opens on: Kabir from the front. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K11",
+   "t0": 44.977,
+   "t1": 47.508,
+   "section": "S05",
+   "music_event": "instrumental, loud",
+   "lyric": "",
+   "story_purpose": "So does he",
+   "characters": [
+    {
+     "id": "kabir",
+     "expression": "smile"
+    }
+   ],
+   "action": "Kabir rides through arches of lanterns",
+   "environment": {
+    "location": "arches",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "Kabir from the front",
+    "move": "travels ahead of him",
+    "end_frame": "still coming"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "so does he"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip right"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. Kabir from the front. Characters: Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: smile. Action: Kabir rides through arches of lanterns. Setting: canal under lantern arches. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: so does he. Continuity: Continues from K10, which ends on: riding among her boats. Must lead into K12, which opens on: her boat on the water. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: Kabir from the front. Subject motion: Kabir rides through arches of lanterns. Environment motion (subtle, looping): water, rain, lanterns. Camera: travels ahead of him, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: still coming. Duration: 2.53s at 30 fps. Sync: instrumental, loud. Continuity: Continues from K10, which ends on: riding among her boats. Must lead into K12, which opens on: her boat on the water. Keep unchanged throughout: Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K12",
+   "t0": 47.508,
+   "t1": 51.688,
+   "section": "S05",
+   "music_event": "instrumental, loud",
+   "lyric": "",
+   "story_purpose": "No road needed",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "wow"
+    }
+   ],
+   "action": "the boats rise off the water and lift her over the roofs",
+   "environment": {
+    "location": "canal",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "her boat on the water",
+    "move": "waits, then rises with her",
+    "end_frame": "above the houses"
+   },
+   "lighting": {
+    "palette": "purple",
+    "description": "bright night, warm windows, lit words",
+    "mood": "no road needed"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip up"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 49.6,
+     "cue": "fly",
+     "do": "fly",
+     "new": "action"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. her boat on the water. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: wow. Action: the boats rise off the water and lift her over the roofs. Setting: canal between painted houses. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #5a1f90 #8a3dff #ff3f7c #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: no road needed. Continuity: Continues from K11, which ends on: still coming. Must lead into K13, which opens on: moon ringed by boats. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: her boat on the water. Subject motion: the boats rise off the water and lift her over the roofs. Environment motion (subtle, looping): water, rain, lanterns. Camera: waits, then rises with her, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: above the houses. Duration: 4.18s at 30 fps. Sync: at 2.09s fly. Continuity: Continues from K11, which ends on: still coming. Must lead into K13, which opens on: moon ringed by boats. Keep unchanged throughout: Tara exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K13",
+   "t0": 51.688,
+   "t1": 56.239,
+   "section": "S05",
+   "music_event": "instrumental, loud",
+   "lyric": "",
+   "story_purpose": "From both sides of the sky",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    },
+    {
+     "id": "kabir",
+     "expression": "smile"
+    }
+   ],
+   "action": "two trails, orange and blue, curve round the moon to each other",
+   "environment": {
+    "location": "sky",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "moon ringed by boats",
+    "move": "slow push in",
+    "end_frame": "nose to nose before the moon"
+   },
+   "lighting": {
+    "palette": "blue",
+    "description": "bright night, warm windows, lit words",
+    "mood": "from both sides of the sky"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "whip down into a top view"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 54.17,
+     "cue": "close",
+     "do": "close",
+     "new": "view"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. moon ringed by boats. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: smile. Action: two trails, orange and blue, curve round the moon to each other. Setting: night sky over the city. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #0f4aa8 #2452c8 #22b8ff #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: from both sides of the sky. Continuity: Continues from K12, which ends on: above the houses. Must lead into K14, which opens on: top view of rings. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: moon ringed by boats. Subject motion: two trails, orange and blue, curve round the moon to each other. Environment motion (subtle, looping): water, rain, lanterns. Camera: slow push in, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: nose to nose before the moon. Duration: 4.55s at 30 fps. Sync: at 2.48s close. Continuity: Continues from K12, which ends on: above the houses. Must lead into K14, which opens on: top view of rings. Keep unchanged throughout: Tara; Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K14",
+   "t0": 56.239,
+   "t1": 61.25,
+   "section": "S06",
+   "music_event": "instrumental, loud",
+   "lyric": "",
+   "story_purpose": "The road was the other person",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    },
+    {
+     "id": "kabir",
+     "expression": "smile"
+    }
+   ],
+   "action": "rings of light close round them; they take hands; petals and a heart",
+   "environment": {
+    "location": "harbour",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "top view of rings",
+    "move": "comes down to eye level",
+    "end_frame": "hand in hand"
+   },
+   "lighting": {
+    "palette": "purple",
+    "description": "bright night, warm windows, lit words",
+    "mood": "the road was the other person"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "cut",
+    "how": "flash"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 58.0,
+     "cue": "down",
+     "do": "down",
+     "new": "view",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    },
+    {
+     "t": 59.56,
+     "cue": "hands",
+     "do": "hands",
+     "new": "action"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "callback_to": "K06",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. top view of rings. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: smile. Action: rings of light close round them; they take hands; petals and a heart. Setting: round still harbour. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #5a1f90 #8a3dff #ff3f7c #ffb71f. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: the road was the other person. Continuity: Continues from K13, which ends on: nose to nose before the moon. Must lead into K15, which opens on: both with one golden boat. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: top view of rings. Subject motion: rings of light close round them; they take hands; petals and a heart. Environment motion (subtle, looping): water, rain, lanterns. Camera: comes down to eye level, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: hand in hand. Duration: 5.01s at 30 fps. Sync: at 1.76s down; at 3.32s hands. Continuity: Continues from K13, which ends on: nose to nose before the moon. Must lead into K15, which opens on: both with one golden boat. Keep unchanged throughout: Tara; Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  },
+  {
+   "id": "K15",
+   "t0": 61.25,
+   "t1": 64.32,
+   "section": "S06",
+   "music_event": "sung line",
+   "lyric": "कोई भी साया नहीं",
+   "story_purpose": "No shadow left",
+   "characters": [
+    {
+     "id": "tara",
+     "expression": "smile"
+    },
+    {
+     "id": "kabir",
+     "expression": "smile"
+    }
+   ],
+   "action": "light on every side; they hold one more boat for whoever still waits",
+   "environment": {
+    "location": "pier",
+    "detail": "lit words, wet reflections"
+   },
+   "foreground": "water and boats",
+   "background": "painted houses or open sky",
+   "camera": {
+    "shot": "varies as described",
+    "angle": "eye level unless described",
+    "start_frame": "both with one golden boat",
+    "move": "small push back",
+    "end_frame": "the last word lit"
+   },
+   "lighting": {
+    "palette": "pink",
+    "description": "bright night, warm windows, lit words",
+    "mood": "no shadow left"
+   },
+   "animation": "water, rain, lanterns",
+   "transition_out": {
+    "type": "end",
+    "how": "end"
+   },
+   "motifs": [
+    "boat"
+   ],
+   "sync": [
+    {
+     "t": 63.0,
+     "cue": "lastwords",
+     "do": "lastwords",
+     "new": "light",
+     "off_beat_reason": "placed on the sung word or the acting beat"
+    }
+   ],
+   "off_beat_reason": "cut sits just before the sung line, or on the nearest beat",
+   "callback_to": "K01",
+   "image_prompt": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs. varies as described, eye level unless described. both with one golden boat. Characters: Tara: glossy dark eyes, blush, red bindi; dark brown, centre parting, long braid; clay toy, big round head, 1.75 m; wearing orange blouse, violet skirt with gold hem, gold sash; orange paper boat lit from inside. Expression: smile. Kabir: glossy dark eyes, blush; tousled brown fringe; clay toy, big round head, 1.75 m; wearing teal sweater, cream trousers, yellow scarf, red shoes; blue paper boat lit from inside. Expression: smile. Action: light on every side; they hold one more boat for whoever still waits. Setting: long pier on a canal. lit words, wet reflections. Foreground: water and boats. Background: painted houses or open sky. Recurring objects: boat: a folded paper boat lit from inside: orange hers, blue his. Lighting: bright night, warm windows, lit words. Palette: #e0508a #a02a88 #ffd050 #25d9b4. Rendering: soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom. Mood: no shadow left. Continuity: Continues from K14, which ends on: hand in hand. Final image of the film. Aspect ratio 9:16.",
+   "video_prompt": "Start frame: both with one golden boat. Subject motion: light on every side; they hold one more boat for whoever still waits. Environment motion (subtle, looping): water, rain, lanterns. Camera: small push back, one steady move, no zoom pumping. Motion direction: as described by the camera move. End frame: the last word lit. Duration: 3.07s at 30 fps. Sync: at 1.75s lastwords. Continuity: Continues from K14, which ends on: hand in hand. Final image of the film. Keep unchanged throughout: Tara; Kabir exactly as in the start frame (face, hair, outfit, proportions); letters and spelling; no morphing, no flicker, no new objects.",
+   "negative_prompt": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze",
+   "reference_images": []
+  }
+ ]
+}

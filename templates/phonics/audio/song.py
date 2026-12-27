@@ -8,7 +8,8 @@ import numpy as np
 from scipy import signal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.environ.get('FILM') or os.path.dirname(HERE)   # FILM: the film folder, set by studio/film.mjs
+AUD = os.path.join(ROOT, 'audio')
 sys.path.insert(0, HERE)
 from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, fades, place, widen, dbg, write_wav, integrated, true_peak, make_ir, convolve_st
 from instruments import m2f, pluck, glock, triangle
@@ -89,7 +90,7 @@ def bass(m, dur=0.6, vel=0.8):
 def ffmpeg_exe():
     if os.environ.get("FFMPEG"):
         return os.environ["FFMPEG"]
-    p = os.path.join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe")
+    p = os.path.join("C:/Projects/claude-animated-shorts/node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe")
     return p if os.path.exists(p) else "ffmpeg"
 
 _lines = {}
@@ -97,13 +98,13 @@ def load_line(i):
     """decode line{i}.mp3 once, return (samples, word boundaries)"""
     if i in _lines:
         return _lines[i]
-    mp3, wav = (os.path.join(HERE, "vocals", f"line{i}.{e}") for e in ("mp3", "wav"))
+    mp3, wav = (os.path.join(AUD, "vocals", f"line{i}.{e}") for e in ("mp3", "wav"))
     if not os.path.exists(wav) or os.path.getmtime(wav) < os.path.getmtime(mp3):
         subprocess.run([ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
     import wave
     with wave.open(wav) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float64) / 32768
-    words = json.load(open(os.path.join(HERE, "vocals", f"line{i}.json")))["words"]
+    words = json.load(open(os.path.join(AUD, "vocals", f"line{i}.json")))["words"]
     _lines[i] = (x, words)
     return _lines[i]
 
@@ -232,10 +233,10 @@ def master(music, vox, sfx):
 if __name__ == "__main__":
     music, vox, sfx, cues = build()
     mixed, v, m, s = master(music, vox, sfx)
-    write_wav(os.path.join(HERE, "mix.wav"), mixed)
+    write_wav(os.path.join(AUD, "mix.wav"), mixed)
     cues["lufs"] = round(integrated(mixed), 2)
     cues["true_peak_dbtp"] = round(true_peak(mixed), 2)
-    json.dump(cues, open(os.path.join(HERE, "cues.json"), "w"), indent=1)
+    json.dump(cues, open(os.path.join(AUD, "cues.json"), "w"), indent=1)
     print(f"mix.wav {mixed.shape[1]/SR:.3f}s  {cues['lufs']} LUFS  TP {cues['true_peak_dbtp']} dBTP")
     for l in cues["lines"]:
         print(f"  {l['letter']} bar {l['bar']:.2f}  L{l['L']['shift_st']:+.1f}st  F{l['F']['shift_st']:+.1f}st  W{l['W']['shift_st']:+.1f}st  word {l['W']['len']:.2f}s")

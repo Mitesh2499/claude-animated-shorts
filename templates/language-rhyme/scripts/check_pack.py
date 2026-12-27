@@ -1,11 +1,11 @@
 # Is the language pack complete and really a rhyme?   py -3.10 scripts/check_pack.py [pack.json] [--online]
 # FAIL stops the build, REVIEW is for your eyes. --online also asks edge-tts whether the two voices exist.
 import json, os, re, sys, unicodedata
-sys.stdout.reconfigure(encoding="utf8"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.stdout.reconfigure(encoding="utf8"); TPL = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.environ.get('FILM') or TPL   # FILM: the film folder, set by studio/film.mjs
 args = [a for a in sys.argv[1:] if not a.startswith("--")]; P = json.load(open(args[0] if args else os.path.join(ROOT, "pack.json"), encoding="utf8")); F, R = [], []
-src = open(os.path.join(ROOT, "src/props.tsx"), encoding="utf8").read(); D = src[src.index("const D:"):src.index("export const PROPS")]
-animals = re.findall(r"(\w+): \[\"#", open(os.path.join(ROOT, "src/people.tsx"), encoding="utf8").read()); props = set(re.findall(r"^  (\w+): \(", D, re.M)) | set(animals)
-sc = open(os.path.join(ROOT, "src/scenes.tsx"), encoding="utf8").read(); gags = set(re.findall(r'if \(g === "(\w+)"\)', sc)); scenes = set(re.findall(r"(\w+): [A-Z]", sc[sc.index("const VS:"):sc.index("export const VERSE_SCENES")])) - {"VS"}
+src = open(os.path.join(TPL, "src/props.tsx"), encoding="utf8").read(); D = src[src.index("const D:"):src.index("export const PROPS")]
+animals = re.findall(r"(\w+): \[\"#", open(os.path.join(TPL, "src/people.tsx"), encoding="utf8").read()); props = set(re.findall(r"^  (\w+): \(", D, re.M)) | set(animals)
+sc = open(os.path.join(TPL, "src/scenes.tsx"), encoding="utf8").read(); gags = set(re.findall(r'if \(g === "(\w+)"\)', sc)); scenes = set(re.findall(r"(\w+): [A-Z]", sc[sc.index("const VS:"):sc.index("export const VERSE_SCENES")])) - {"VS"}
 bare = lambda s: re.sub(r"[^\w]", "", "".join(c for c in s.lower() if unicodedata.category(c)[0] != "P" or c == "'")) if s.isascii() else "".join(c for c in s.lower() if unicodedata.category(c)[0] in "LM")
 def prop(p, where):
     if p.startswith("emoji:"): R.append(f"{where}: '{p}' is an emoji stand-in; draw it in src/props.tsx for the final")

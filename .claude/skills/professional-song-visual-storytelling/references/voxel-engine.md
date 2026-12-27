@@ -1,6 +1,6 @@
 # Voxel engine (code route)
 
-`templates/voxel-project/`: three.js 0.170 inside Remotion 4.0.250, using the `node_modules` of an existing project. Read `examples/lantern-road/film.ts` first; it is a full film in about 100 lines.
+`templates/voxel-project/`: three.js 0.170 inside Remotion 4.0.250, shared by all films through `studio/film.mjs`. `./engine/...` in a `film.ts` is found there. Fix a bug or add a feature in the shared file; only for a change that other films must not get, `film.mjs own . src/engine/<file>` gives this film its own copy. Read `examples/lantern-road/film.ts` first; it is a full film in about 100 lines.
 
 | File (`src/engine/`) | Gives you |
 |---|---|
@@ -8,6 +8,7 @@
 | `voxels.ts` | `Voxels` grid (`set`, `box`, `room`, `mesh`, `hits`), `wordBlocks`, `plants` |
 | `core.ts` | seeded noise, 16 px block textures (`PAINT`, `addPaint`), the dissolve wave |
 | `character.ts` | `Character(name, look)`, `pose()`, `expression`, `hang()` for carried objects |
+| `library.ts` | finished parts from earlier films: `makeBird`, `makeFlock`, `makeCage`, `cloudMesh`, `thread`, `flyBlocks` (pictures: `studio/parts/voxel.jpg`) |
 | `props.ts` | lantern, lamp post, boat, campfire, trees, cottage, `part()` for new ones |
 | `sky.ts` | `MOODS`, `mixMood`, `Sky`, `makeWater` (also ice), `particles` |
 | `stage.ts` | `sequence(worlds)` with hidden joins (whip, dive, wipe, iris, flash, melt), `landAt`, `popAt`, `signBoard`, `curtain`, `lensMount` |
@@ -36,4 +37,4 @@ Inside `frame`: pose characters -> set lights and props -> choose the mood -> `c
 - Yellow turns green when too bright: go more orange and darker in the texture.
 
 ## Cost (RTX 3050 laptop, 1080x1920)
-Preview of 28 s: about 90 s. Final of 28 s (846 frames) at 12 samples: 357 s. A full song is many times that: render by range (`video out/part_01.mp4 --range 0-1799`, next `--range 1800-3599` ...), join with `assemble.py . --video "out/part_*.mp4"`, and keep the parts so that one fix does not cost a full render. Each mirror surface nearly doubles the cost of the frames that show it; hide it (`mesh.visible = false`) when it is off screen.
+Preview of 28 s: about 90 s. Final of 28 s (846 frames) at 12 samples: 357 s. A full song is many times that: render by range (`film.mjs video . --to out/part_01.mp4 --range 0-1799`, next `--range 1800-3599` ...), join with `assemble.py . --video "out/part_*.mp4"`, and keep the parts so that one fix does not cost a full render. Each mirror surface nearly doubles the cost of the frames that show it; hide it (`mesh.visible = false`) when it is off screen.

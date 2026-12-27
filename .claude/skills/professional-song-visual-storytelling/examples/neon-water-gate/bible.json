@@ -1,0 +1,107 @@
+{
+ "title": "The Water Gate",
+ "logline": "Every rainy night Tara sends a lit paper boat to someone who never answers. All her boats, and his, are stuck at a closed water gate; when Kabir opens it, the river of lights carries them to each other.",
+ "style": {
+  "profile": "neon-lyrics",
+  "image_prefix": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs",
+  "rendering": "soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom",
+  "motion_rules": "letters and spelling; no morphing, no flicker, no new objects",
+  "negative": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze"
+ },
+ "characters": {
+  "tara": {
+   "name": "Tara",
+   "role": "the one who waits",
+   "motivation": "an answer",
+   "face": "glossy dark eyes, blush, red bindi",
+   "hair": "dark brown, centre parting, long braid",
+   "proportions": "clay toy, big round head, 1.75 m",
+   "outfits": {
+    "default": "orange blouse, violet skirt with gold hem, gold sash"
+   },
+   "accessories": "orange paper boat lit from inside",
+   "expressions": [
+    "smile",
+    "calm",
+    "sad",
+    "wow",
+    "shy"
+   ],
+   "reference_image": null
+  },
+  "kabir": {
+   "name": "Kabir",
+   "role": "the one who also waits",
+   "motivation": "an answer",
+   "face": "glossy dark eyes, blush",
+   "hair": "tousled brown fringe",
+   "proportions": "clay toy, big round head, 1.75 m",
+   "outfits": {
+    "default": "teal sweater, cream trousers, yellow scarf, red shoes"
+   },
+   "accessories": "blue paper boat lit from inside",
+   "expressions": [
+    "smile",
+    "calm",
+    "sad",
+    "wow",
+    "shy"
+   ],
+   "reference_image": null
+  }
+ },
+ "locations": {
+  "pier": {
+   "description": "long pier on a canal",
+   "reference_image": null
+  },
+  "steps": {
+   "description": "stone steps by the water",
+   "reference_image": null
+  },
+  "sea": {
+   "description": "open sea, moon, buoys",
+   "reference_image": null
+  },
+  "tower": {
+   "description": "tall blue block of windows",
+   "reference_image": null
+  },
+  "planet": {
+   "description": "tiny planet with houses",
+   "reference_image": null
+  },
+  "wall": {
+   "description": "one wall between two quays",
+   "reference_image": null
+  },
+  "gate": {
+   "description": "closed steel water gate full of boats",
+   "reference_image": null
+  },
+  "canal": {
+   "description": "canal between painted houses",
+   "reference_image": null
+  },
+  "arches": {
+   "description": "canal under lantern arches",
+   "reference_image": null
+  },
+  "sky": {
+   "description": "night sky over the city",
+   "reference_image": null
+  },
+  "harbour": {
+   "description": "round still harbour",
+   "reference_image": null
+  }
+ },
+ "palettes": {
+  "blue": "#0f4aa8 #2452c8 #22b8ff #ffb71f",
+  "purple": "#5a1f90 #8a3dff #ff3f7c #ffb71f",
+  "pink": "#e0508a #a02a88 #ffd050 #25d9b4"
+ },
+ "motifs": {
+  "boat": "a folded paper boat lit from inside: orange hers, blue his"
+ }
+}

@@ -4,15 +4,21 @@ import asyncio, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf, edge_tts
 from scipy.signal import butter, sosfilt
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-FF = sys.argv[sys.argv.index('--ffmpeg') + 1] if '--ffmpeg' in sys.argv else r"C:\Projects\bitter-fruit\node_modules\@remotion\compositor-win32-x64-msvc\ffmpeg.exe"
+TPL = os.path.dirname(os.path.abspath(__file__)); ROOT = os.environ.get('FILM') or TPL   # FILM: the film folder, set by studio/film.mjs
+os.makedirs(os.path.join(ROOT, 'src'), exist_ok=True)
+FF = sys.argv[sys.argv.index('--ffmpeg') + 1] if '--ffmpeg' in sys.argv else "C:/Projects/claude-animated-shorts/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe"
 S = json.load(open(os.path.join(ROOT, 'script.json'), encoding='utf-8'))
 VOICE, RATE, PITCH = S.get('voice', 'en-US-AndrewNeural'), S.get('rate', '+8%'), S.get('pitch', '+0Hz')
 GAP = S.get('gap', 0.12)
 SR = 48000
 import shutil
+def link(a, b):   # same bytes, no extra disk space; an older file or link is replaced, never written through
+    if os.path.exists(b): os.remove(b)
+    try: os.link(a, b)
+    except OSError: shutil.copyfile(a, b)
+    return b
 BRAND = S.get('brandDir', "C:/Projects/claude-animated-shorts/brand")   # shared brand kit (logos, profile.json)
-if os.path.isdir(BRAND): shutil.copytree(BRAND, os.path.join(ROOT, 'public', 'brand'), dirs_exist_ok=True)
+if os.path.isdir(BRAND): shutil.copytree(BRAND, os.path.join(ROOT, 'public', 'brand'), dirs_exist_ok=True, copy_function=link)
 missing = [p for p in [S.get('brandLogo'), S.get('watermarkLogo')] + [sec.get('badge', {}).get('logo') for sec in S['sections']] + [sec.get('cover') for sec in S['sections']] if p and not os.path.exists(os.path.join(ROOT, 'public', p))]
 if missing: raise SystemExit('Missing assets (upload them or fetch logos first): ' + ', '.join(missing))
 # posters/cards actually present (scenes draw an <image> only for these, else a drawn title card)
@@ -20,14 +26,14 @@ _cards = os.path.join(ROOT, 'public', 'brand', 'cards')
 os.makedirs(_cards, exist_ok=True)
 _imgs = os.path.join(ROOT, S.get('imagesDir', 'images'))   # project images (scene stills, the user's files) override brand/cards
 for f in (os.listdir(_imgs) if os.path.isdir(_imgs) else []):
-    if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): shutil.copyfile(os.path.join(_imgs, f), os.path.join(_cards, f))
+    if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): link(os.path.join(_imgs, f), os.path.join(_cards, f))
 _pm = {}
 for f in (os.listdir(_cards) if os.path.isdir(_cards) else []):
     if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) and not f.startswith('_p_'):
         key = os.path.splitext(f)[0].lower(); safe = '_p_' + re.sub(r'[^a-z0-9]+', '_', key) + os.path.splitext(f)[1].lower()
-        shutil.copyfile(os.path.join(_cards, f), os.path.join(_cards, safe)); _pm[key] = safe
+        link(os.path.join(_cards, f), os.path.join(_cards, safe)); _pm[key] = safe
 json.dump(_pm, open(os.path.join(ROOT, 'src', 'posters.json'), 'w'))
-subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'scripts', 'img_contrast.py')], check=False)   # text-on-image contrast -> src/imgstats.json
+subprocess.run([sys.executable, '-I', os.path.join(TPL, 'scripts', 'img_contrast.py')], check=False)   # text-on-image contrast -> src/imgstats.json
 # theSVG UI icons (brand/icons/*.svg) -> src/icons.json for <Icon name="bot" color=...> (inlined, recoloured via currentColor)
 icons = {}
 for fn in sorted(os.listdir(os.path.join(BRAND, 'icons'))) if os.path.isdir(os.path.join(BRAND, 'icons')) else []:
@@ -222,7 +228,7 @@ def mix(voice, secs, total):
     # no clipping after the AAC encode). "loudness": {"lufs": -14, "tp": -1.5} in script.json overrides; false = off.
     LN = S.get('loudness', {})
     if LN is not False:
-        sys.path.insert(0, os.path.join(ROOT, 'scripts')); from audio_master import master
+        sys.path.insert(0, os.path.join(TPL, 'scripts')); from audio_master import master
         st, rep = master(np.stack([m, m], 1), SR, LN.get('lufs', -14.0), LN.get('tp', -1.5)); print('master', rep)
     else: st = np.stack([m, m], 1).astype('float32')
     sf.write(os.path.join(ROOT, 'public', 'audio', 'mix.wav'), st, SR)

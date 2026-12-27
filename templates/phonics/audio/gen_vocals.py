@@ -5,7 +5,7 @@
 import asyncio, inspect, json, os, sys
 import edge_tts
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.environ.get('FILM') or TPL   # FILM: the film folder, set by studio/film.mjs
 OUT = os.path.join(ROOT, "audio", "vocals")
 SONG = json.load(open(os.path.join(ROOT, "song.json"), encoding="utf8"))
 VOICE = SONG.get("voice", "en-US-AnaNeural")   # Ana = bright child voice; en-GB-MaisieNeural = British child

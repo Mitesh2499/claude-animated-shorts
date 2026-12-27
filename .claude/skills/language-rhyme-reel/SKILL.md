@@ -19,10 +19,10 @@ The reference belongs to another creator: study only. Never reuse their characte
 3. **Verse = 8 half lines**, 2-4 cards each, every half ends on a rhyme word, at least 6 of the 8 words used, and it must be
    grammatical and mean what the English board says. Simple beats clever.
 4. **Write `packs/<language>.json`** (copy the nearest pack). Give each word a different gag and each half line a different scene.
-5. `py -3.10 templates/language-rhyme/new_project.py <pack> C:\Projects\Reel\<nn-name>` then, in that folder, `bash scripts/make.sh`:
+5. **A film is a folder, never a project** (`studio/README.md`): no copied template, no `node_modules`, no junction. `py -3.10 templates/language-rhyme/new_project.py <pack> C:/Projects/Reel/<nn-name>`, then `node studio/film.mjs run C:/Projects/Reel/<nn-name> scripts/make.sh`:
    pack check -> voices -> song -> type check -> 28 test frames in `out/stills.png`. **Look at every frame.**
-6. `bash scripts/make.sh final` renders (3-4 min), adds the sound and runs the QA. Run it in the background.
-7. **Speech check:** `scripts/hear.py <lang code>` (voice-lab Python, processor only). It is a hint, not a judge.
+6. The same command with `final` at the end renders (3-4 min), adds the sound and runs the QA. Run it in the background.
+7. **Speech check:** in the film folder, run `<skills repo>/templates/language-rhyme/scripts/hear.py <lang code>` (voice-lab Python, processor only). It is a hint, not a judge.
 8. **Tell the user** which words, spellings and meanings to confirm. Claude cannot hear and is not a native speaker.
 9. Add the video to `skills-index/skills.json` (example of this skill) and run `py -3.10 skills-index/build.py`.
 

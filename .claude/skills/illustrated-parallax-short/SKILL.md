@@ -38,6 +38,7 @@ Adapt for any moral tale (greed, bullying, pride): unfair act, silent witness, p
 - Title: the reference has NONE (first frame is the scene). `Title` in kit.tsx exists for when the user asks, as a 1.2 s hand-lettered pop (yellow Impact with thick dark stroke, 8 frame fade). Our own channel tag (`Mark`) at 35 % opacity bottom-left is optional.
 
 ## Software
+A new short is one more folder `src/videos/<name>/` inside `c:\Projects\bitter-fruit`, never a new project or install; import the rig, props and scenes that exist.
 Needed: Node + Remotion (already used in `c:\Projects\bitter-fruit`), Python 3.10 with numpy/opencv/pillow (present). ffmpeg ships inside `@remotion/compositor-win32-x64-msvc` (minimal build: no fps/scale/ebur128 filters, so do frame analysis with OpenCV).
 Missing and worth installing for art: a background remover (rembg) or an image-generation source for the layers.
 

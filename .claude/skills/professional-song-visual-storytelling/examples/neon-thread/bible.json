@@ -1,0 +1,83 @@
+{
+ "title": "Dhaga (neon lyrics)",
+ "logline": "Juhi hides a spool of glowing thread from Neel; it runs away through the rainy city, finds him, and ties the two of them and everyone else together.",
+ "style": {
+  "profile": "neon-lyrics",
+  "image_prefix": "Glossy clay-toy 3D still, rainy neon night city, wet mirror street, sung words as glowing bulb-letter signs",
+  "rendering": "soft clay materials, light-bulb letters, mirror reflections, bokeh, gentle bloom",
+  "motion_rules": "letters and spelling; no morphing, no flicker, no new objects",
+  "negative": "voxels, photoreal skin, wrong spelling, extra limbs, watermark, logo, grey haze"
+ },
+ "characters": {
+  "juhi": {
+   "name": "Juhi",
+   "role": "protagonist with a secret",
+   "motivation": "to hide her love, and be found",
+   "face": "glossy dark eyes, blush, red bindi",
+   "hair": "dark brown, centre parting, long braid",
+   "proportions": "clay toy, big round head, 1.75 m",
+   "outfits": {
+    "default": "hot-pink blouse, teal skirt with gold hem, gold sash"
+   },
+   "accessories": "glowing red spool",
+   "expressions": [
+    "smile",
+    "calm",
+    "sad",
+    "wow",
+    "shy"
+   ],
+   "reference_image": null
+  },
+  "neel": {
+   "name": "Neel",
+   "role": "the one it is meant for",
+   "motivation": "to know what she hides",
+   "face": "glossy dark eyes, blush",
+   "hair": "tousled brown fringe",
+   "proportions": "clay toy, big round head, 1.75 m",
+   "outfits": {
+    "default": "mustard sweater, indigo trousers, sky-blue scarf, white shoes"
+   },
+   "accessories": "sky-blue umbrella",
+   "expressions": [
+    "smile",
+    "calm",
+    "sad",
+    "wow",
+    "shy"
+   ],
+   "reference_image": null
+  }
+ },
+ "locations": {
+  "shop": {
+   "description": "street of painted houses with arched lit windows and striped awnings",
+   "reference_image": null
+  },
+  "square": {
+   "description": "open wet square",
+   "reference_image": null
+  },
+  "street": {
+   "description": "long street with word gates",
+   "reference_image": null
+  },
+  "roofs": {
+   "description": "two flat roofs before a tall tower",
+   "reference_image": null
+  },
+  "canal": {
+   "description": "canal between painted houses",
+   "reference_image": null
+  }
+ },
+ "palettes": {
+  "neon": "night blue #141a5c, violet #3a2a8c, amber #ffb84a, hot pink #ff3d8b, teal #14c4a8, thread red #ff3b2a",
+  "silence": "deep blue #1c4aa0, ice #a8e6ff, thread red #ff3b2a"
+ },
+ "motifs": {
+  "thread": "glowing red thread and its spool",
+  "words": "every sung word as a sign that lights while it is sung"
+ }
+}

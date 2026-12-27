@@ -1,0 +1,9 @@
+{
+ "voxel": { "for": "professional-song-visual-storytelling", "layers": [".claude/skills/professional-song-visual-storytelling/templates/voxel-project"], "comp": "MusicVideo", "crf": 15, "concurrency": 3, "starter": ["src/film.ts"] },
+ "neon-lyrics": { "for": "professional-song-visual-storytelling, only when the user names the look", "layers": [".claude/skills/professional-song-visual-storytelling/templates/neon-kit", ".claude/skills/professional-song-visual-storytelling/templates/voxel-project"], "comp": "MusicVideo", "crf": 15, "concurrency": 3, "starter": ["src/film.ts"] },
+ "realistic": { "for": "realistic-film", "layers": [".claude/skills/realistic-film/templates/realistic-engine", ".claude/skills/professional-song-visual-storytelling/templates/voxel-project"], "comp": "RealFilm", "crf": 15, "concurrency": 1, "chunk": 110, "starter": ["src/film.ts", "shots.json"] },
+ "language-rhyme": { "for": "language-rhyme-reel", "layers": ["templates/language-rhyme"], "comp": "LanguageRhyme", "crf": 20, "concurrency": 4, "starter": ["pack.json"] },
+ "data-story": { "for": "data-story-reel", "layers": ["templates/data-story"], "comp": "Listicle", "crf": 16, "concurrency": 3, "starter": ["script.example.json:script.json"] },
+ "kinetic-listicle": { "for": "kinetic-listicle-short", "layers": ["templates/kinetic-listicle"], "comp": "Listicle", "crf": 16, "concurrency": 3, "starter": ["script.example.json:script.json"] },
+ "phonics": { "for": "phonics-song-short", "layers": ["templates/phonics"], "comp": "PhonicsSong", "crf": 16, "concurrency": 3, "starter": ["song.json"] }
+}

@@ -1,0 +1,21 @@
+// One world of a neon-lyrics film: scene + night + wet floor + rain + far lights, and pic() that updates them and returns the picture.
+import * as THREE from "three";
+import { energy } from "../engine/clock";
+import { rnd } from "../engine/core";
+import { cameraAt, Key } from "../engine/camera";
+import type { Pic } from "../engine/View";
+import { bokeh, bulbs, clay, mesh, mirror, Night, rain, skyline } from "./world";
+import { neonWord, sung, Tone } from "./letters";
+export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+type W = { w: string; t0: number; t1: number };
+export class NeonSet { s = new THREE.Scene(); n: Night; r = rain(); m: ReturnType<typeof mirror>; b: ReturnType<typeof bokeh>;
+  constructor(o: { floor?: Parameters<typeof mirror>[2]; night?: ConstructorParameters<typeof Night>[1]; /** z where the far city starts */ far?: number; sky?: boolean } = {}) { const z = o.far ?? -34; this.n = new Night(this.s, o.night); this.m = mirror(160, 160, { tiles: 1.1, ...o.floor }); this.b = bokeh(80, (i) => [(rnd(i) - 0.5) * 60, 1 + rnd(i, 1) * 13, z - rnd(i, 2) * 9]); this.s.add(this.m.mesh, this.r.mesh, this.b.mesh); if (o.sky !== false) this.s.add(skyline(26, (i) => [(i - 12.5) * 4.6, z - 9 - rnd(i) * 10])); }
+  add(...o: THREE.Object3D[]) { this.s.add(...o); return this; }
+  /** at = what the shadows follow; fall = metres of rain fallen (constant: rain hangs); wet = 0 no rain */
+  pic(t: number, keys: Key[], at: THREE.Vector3, o: Partial<Pic> & { fall?: number; wet?: number } = {}): Pic { const shot = cameraAt(keys, t), { fall, wet, ...p } = o; this.n.at(at, shot.pos); this.m.update(t); this.r.update(fall ?? t * 11, shot.look, wet ?? 1); this.b.update(t); return { scene: this.s, shot, exposure: 1.32, saturation: 1.14, bloom: 0.34 + 0.12 * energy(t), lift: 0.05, vibrance: 0.12, ...p }; } }
+/** loose glowing words in one row, centred at x = 0, each lit by its own time. plate: dark sign behind them, needed in front of lit houses or a moon */
+export const wordRow = (ws: { w: W; tone?: Tone; power?: number }[], width: number, size = 1.4, plate = false) => { const g = new THREE.Group(), n = ws.map((x) => neonWord(x.w.w, { size, tone: x.tone, power: x.power })), gap = size * 0.36, L = n.reduce((a, x) => a + x.width, 0) + gap * (n.length - 1), k = Math.min(1, width / L); let x = -L / 2; n.forEach((q) => { q.group.position.x = x + q.width / 2; x += q.width + gap; g.add(q.group); }); if (plate) { const W2 = L / 2 + size * 0.32, a = -size * 0.42, b = size * 1.12, r = size * 0.28, s = new THREE.Shape(); s.moveTo(-W2 + r, a); s.lineTo(W2 - r, a); s.absarc(W2 - r, a + r, r, -Math.PI / 2, 0, false); s.lineTo(W2, b - r); s.absarc(W2 - r, b - r, r, 0, Math.PI / 2, false); s.lineTo(-W2 + r, b); s.absarc(-W2 + r, b - r, r, Math.PI / 2, Math.PI, false); s.lineTo(-W2, a + r); s.absarc(-W2 + r, a + r, r, Math.PI, Math.PI * 1.5, false); const pl = (z: number, c: string, k2: number) => { const q = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.08, bevelEnabled: false, curveSegments: 8 }), clay(c, 0.4)); q.scale.set(k2, 1 + (k2 - 1) * 1.6, 1); q.position.set(0, -(k2 - 1) * 0.5 * size, z); g.add(q); }; pl(-0.3, "#1b1236", 1); pl(-0.36, "#ffc23a", 1.03); } g.scale.setScalar(k); const o = new THREE.Group(); o.add(g); return { group: o, width: L * k, height: size * k, set: (t: number) => n.forEach((q, i) => q.set(sung(t, ws[i].w))) }; };
+/** words on a gate over a road or canal, y = height of the beam, half = half its width */
+export const gate = (ws: { w: W; tone?: Tone }[], y: number, half = 2.35, size = 1.4) => { const g = new THREE.Group(), r = wordRow(ws, half * 1.36, size), m = clay("#3b2f78", 0.4); g.add(r.group, bulbs(V(-half, y + 1.45, 0), V(half, y + 1.45, 0), 0.12, 16), mesh(new THREE.BoxGeometry(half * 2, 0.1, 0.1), m, 0, y - 0.16, 0)); for (const s of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(0.07, 0.09, y + 1.5, 12), m, s * half, (y + 1.5) / 2, 0)); r.group.position.y = y; return { group: g, set: r.set }; };
+/** build a world only when it is first shown: long films start faster and use less memory */
+export const lazy = (make: () => (t: number) => Pic) => { let f: ((t: number) => Pic) | null = null; return (t: number) => (f ??= make())(t); };
