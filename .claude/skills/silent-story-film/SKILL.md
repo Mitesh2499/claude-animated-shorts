@@ -1,6 +1,6 @@
 ---
 name: silent-story-film
-description: Make a cinematic 3D story film WITHOUT dialogue, cut to a given piece of music (default 60-80 s, 9:16) - own characters with acting faces, hair and cloth, a hero, a wrong, a struggle, a wonder and a tender ending, title card - built only with code (three.js, no paid AI video service). Learned frame by frame from the "red sign" film in Raw/new Style (AQM1dBSot...). Includes a study tool that measures any reference film shot by shot and takes out its music untouched. Use when the user wants "a cinematic video with a story but no dialogue", "a film like this one", "animated movie style short", "mythic / superhero / emotional short film", "story film on this music", or gives a film and says "make our own like this". Not for songs whose lyrics must be shown (professional-song-visual-storytelling), places without people (realistic-film), or narrated stories (cartoon-3d-short, illustrated-parallax-short).
+description: Make a cinematic 3D story film WITHOUT dialogue, cut to a given piece of music (default 60-80 s, 9:16) - own characters with acting faces, hair and cloth, a hero, a wrong, a struggle, a wonder and a tender ending, title card - built only with code (three.js, no paid AI video service). Learned frame by frame from the "red sign" film in Raw/new Style (AQM1dBSot...). Includes a study tool that measures any reference film shot by shot and takes out its music untouched. Also comedy / lip-sync parody on a given audio with comic heroes. Use when the user wants "a cinematic video with a story but no dialogue", "a film like this one", "animated movie style short", "mythic / superhero / emotional short film", "story film on this music", or gives a film and says "make our own like this". Not for songs whose lyrics must be shown (professional-song-visual-storytelling), places without people (realistic-film), or narrated stories (cartoon-3d-short, illustrated-parallax-short).
 ---
 
 # Silent story film
@@ -60,6 +60,9 @@ Path, story in three sentences, what was measured, what only the user can judge 
 
 ## If the user has an AI video service
 The same work gives it everything it needs: `docs/shot_list.md`, `cast.ts` as text, sheets as start frames. Follow `../professional-song-visual-storytelling/references/generation.md`. Ask before uploading anything.
+
+## Variant: comedy or lip-sync on somebody's audio
+The user gives a skit and wants our characters on the same sound (comic heroes, mimicry, meme audio): follow `references/comedy-and-heroes.md`. Lips follow the voice; everything else in this skill stays the same. Example: `C:/Projects/Reel/23-doomsday-40-sec`.
 
 ## Files
 `scripts/study.py`, `scripts/finish.py`; `references/film-study.md`, `story.md`, `people.md`, `staging.md`, `frames/` (study only); `templates/story-engine/` (look `story`), with the full film "DARYA" as starter

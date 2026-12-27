@@ -97,11 +97,13 @@
       "facts": ["60-80 s, 9:16", "Your music, unchanged", "Own characters", "Title card"],
       "give": "A music file or a film you like, and one line of idea (or none).",
       "prompts": [
+        "Use the silent-story-film skill, comedy on audio. Take the sound from [C:\\path\\funny-reel.mp4], find out who says what, and make it with [Doctor Doom, Thor and Captain America] as 3D cartoon characters. Give every joke its own picture.",
         "Use the silent-story-film skill. Use the music from [C:\\path\\film.mp4]. Story: [a temple bell stops ringing and a small goat finds out why]. Show me the story in ten lines before you build.",
         "Use the silent-story-film skill. Study this film first: [C:\\path\\reference.mp4]. Then make our very own story on the same music, with [a kite maker and his grandson] as heroes.",
         "Use the silent-story-film skill. Make part 2 of DARYA: [the girl with the red cap keeps the light, and one night a ship from far away answers]. Music: [C:\\path\\music.mp3]."
       ],
       "examples": [
+        {"title": "DOOMSDAY in 40 sec (parody)", "file": "../Reel/23-doomsday-40-sec/out/final.mp4", "t": [0.7, 11.9, 19.6, 30.8, 39.9]},
         {"title": "DARYA, keeper of the light", "file": "../Reel/22-darya/out/final.mp4", "t": [31.4, 42.6, 65, 77.9]}
       ],
       "goals": ["story", "reach"],

@@ -16,7 +16,7 @@ for i, s in enumerate(S["shots"]):
     for q in s.get("cues", []): (fail.append(f"{s['id']}: cue '{q['cue']}' at {q['at']} s is outside the shot") if not 0 <= q["at"] <= s["seconds"] else None)
     for a in snd: (fail.append(f"{s['id']}: sound '{a.get('what')}' starts after the shot") if a.get("at", 0) > s["seconds"] else None)
     t = s.get("text"); (rev.append(f"{s['id']}: text is long ({len(t)} letters)") if t and len(t) > 46 else None)
-    scenes.append({"id": s["id"], "from": f, "to": f + n, "sync": [{"cue": q["cue"], "f": f + round(q["at"] * fps)} for q in s.get("cues", [])], **({"text": t} if t else {}), **({"title": s["title"]} if s.get("title") else {})}); f += n
+    scenes.append({"id": s["id"], "from": f, "to": f + n, "sync": [{"cue": q["cue"], "f": f + round(q["at"] * fps)} for q in s.get("cues", [])], **({"text": t} if t else {}), **{k: s[k] for k in ("title", "tags", "head") if s.get(k)}}); f += n
     md.append(f"## {i + 1}. {s['id']}: {s.get('see')} ({s.get('seconds')} s)\n- **Why:** {s.get('why')}\n- **Camera:** {cam.get('size')}, {cam.get('move')}, focus on {cam.get('focus')}\n- **Light:** {s.get('light')}. Brightest: {s.get('brightest')}\n- **Moves:** " + "; ".join(f"{m['what']}" + (f" (+{m['after_ms']} ms)" if m.get("after_ms") else "") for m in mv) + "\n- **Sound:** " + "; ".join(f"{a['what']} at {a.get('at', 0)} s" for a in snd) + "\n")
 if len(S["shots"]) > 1 and len(set(seen)) < 2: rev.append("all shots have the same size: a film needs wide, medium and close")
 for x in rev: print("REVIEW", x)
