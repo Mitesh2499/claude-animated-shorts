@@ -41,7 +41,7 @@ node studio/film.mjs new soft-2d C:/Projects/Reel/<nn-name>      # starter with 
 node studio/film.mjs sheet <folder> 9 --scale 0.17               # whole film as pictures
 node studio/film.mjs video <folder>
 ```
-`src/film/stage.js` has `Film`, `Shot` (layers with depth and blur, camera, stickers) and `Actor` (character whose mouth follows the voice); `src/film/sets.js` has room, temple, hill, garden, rays, petals. Sound, shot list and checks: skill `mythology-2d-skit`. Complete film: `examples/bhakti-schedule/`.
+`src/film/stage.js` has `Film`, `Shot` (layers with depth and blur, camera, stickers) and `Actor` (character whose mouth follows the voice); `src/film/sets.js` has room, temple, hill, garden, rays, petals. Sound, shot list and checks: skill `mythology-2d-skit`. Maker's name in the picture: `F.watermark("MiteshJourney", { shotId: [[x, y, turn]] })`, one or more places per shot, on clothes and drawings, never on a face or a word. Complete film: `examples/bhakti-schedule/`.
 
 ## Add a character
 
