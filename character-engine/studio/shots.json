@@ -1,0 +1,5 @@
+{ "title": "Starter", "idea": "One line: who wants what, what is the twist.", "music_file": "audio/music.m4a", "fps": 30, "frames": 120,
+ "lines": [[0.3, 1.8, "krishna", "words as heard"], [2.2, 3.7, "boy", "words as heard"]],
+ "shots": [
+ {"id": "ask", "to": 2.0, "size": "medium", "see": "Krishna asks, one hand open", "why": "the question", "cues": {"hand": 0.4}},
+ {"id": "answer", "to": 4.0, "size": "close", "see": "Boy answers proudly, sticker", "why": "the reaction carries the joke", "cues": {"word": 2.6}}] }

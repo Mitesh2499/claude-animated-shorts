@@ -1,0 +1,29 @@
+{
+ "fps": 30,
+ "frames": 120,
+ "aspect": "9:16",
+ "scenes": [
+  {
+   "id": "ask",
+   "from": 0,
+   "to": 60,
+   "sync": [
+    {
+     "cue": "hand",
+     "f": 12
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "from": 60,
+   "to": 120,
+   "sync": [
+    {
+     "cue": "word",
+     "f": 78
+    }
+   ]
+  }
+ ]
+}

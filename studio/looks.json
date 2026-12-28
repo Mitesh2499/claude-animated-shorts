@@ -6,5 +6,7 @@
  "language-rhyme": { "for": "language-rhyme-reel", "layers": ["templates/language-rhyme"], "comp": "LanguageRhyme", "crf": 20, "concurrency": 4, "starter": ["pack.json"] },
  "data-story": { "for": "data-story-reel", "layers": ["templates/data-story"], "comp": "Listicle", "crf": 16, "concurrency": 3, "starter": ["script.example.json:script.json"] },
  "kinetic-listicle": { "for": "kinetic-listicle-short", "layers": ["templates/kinetic-listicle"], "comp": "Listicle", "crf": 16, "concurrency": 3, "starter": ["script.example.json:script.json"] },
- "phonics": { "for": "phonics-song-short", "layers": ["templates/phonics"], "comp": "PhonicsSong", "crf": 16, "concurrency": 3, "starter": ["song.json"] }
+ "phonics": { "for": "phonics-song-short", "layers": ["templates/phonics"], "comp": "PhonicsSong", "crf": 16, "concurrency": 3, "starter": ["song.json"] },
+ "puppet-2d": { "for": "mythology-2d-skit", "layers": [".claude/skills/mythology-2d-skit/templates/puppet-engine"], "comp": "Puppet", "crf": 17, "concurrency": 4, "starter": ["src/film.tsx", "shots.json"] },
+ "soft-2d": { "for": "talking 2D films with the soft-shaded characters of character-engine", "layers": ["character-engine/studio"], "share": [["character-engine/src", "ke/src"], ["character-engine/vendor", "ke/vendor"], [".claude/skills/mythology-2d-skit/templates/puppet-engine/public/fonts", "fonts"]], "comp": "Soft", "crf": 17, "concurrency": 4, "starter": ["src/film.ts", "shots.json"] }
 }

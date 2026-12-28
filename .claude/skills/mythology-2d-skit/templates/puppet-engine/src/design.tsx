@@ -1,0 +1,20 @@
+// Design sheet: look at the people before any story. node studio/film.mjs stills <film> 0 --comp Design --scale 1
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { G, INK } from "./engine/kit";
+import { Asur, Brahma, Vishnu } from "./engine/people";
+import { Book, Chakra, Gada, Kamandal, LotusBud, Mala, Shankh, Sword, Up } from "./engine/props";
+import { Fonts, Paper } from "./engine/stage";
+const Sw: React.FC<{ x: number; y: number; c: string[] }> = ({ x, y, c }) => <G x={x} y={y}>{c.map((v, i) => <g key={v + i}><rect x={i * 74} width={62} height={62} rx={14} fill={v} stroke={INK} strokeWidth={5} /></g>)}</G>;
+const H1: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => <text x={x} y={y} fontFamily="Baloo" fontWeight={800} fontSize={54} fill={INK}>{c}</text>;
+const clipHead = (i: number) => `h${i}`;
+export const Design: React.FC = () => { const t = 1.2, F: any[] = [{ look: [0, 0], smile: 0.3 }, { open: 0.6, wide: 0.2, brow: 0.2, turn: -0.5, look: [-0.6, 0] }, { brow: 1, open: 0.8, wide: -0.8, sweat: 0.4 }, { angry: 1, open: 0.45, wide: 0.7, vein: 1, turn: 0.5, look: [0.6, 0] }, { lid: 0.5, smile: 0.7, turn: 0.4, look: [0.8, 0.2] }, { lid: 1, smile: 0.4 }];
+  return <AbsoluteFill><Fonts /><svg viewBox="0 0 2400 2700" width={2400} height={2700} style={{ background: "#fff3dc" }}><H1 x={60} y={90} c="VISHNU" /><H1 x={900} y={90} c="BRAHMA" /><H1 x={1750} y={90} c="ASUR" />
+    <G x={440} y={1290} s={1.02}><Vishnu t={t} smile={0.4} bL={{ to: [-236, -810], g: "point", r: -90, bend: -1, holdFront: <Up r={-90} x={112} y={-14} s={0.72}><Chakra t={t} /></Up> }} bR={{ to: [236, -800], g: "fist", r: -90, bend: 1, hold: <Up r={-90} x={128} y={0} s={0.86}><Shankh /></Up> }} fL={{ to: [-226, -610], g: "bless", r: -94, bend: -1, flip: true }} fR={{ to: [186, -436], g: "fist", r: 82, bend: -1, hold: <Up r={82} x={34} s={0.98}><G y={146} r={180}><Gada /></G></Up> }} /></G>
+    <G x={1240} y={1180}><Brahma t={t} smile={0.3} bL={{ to: [-262, -310], g: "fist", r: -80, bend: 1, hold: <Up r={-80} x={56} y={-10} s={0.9}><LotusBud /></Up> }} bR={{ to: [262, -310], g: "flat", r: -40, bend: -1, flip: false, hold: <Up r={-40} x={64} y={-52} s={0.85}><Book /></Up> }} fR={{ to: [150, -110], g: "fist", r: 20, bend: -1, hold: <Up r={20} x={50} y={10}><G y={52}><Kamandal /></G></Up> }} /></G>
+    <G x={1990} y={1290}><Asur t={t} open={0.4} smile={0.9} wide={0.6} look={[-0.4, 0]} angry={0.5} fR={{ to: [230, -330], g: "fist", bend: -1, r: -70, hold: <Up r={-70} x={48}><G r={-60} s={0.9}><Sword /></G></Up> }} /></G>
+    {F.map((f, i) => <G key={i} x={200 + i * 400} y={1700}><clipPath id={clipHead(i)}><rect x={-185} y={-330} width={370} height={420} rx={30} /></clipPath><rect x={-185} y={-330} width={370} height={420} rx={30} fill={["#ffd98a", "#a8e6d8", "#ffc0cf", "#ffb08a", "#c8d8ff", "#e4d0ff"][i]} stroke={INK} strokeWidth={7} /><g clipPath={`url(#${clipHead(i)})`}><G y={730} s={0.86}><Vishnu t={i} half halo={0} {...f} /></G></g></G>)}
+    {F.map((f, i) => <G key={i} x={200 + i * 400} y={2180}><clipPath id={"b" + clipHead(i)}><rect x={-185} y={-330} width={370} height={420} rx={30} /></clipPath><rect x={-185} y={-330} width={370} height={420} rx={30} fill={["#a8e6d8", "#ffd98a", "#c8d8ff", "#e4d0ff", "#ffc0cf", "#ffb08a"][i]} stroke={INK} strokeWidth={7} /><g clipPath={`url(#b${clipHead(i)})`}><G y={360} s={0.86}><Brahma t={i} noLotus halo={0} {...f} /></G></g></G>)}
+    <G x={150} y={2440} s={0.9}><Chakra t={1} /></G><G x={360} y={2440}><Shankh /></G><G x={540} y={2470} s={0.75}><Gada /></G><G x={720} y={2420}><LotusBud /></G><G x={900} y={2440}><Kamandal /></G><G x={1110} y={2440}><Book /></G><G x={1300} y={2380}><Mala /></G><G x={1400} y={2440} s={0.7}><Sword /></G>
+    <Sw x={60} y={2600} c={["#3f8fd2", "#25589c", "#a5dcff", "#ffc93c", "#e23a46", "#f0b93a", "#25b8a8", "#2c2440"]} /><Sw x={760} y={2600} c={["#f0b184", "#c0704e", "#fdf8ec", "#ff7a3c", "#fff0c8", "#e0a22e", "#d8303c"]} /><Sw x={1400} y={2600} c={["#a868d8", "#6a329e", "#ff5a4a", "#33203c", "#fff0cc"]} /></svg><Paper o={0.12} /></AbsoluteFill>; };
+export const DESIGN: [number, number] = [2400, 2700];

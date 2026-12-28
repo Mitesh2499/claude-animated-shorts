@@ -89,6 +89,86 @@
       "next": ["ig-caption", "ffmpeg-skill"]
     },
     {
+      "id": "mythology-2d-skit",
+      "group": "video",
+      "name": "Talking 2D mythology cartoon",
+      "status": "new",
+      "makes": "A bright 2D cartoon reel in which Krishna, Shani Dev, Vishnu or Brahma talk to your audio. Every line gets its own picture, with stickers, close-ups and jokes.",
+      "facts": [
+        "20-60 s, 9:16",
+        "Your audio, unchanged",
+        "Mouths follow the voice",
+        "Drawn only with code"
+      ],
+      "give": "A video or audio with dialogue, and the idea of the joke (or none).",
+      "versions": [
+        {
+          "id": "soft",
+          "name": "Soft and shiny",
+          "note": "Soft shading, big glossy eyes and rich jewellery. Krishna, Shani Dev with his crow and a boy are ready.",
+          "prompts": [
+            "Use the mythology-2d-skit skill in the SOFT look (soft-2d). Take the audio from [C:\\path\\skit.mp4], find out who says what, and make it with [Krishna and the boy]. Give every line its own picture.",
+            "Use the mythology-2d-skit skill in the SOFT look (soft-2d). Audio: [C:\\path\\dialogue.mp3]. New character: [Hanuman]. Show me the design sheet first and wait for my yes before the film."
+          ]
+        },
+        {
+          "id": "ink",
+          "name": "Ink cartoon",
+          "note": "Dark outlines and flat colours, like the viral Vishnu skits. Vishnu, Brahma, an Asura and Sheshnag are ready.",
+          "prompts": [
+            "Use the mythology-2d-skit skill in the INK look (puppet-2d). Take the audio from [C:\\path\\skit.mp4], find out who says what, and make it with [Vishnu and Brahma]. Give every line its own picture.",
+            "Use the mythology-2d-skit skill in the INK look (puppet-2d). Audio: [C:\\path\\dialogue.mp3]. Characters: [Shiva and Nandi]. Draw the new characters first and show me the design sheet before the film.",
+            "Use the mythology-2d-skit skill in the INK look (puppet-2d). Write a 30 s joke in Hindi about [an Asura who asks for a silly boon], make the voices, then the film."
+          ]
+        }
+      ],
+      "prompts": [
+        "Use the mythology-2d-skit skill. Take the audio from [C:\\path\\skit.mp4], find out who says what, and make it with [Vishnu and Brahma]. Give every line its own picture.",
+        "Use the mythology-2d-skit skill. Audio: [C:\\path\\dialogue.mp3]. Characters: [Shiva and Nandi]. Draw the new characters first and show me the design sheet before the film.",
+        "Use the mythology-2d-skit skill. Write a 30 s joke in Hindi about [an Asura who asks for a silly boon], make the voices, then the film."
+      ],
+      "examples": [
+        {
+          "title": "Bhakti Schedule",
+          "v": "soft",
+          "file": "../Reel/25-bhakti-schedule/out/final.mp4",
+          "t": [3.6, 19.6, 31.9, 40.9, 57.6]
+        },
+        {
+          "title": "Vardaan",
+          "v": "ink",
+          "file": "../Reel/24-vardaan/out/final.mp4",
+          "t": [
+            1.3,
+            8.8,
+            17.4,
+            25.6,
+            34.9
+          ]
+        }
+      ],
+      "goals": [
+        "story",
+        "reach"
+      ],
+      "gets": [
+        "tall"
+      ],
+      "starts": [
+        "idea",
+        "file"
+      ],
+      "uses": [
+        "Turn a trending dialogue into a cartoon",
+        "Start a comedy series with the same characters",
+        "Explain a story from the Puranas with a smile"
+      ],
+      "next": [
+        "ig-caption",
+        "ffmpeg-skill"
+      ]
+    },
+    {
       "id": "silent-story-film",
       "group": "video",
       "name": "Story film without words",

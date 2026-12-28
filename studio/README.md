@@ -19,6 +19,8 @@ C:/Projects/Reel/<nn-name>/        a reel:       film.json, script.json (or pack
 | `story` | silent-story-film (80 s with three people: about 20 minutes) |
 | `realistic` | realistic-film |
 | `language-rhyme` | language-rhyme-reel (start with `templates/language-rhyme/new_project.py`) |
+| `puppet-2d` | mythology-2d-skit (SVG cartoon that talks, 35 s film: about 5-10 minutes) |
+| `soft-2d` | mythology-2d-skit, soft-shaded characters of `character-engine/` (Krishna, Boy, Shani Dev) |
 | `data-story`, `kinetic-listicle`, `phonics` | the skill of the same name |
 
 Cartoon-3d and illustrated shorts live in one project already: one folder each in `C:/Projects/bitter-fruit/src/videos/`.

@@ -1,0 +1,37 @@
+// Film toolkit: shots with layers and a camera, actors that breathe, blink and speak, word stickers. Every picture depends only on the time t.
+(function (KE) {
+  const { f, clamp, mix, rnd } = KE.geo, ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
+  /** 0 -> 1 from second `at`, a little past 1 and back: how a hand or a sticker arrives */
+  const settle = (t, at, d = 0.38) => { const k = clamp((t - at) / d); return k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); }, go = (t, at, d = 0.4) => ease((t - at) / d);
+  class Film {
+    constructor(draw, T, V) { Object.assign(this, { draw, T, V, defs: {}, live: {} }); }
+    shot(id, make) { this.defs[id] = make; return this; }
+    cue(n) { for (const s of this.T.scenes) for (const c of s.sync) if (c.cue === n) return c.f / this.T.fps; throw new Error("no cue " + n); }
+    voice(t) { const L = (a) => { const x = clamp(t * this.V.hz, 0, a.length - 1), i = Math.floor(x); return mix(a[i], a[Math.min(a.length - 1, i + 1)], x - i); }; return { o: L(this.V.o), w: L(this.V.w) }; }
+    says(who, t) { return this.V.who.some(([a, b, n]) => n === who && t >= a - 0.02 && t < b + 0.05); }
+    seek(t) { const S = this.T.scenes, fr = Math.round(t * this.T.fps), s = S.find((x) => fr < x.to) || S[S.length - 1]; for (const id in this.live) if (id !== s.id) this.live[id].g.hide(); let L = this.live[s.id]; if (!L) { const g = this.draw.group().id("shot-" + s.id), sh = new Shot(this, s.id, g); if (!this.defs[s.id]) throw new Error("no shot " + s.id); L = this.live[s.id] = { g, sh, render: this.defs[s.id](sh) }; } L.g.show(); const t0 = s.from / this.T.fps, len = (s.to - s.from) / this.T.fps, u = t - t0; L.sh.tick(t); const cam = L.render(t, u, len) || {}; L.sh.camera({ z: 1 + 0.05 * (u / len), ...cam }); if (this.mark) this.mark(t, s, u / len); if (this.over) this.over(t); }
+    /** name of the maker, drawn into the picture at another place in every shot. spots = { shot: [[x, y, turn], ...] }; several places share the shot equally */
+    watermark(text, spots, { size = 62, opacity = 0.62 } = {}) { const g = this.draw.group().id("watermark"), a = g.plain(text).font({ family: "Baloo", size, weight: 800, anchor: "middle" }).attr({ x: 0, y: size * 0.33, "paint-order": "stroke", "stroke-linejoin": "round", "letter-spacing": 1 }).fill("#ffffff").stroke({ color: "#1d2148", width: size * 0.13 }); a.opacity(opacity); this.mark = (t, s, k) => { const L = spots[s.id]; if (!L) throw new Error("no watermark place for shot " + s.id); const [x, y, r = 0] = L[Math.min(L.length - 1, Math.floor(k * L.length))]; g.front(); g.attr("transform", `translate(${f(x + 7 * Math.sin(t * 1.7))} ${f(y + 5 * Math.cos(t * 1.3))}) rotate(${r})`); }; return this; }
+  }
+  class Shot {
+    constructor(film, id, g) { Object.assign(this, { film, id, g, layers: [], live: [] }); this.p = new KE.Paint(film.draw, id); this.lib = new KE.Library(this.p); }
+    /** depth 0 = far away and still, 1 = the actors, more = in front of the camera */
+    layer(d = 1, blur = 0) { const g = this.g.group(); this.layers.push([g, d]); if (!blur) return g; const h = g.group(); h.attr("filter", this.p.blur(blur)); return h; }
+    camera({ x = 0, y = 0, z = 1, r = 0, cx = 540, cy = 760 }) { for (const [g, d] of this.layers) g.attr("transform", `translate(${cx} ${cy}) rotate(${f(r * d)}) scale(${(1 + (z - 1) * d).toFixed(4)}) translate(${f(-cx - x * d)} ${f(-cy - y * d)})`); }
+    actor(g, name, x, y, s, o = {}) { return new Actor(this, g, name, x, y, s, o); }
+    use(g, name, x, y, s = 1, r = 0) { return this.lib.use(g, name, { x, y, s, r }); }
+    /** moves with time: fn(t) is called for every picture */
+    every(fn) { this.live.push(fn); } tick(t) { for (const fn of this.live) fn(t); }
+    /** word sticker; comes in at `at`, leaves at `end` */
+    sticker(g, text, x, y, size, at, { bg = "#ffffff", ink = "#1d2148", edge = "#1d2148", r = -3, end = 1e9, pad = 0.55, lines } = {}) { const L = lines || [text], a = g.group(), w = Math.max(...L.map((s) => [...s].reduce((n, c) => n + (/[\u093e-\u094d\u0900-\u0903]/.test(c) ? 0.22 : /[iIl1.!, ]/.test(c) ? 0.34 : /[A-Z]/.test(c) ? 0.66 : 0.58), 0))) * size + size * pad * 2, h = L.length * size * 1.12 + size * 0.5; a.rect(w, h).center(0, 8).radius(size * 0.42).fill(edge).opacity(0.9); a.rect(w, h).center(0, 0).radius(size * 0.42).fill(bg).stroke({ color: edge, width: Math.max(4, size * 0.07) }); L.forEach((s, i) => a.plain(s).font({ family: "Baloo", size, weight: 800, anchor: "middle" }).attr({ x: 0, y: (i - (L.length - 1) / 2) * size * 1.12 + size * 0.33 }).fill(ink)); this.every((t) => { const k = settle(t, at, 0.34) * (1 - go(t, end, 0.16)); a.attr("transform", `translate(${x} ${f(y + 6 * Math.sin(t * 2.4))}) rotate(${f(r + (1 - k) * 14)}) scale(${Math.max(0.001, k).toFixed(3)})`); a.opacity(k > 0.02 ? 1 : 0); }); return a; }
+  }
+  const FACE = ["open", "wide", "smile", "lid", "squint", "browY", "browIn", "lookX", "lookY", "blush", "tilt"];
+  class Actor {
+    constructor(shot, g, name, x, y, s, { as, seed = 0, ...o }) { this.film = shot.film; this.name = as || name; this.seed = seed || shot.id.length * 1.37 + name.length; this.ch = new KE.characters[name](g, { id: `${shot.id}-${name}${shot.n = (shot.n || 0) + 1}`, ...o }).at(x, y, s); this.life = new KE.Controller({ pose: this.ch.pose, render() {} }, { paused: true }); this.rest = JSON.parse(JSON.stringify({ L: this.ch.pose.armL, R: this.ch.pose.armR })); this.speak = true; }
+    /** face: a name, or [from, to, k]. armL / armR: place and turn of a hand, or [from, to, k]. gripL / gripR: name or [from, to, k]. Everything else goes straight into the pose. */
+    play(t, { face = "calm", armL, armR, gripL, gripR, talk = this.speak, lids, ...q } = {}) { const E = KE.expressions, P = this.ch.pose; this.life.tl.seek(Math.max(0.01, t + this.seed), true); const F = Array.isArray(face) ? face : [face, face, 0], a = typeof F[0] === "string" ? E[F[0]] : F[0], b = typeof F[1] === "string" ? E[F[1]] : F[1], k = ease(F[2]); for (const n of FACE) P[n] = mix(a[n] ?? 0, b[n] ?? 0, k); Object.assign(P, { turn: 0, headTilt: 0, headX: 0, headY: 0 }, q); P.turn += 0.05 * Math.sin(t * 0.9 + this.seed); P.headTilt += 0.8 * Math.sin(t * 1.25 + this.seed);
+      if (talk && this.film.says(this.name, t)) { const v = this.film.voice(t); P.open = clamp(v.o * 0.86); P.wide = v.w * 0.55 + 0.1; P.smile = P.smile * 0.55; P.browY += 0.3 * v.o; P.headY -= 7 * v.o; P.headTilt += 1.6 * Math.sin(t * 5.2 + this.seed) * (0.3 + v.o); P.tilt += 0; } else if (talk) P.open = Math.min(P.open, F.length ? P.open : 0); if (lids !== undefined) P.blink = Math.max(P.blink, lids);
+      const arm = (A, R) => { if (!A) return { ...R }; if (!Array.isArray(A)) return { ...R, ...A }; const x = { ...R, ...A[0] }, y = { ...R, ...A[1] }, o = { ...y }; for (const n of ["x", "y", "r", "bend", "sleeve", "s"]) if (y[n] !== undefined || x[n] !== undefined) o[n] = mix(x[n] ?? y[n], y[n] ?? x[n], A[2]); return o; }; Object.assign(P.armL, arm(armL, this.rest.L)); Object.assign(P.armR, arm(armR, this.rest.R)); const grip = (h, G, d) => { if (!G && !d) return; const g = G || d, L = Array.isArray(g) ? g : [g, g, 1]; h.from = KE.grips[L[0]]; h.to = KE.grips[L[1]]; h.k = clamp(L[2]); }; grip(this.ch.aL.hand, gripL, this.rest.L.grip || "relax"); grip(this.ch.aR.hand, gripR, this.rest.R.grip || "relax"); this.ch.render(); return this; }
+  }
+  Object.assign(KE, { Film, Shot, Actor, ease, settle, go });
+})(window.KE);
