@@ -26,7 +26,7 @@ description: Make a bright 2D cut-out CARTOON reel (9:16, 20-60 s) with Indian m
 | `soft-2d` (**default for Krishna, Shani Dev, a child**) | soft gradients, big glossy eyes, rich jewellery (SVG.js + GSAP, `character-engine/`) | Krishna standing or sitting, Boy, Shani Dev with crow | the user wants beautiful, soft characters; approved 2026-12-28 |
 | `puppet-2d` | ink outline, two-tone cel shading (React SVG, in this skill) | Vishnu, Brahma, Asur, Sheshnag | like the viral Vishnu skits |
 
-The steps below are the same for both. For `soft-2d`: `$F new soft-2d D`; the film is `D/src/film.ts`, plain functions, no React; full example `character-engine/examples/bhakti-schedule/`; look at one picture per shot with `py -3.10 character-engine/studio/shots.py D`; characters, props and hands: `character-engine/README.md`. **New characters: draw the design sheet into `D/docs/` and wait for the user's yes before the film.**
+The steps below are the same for both. For `soft-2d`: `$F new soft-2d D`; the film is `D/src/film.ts`, plain functions, no React; full examples `character-engine/examples/bhakti-schedule/` (dialogue) and `the-third-house/` (story told by our own narrator, captions, space street; sound steps in `character-engine/README.md`); look at one picture per shot with `py -3.10 character-engine/studio/shots.py D`; characters, props and hands: `character-engine/README.md`. **New characters: draw the design sheet into `D/docs/` and wait for the user's yes before the film.**
 
 ## Steps
 ### 1. Sound and words

@@ -4,7 +4,7 @@ import { AbsoluteFill, Composition, cancelRender, continueRender, delayRender, r
 import T from "./timeline.json";
 import V from "./voice.json";
 import { film } from "./film";
-const FILES = ["vendor/svg.min.js", "vendor/gsap.min.js", ...["core/geo", "core/paint", "library/assets", "library/looks", "library/props", "library/parts", "characters/krishna", "characters/figure", "characters/boy", "characters/shani", "animation/controller", "film/stage", "film/sets"].map((f) => `src/${f}.js`)];
+const FILES = ["vendor/svg.min.js", "vendor/gsap.min.js", ...["core/geo", "core/paint", "library/assets", "library/looks", "library/props", "library/parts", "characters/krishna", "characters/figure", "characters/boy", "characters/shani", "animation/controller", "film/stage", "film/sets", "film/space"].map((f) => `src/${f}.js`)];
 let ready: Promise<void> | null = null;
 const load = () => (ready ??= (async () => { for (const f of FILES) await new Promise<void>((ok, bad) => { const s = document.createElement("script"); s.src = staticFile("ke/" + f); s.onload = () => ok(); s.onerror = () => bad(new Error("not loaded: " + f)); document.head.append(s); }); const font = new FontFace("Baloo", `url(${staticFile("fonts/Baloo2.ttf")})`, { weight: "400 800" }); (document.fonts as any).add(await font.load()); })());
 const Soft: React.FC = () => { const box = useRef<HTMLDivElement>(null), F = useRef<any>(null), [on, setOn] = useState(false), [h] = useState(() => delayRender("engine", { timeoutInMilliseconds: 120000 })), frame = useCurrentFrame();

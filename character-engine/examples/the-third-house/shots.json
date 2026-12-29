@@ -1,0 +1,397 @@
+{
+ "title": "The Third House",
+ "idea": "Eight houses stand on one street and we need a home. We hurry past number three, and only see it from the far end of the road.",
+ "music_file": "audio/music.m4a",
+ "fps": 30,
+ "frames": 2012,
+ "lines": [
+  [
+   0.24,
+   4.03,
+   "narrator",
+   "There are eight houses on our street. Seven of them would kill you. Let's knock."
+  ],
+  [
+   5.5,
+   11.28,
+   "narrator",
+   "Mercury. Four hundred and thirty degrees by day. Minus a hundred and eighty by night. Not home."
+  ],
+  [
+   12.04,
+   15.53,
+   "narrator",
+   "Venus. Pretty outside. An oven inside. Not home."
+  ],
+  [
+   16.3,
+   18.77,
+   "narrator",
+   "Number three? You see it every day. Keep walking."
+  ],
+  [
+   19.83,
+   23.26,
+   "narrator",
+   "Mars. Dry riverbeds, and no one answers. Not home."
+  ],
+  [
+   24.05,
+   27.34,
+   "narrator",
+   "Jupiter. A storm, wider than our whole world. Not home."
+  ],
+  [
+   28.09,
+   30.6,
+   "narrator",
+   "Saturn. All jewels, no floor. Not home."
+  ],
+  [
+   31.36,
+   36.35,
+   "narrator",
+   "Uranus. Fell on its side. One night at the pole lasts forty-two years. Not home."
+  ],
+  [
+   37.15,
+   44.16,
+   "narrator",
+   "Neptune. One year is a hundred and sixty-five of ours. No one would ever see a first birthday. Not home."
+  ],
+  [
+   45.39,
+   45.99,
+   "narrator",
+   "No more doors."
+  ],
+  [
+   48.34,
+   49.19,
+   "narrator",
+   "So, we turn around."
+  ],
+  [
+   50.56,
+   53.18,
+   "narrator",
+   "And there, in all that black, is one pale blue dot."
+  ],
+  [
+   54.11,
+   55.13,
+   "narrator",
+   "The house we walked past."
+  ],
+  [
+   56.14,
+   57.36,
+   "narrator",
+   "It has water. It has air."
+  ],
+  [
+   58.42,
+   60.11,
+   "narrator",
+   "Your mother's kitchen is in that dot."
+  ],
+  [
+   61.65,
+   63.1,
+   "narrator",
+   "We searched the whole street for a home."
+  ],
+  [
+   63.96,
+   64.91,
+   "narrator",
+   "We were standing on it."
+  ]
+ ],
+ "shots": [
+  {
+   "id": "street",
+   "to": 1.885,
+   "size": "wide",
+   "see": "The street in space: eight planet houses, the Sun as a lamp, the boy with a lantern",
+   "why": "the whole idea in one picture",
+   "cues": {}
+  },
+  {
+   "id": "seven",
+   "to": 3.425,
+   "size": "cutaway",
+   "see": "Eight doors; seven turn red one after the other, number three stays lit",
+   "why": "the threat, and the first clue",
+   "cues": {
+    "red": 1.965
+   }
+  },
+  {
+   "id": "knock",
+   "to": 5.365,
+   "size": "medium",
+   "see": "The boy knocks at a big door, three times",
+   "why": "we go with him",
+   "cues": {
+    "k": 4.285
+   }
+  },
+  {
+   "id": "merc",
+   "to": 6.805,
+   "size": "cutaway",
+   "see": "Mercury's house races round the lamp",
+   "why": "88 days a year, shown not said",
+   "cues": {
+    "hot": 5.809
+   }
+  },
+  {
+   "id": "hot",
+   "to": 8.405,
+   "size": "close",
+   "see": "Boy melting in orange light, 430 degrees",
+   "why": "what day means there",
+   "cues": {
+    "day": 6.865
+   }
+  },
+  {
+   "id": "cold",
+   "to": 11.9,
+   "size": "medium",
+   "see": "Same boy, frozen blue, shaking, minus 180",
+   "why": "what night means there",
+   "cues": {
+    "night": 8.805,
+    "no": 10.92
+   }
+  },
+  {
+   "id": "venus",
+   "to": 13.615,
+   "size": "wide",
+   "see": "The golden, prettiest house; the boy is in love with it",
+   "why": "the trap",
+   "cues": {}
+  },
+  {
+   "id": "oven",
+   "to": 16.165,
+   "size": "medium",
+   "see": "The door swings open: fire light blasts him",
+   "why": "the joke: an oven",
+   "cues": {
+    "blast": 13.665,
+    "no": 15.15
+   }
+  },
+  {
+   "id": "three",
+   "to": 19.47,
+   "size": "wide",
+   "see": "An ordinary blue house with a Moon as porch light slides past, he does not look",
+   "why": "THE CLUE. Must be clearly seen",
+   "cues": {
+    "keep": 18.325
+   }
+  },
+  {
+   "id": "mars",
+   "to": 21.07,
+   "size": "wide",
+   "see": "Rust red house, volcano, dry river",
+   "why": "next door",
+   "cues": {}
+  },
+  {
+   "id": "nobody",
+   "to": 23.91,
+   "size": "medium",
+   "see": "He knocks, dust falls, nobody comes",
+   "why": "loneliness starts",
+   "cues": {
+    "k": 21.09,
+    "no": 22.9
+   }
+  },
+  {
+   "id": "jupiter",
+   "to": 24.99,
+   "size": "wide",
+   "see": "A house as big as the sky, he is an ant",
+   "why": "scale",
+   "cues": {}
+  },
+  {
+   "id": "storm",
+   "to": 27.955,
+   "size": "cutaway",
+   "see": "The red storm with our whole world in front of it",
+   "why": "comparison as a picture",
+   "cues": {
+    "earth": 25.71,
+    "no": 26.975
+   }
+  },
+  {
+   "id": "saturn",
+   "to": 29.195,
+   "size": "wide",
+   "see": "Rings glitter like jewels",
+   "why": "wonder",
+   "cues": {}
+  },
+  {
+   "id": "floor",
+   "to": 31.225,
+   "size": "medium",
+   "see": "He falls through clouds: there is no floor",
+   "why": "second joke",
+   "cues": {
+    "no": 30.255
+   }
+  },
+  {
+   "id": "uranus",
+   "to": 33.195,
+   "size": "wide",
+   "see": "The house tips over on its side",
+   "why": "the fact as slapstick",
+   "cues": {
+    "tip": 31.875
+   }
+  },
+  {
+   "id": "night",
+   "to": 37.01,
+   "size": "medium",
+   "see": "He waits in the dark; the years count to 42 and he grows a beard",
+   "why": "42 years felt",
+   "cues": {
+    "count": 34.095,
+    "end": 35.215,
+    "no": 35.98
+   }
+  },
+  {
+   "id": "neptune",
+   "to": 38.65,
+   "size": "wide",
+   "see": "Last house, howling wind",
+   "why": "end of the street",
+   "cues": {}
+  },
+  {
+   "id": "year",
+   "to": 40.99,
+   "size": "cutaway",
+   "see": "Earth runs 165 rounds while Neptune crawls",
+   "why": "one year = 165",
+   "cues": {
+    "n": 38.73
+   }
+  },
+  {
+   "id": "cake",
+   "to": 43.365,
+   "size": "medium",
+   "see": "A birthday cake; the wind blows the candle out",
+   "why": "the saddest fact",
+   "cues": {
+    "puff": 42.78
+   }
+  },
+  {
+   "id": "tired",
+   "to": 45.2,
+   "size": "close",
+   "see": "Close on his tired face, NOT HOME a last time",
+   "why": "lowest point",
+   "cues": {
+    "no": 43.785
+   }
+  },
+  {
+   "id": "end",
+   "to": 47.15,
+   "size": "wide",
+   "see": "The road ends. Only dark. The row at the top still has one question mark",
+   "why": "no way on",
+   "cues": {}
+  },
+  {
+   "id": "turn",
+   "to": 49.975,
+   "size": "medium",
+   "see": "Silence. Then he turns round",
+   "why": "the turn",
+   "cues": {
+    "spin": 48.7
+   }
+  },
+  {
+   "id": "dot",
+   "to": 53.82,
+   "size": "wide",
+   "see": "Black; one tiny pale blue dot, dead centre",
+   "why": "the photo of 1990",
+   "cues": {
+    "dot": 51.92
+   }
+  },
+  {
+   "id": "past",
+   "to": 55.92,
+   "size": "cutaway",
+   "see": "The dot grows into the blue house we walked past",
+   "why": "recognition",
+   "cues": {
+    "grow": 54.22
+   }
+  },
+  {
+   "id": "air",
+   "to": 58.215,
+   "size": "medium",
+   "see": "Water, wind, petals; he breathes",
+   "why": "relief",
+   "cues": {
+    "water": 56.36,
+    "air": 57.2
+   }
+  },
+  {
+   "id": "kitchen",
+   "to": 61.405,
+   "size": "close",
+   "see": "A kitchen, a pot with steam, two plates",
+   "why": "the heart of the story",
+   "cues": {
+    "pot": 58.88
+   }
+  },
+  {
+   "id": "search",
+   "to": 63.72,
+   "size": "wide",
+   "see": "The whole street again, seven crosses, one light",
+   "why": "what we did",
+   "cues": {
+    "x": 62.195
+   }
+  },
+  {
+   "id": "stand",
+   "to": 67.06,
+   "size": "medium",
+   "see": "He stands on the Earth, lantern set down",
+   "why": "the last line as a picture",
+   "cues": {
+    "on": 64.145,
+    "k": 65.41
+   }
+  }
+ ]
+}

@@ -108,6 +108,7 @@
           "note": "Soft shading, big glossy eyes and rich jewellery. Krishna, Shani Dev with his crow and a boy are ready.",
           "prompts": [
             "Use the mythology-2d-skit skill in the SOFT look (soft-2d). Take the audio from [C:\\path\\skit.mp4], find out who says what, and make it with [Krishna and the boy]. Give every line its own picture.",
+     "Use the mythology-2d-skit skill in the SOFT look (soft-2d). Make a 60 s story film from [C:\\path\\SCRIPT.md] with the boy, and create the English narration, music and effects too.",
             "Use the mythology-2d-skit skill in the SOFT look (soft-2d). Audio: [C:\\path\\dialogue.mp3]. New character: [Hanuman]. Show me the design sheet first and wait for my yes before the film."
           ]
         },
@@ -128,6 +129,18 @@
         "Use the mythology-2d-skit skill. Write a 30 s joke in Hindi about [an Asura who asks for a silly boon], make the voices, then the film."
       ],
       "examples": [
+        {
+         "title": "The Third House",
+         "v": "soft",
+         "file": "../Reel/26-the-third-house/out/final.mp4",
+         "t": [
+          1.5,
+          13.3,
+          34.2,
+          55.4,
+          65.5
+         ]
+        },
         {
           "title": "Bhakti Schedule",
           "v": "soft",

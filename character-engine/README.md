@@ -41,7 +41,23 @@ node studio/film.mjs new soft-2d C:/Projects/Reel/<nn-name>      # starter with 
 node studio/film.mjs sheet <folder> 9 --scale 0.17               # whole film as pictures
 node studio/film.mjs video <folder>
 ```
-`src/film/stage.js` has `Film`, `Shot` (layers with depth and blur, camera, stickers) and `Actor` (character whose mouth follows the voice); `src/film/sets.js` has room, temple, hill, garden, rays, petals. Sound, shot list and checks: skill `mythology-2d-skit`. Maker's name in the picture: `F.watermark("MiteshJourney", { shotId: [[x, y, turn]] })`, one or more places per shot, on clothes and drawings, never on a face or a word. Complete film: `examples/bhakti-schedule/`.
+`src/film/stage.js` has `Film`, `Shot` (layers with depth and blur, camera, stickers) and `Actor` (character whose mouth follows the voice); `src/film/sets.js` has room, temple, hill, garden, rays, petals. Sound, shot list and checks: skill `mythology-2d-skit`. Maker's name in the picture: `F.watermark("MiteshJourney", { shotId: [[x, y, turn]] })`, one or more places per shot, on clothes and drawings, never on a face or a word. Complete films: `examples/bhakti-schedule/` (dialogue), `examples/the-third-house/` (narrator).
+
+`F.cue("name")` gives the second of a cue; the shot on screen is searched first, so several shots may use the same cue name.
+
+`src/film/space.js` (`KE.space`): eight planet houses, doors, street in space, sun lamp, tally row, NOT HOME stamp, dust. `F.captions(words, { at, skip })` writes the narrator's words with the spoken one in yellow; words = `[from, to, text, piece]`.
+
+### Film with our own narrator
+
+Copy `examples/the-third-house/audio/` to `<folder>/audio/` and change the texts. `V` = `C:/Projects/voice-lab/.venv/Scripts/python`, `D` = film folder.
+
+```bash
+$V D/audio/job.py D                                      # texts -> job.json (voice, speed)
+$V C:/Projects/voice-lab/kokoro_tts.py D/audio/job.json  # one wav per piece, with word times
+$V D/audio/place.py D                                    # pieces on one timeline, with the pauses
+$V D/audio/mix.py D                                      # own music and effects -> music.m4a
+$V D/audio/shots.py D                                    # word times -> shots.json, words, captions
+```
 
 ## Add a character
 
